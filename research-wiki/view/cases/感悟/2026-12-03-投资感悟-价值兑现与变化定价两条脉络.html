@@ -1,0 +1,160 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>2026-12-03-投资感悟-价值兑现与变化定价两条脉络</title><style>:root{--bg:#f6f7f9;--text:#1a1a1a;--blue:#2563eb;--border:#e0e0e0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+.topbar{background:#16181d;color:#fff;padding:9px 20px;position:sticky;top:0;z-index:200;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.topbar .logo{color:#fff;text-decoration:none;font-size:16px;font-weight:600;white-space:nowrap}
+.topbar .logo b{color:#3b82f6}
+.topbar .crumb{color:#9aa0a6;font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar .crumb a{color:#c0c4cc;text-decoration:none;margin:0 2px}
+.topbar .crumb a:hover{color:#fff;text-decoration:underline}
+.topbar .topnav a{color:#c0c4cc;text-decoration:none;font-size:12px;padding:5px 12px;border:1px solid #4a4f5a;border-radius:6px;margin-left:8px;white-space:nowrap}
+.topbar .topnav a:hover{color:#fff;border-color:#8a8f9a;background:#262a33}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 20px 70px}
+.filters{display:flex;gap:8px;padding:2px 0 12px;flex-wrap:wrap}
+.filters input{flex:1;min-width:200px;padding:8px 12px;border:1px solid #d6d9e0;border-radius:8px;font-size:14px;outline:none}
+.filters input:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+.section-title{font-size:15px;font-weight:700;color:#333;margin:24px 0 12px;padding-bottom:8px;border-bottom:2px solid #3b82f6;display:flex;align-items:center;gap:8px}
+.section-title .count{font-size:12px;color:#9aa0a6;font-weight:400}
+/* 白马 / 消费（能力圈）：五个具体组名分节，搜索时整块隐藏空组 */
+.circlegroup .section-title{margin:18px 0 10px}
+.circlegroup:first-child .section-title{margin-top:2px}
+.pillrow{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;align-self:center}
+.pill.sw2{background:#eef2f7;color:#475569;font-size:10px}
+.grp{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+/* 首页标的区：网格排布，一行 4-5 个（无文件夹 chip）；案例/多学科整宽条 */
+.secstocks{display:flex;flex-direction:column;gap:18px}
+.secstocks .secgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+.secstocks .grp{margin-bottom:0;min-width:0;background:#f2f7ff;border:1px solid #b7cdea;box-shadow:0 1px 2px rgba(30,60,120,.06)}
+.secstocks .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+.secstocks .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+.secstocks .grp-hd .pill{align-self:center}
+#sec-general{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+#sec-general .grp{margin-bottom:0;min-width:0;background:#f2f7ff;border:1px solid #b7cdea;box-shadow:0 1px 2px rgba(30,60,120,.06)}
+#sec-general .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+#sec-general .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+#sec-general .grp-hd .pill{align-self:center}
+.pill.topic{background:#ede9fe;color:#6d28d9}
+#sec-cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+#sec-cases .grp{margin-bottom:0;min-width:0;background:#fbf6fe;border:1px solid #e2c9f0;box-shadow:0 1px 2px rgba(120,40,160,.06)}
+#sec-cases .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+#sec-cases .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+#sec-cases .grp-hd .pill{align-self:center}
+.grp-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.grp-hd h2{font-size:16px;font-weight:700}
+.grp-hd a.name{font-size:16px;font-weight:700;color:inherit;text-decoration:none}
+.grp-hd a.name:hover{color:var(--blue)}
+.grp-hd .go{margin-left:auto;font-size:12px;color:var(--blue);text-decoration:none;font-weight:500}
+.grp-hd .go:hover{text-decoration:underline}
+.pill{font-size:11px;padding:2px 9px;border-radius:10px;background:#eef2ff;color:#4338ca;font-weight:500;white-space:nowrap}
+.pill.industry{background:#eef0f3;color:#555}
+.pill.case{background:#f6ecf9;color:#8e24aa}
+.dirchips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:1px solid #e0e2e8;background:#fafbfc;border-radius:9px;padding:6px 13px;font-size:13px;color:#333;transition:all .15s}
+.chip:hover{border-color:#3b82f6;color:var(--blue);background:#f3f7ff}
+.chip b{color:var(--blue);font-weight:600;font-size:12px}
+.chip.raw{border-style:dashed}
+.page-hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 4px}
+.page-hd h1{font-size:24px;font-weight:800;letter-spacing:.3px}
+.meta-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 12px;color:#888;font-size:13px;border-bottom:1px solid #eee;padding-bottom:10px}
+.tabbar{display:flex;gap:2px;flex-wrap:wrap;margin:0 0 16px}
+.tabbtn{border:1px solid transparent;background:transparent;padding:8px 16px;font-size:14px;color:#555;cursor:pointer;border-radius:8px 8px 0 0;white-space:nowrap;transition:all .12s;font-weight:500}
+.tabbtn:hover{color:var(--blue);background:#eef4ff}
+.tabbtn.active{color:var(--blue);background:#fff;border-color:#d0d5e0;border-bottom-color:#fff;font-weight:700;box-shadow:0 -1px 4px rgba(0,0,0,.04)}
+.tabbtn .n{opacity:.6;font-size:11px;margin-left:5px;font-weight:600}
+.panel{display:none}
+.panel.active{display:block;background:#fff;border:1px solid #e6e8ee;border-radius:0 12px 12px 12px;padding:16px}
+.panel .subhead{font-size:13px;font-weight:700;color:#555;margin:6px 0 10px;display:flex;align-items:center;gap:8px}
+.panel .subhead:first-child{margin-top:0}
+.panel .subhead .count{font-size:12px;color:#9aa0a6;font-weight:400}
+.subhead{border-bottom:1px dashed #eceff4;padding-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:9px}
+.card{display:block;background:#fbfcfe;border:1px solid #e7eaf0;border-radius:10px;padding:11px 13px;text-decoration:none;color:var(--text);transition:box-shadow .15s,border-color .15s,transform .1s}
+.card:hover{box-shadow:0 3px 12px rgba(30,60,120,.1);border-color:#b9cdf5;transform:translateY(-1px)}
+.card .t{font-size:13.5px;font-weight:600;line-height:1.4;color:#1f2937}
+.card:hover .t{color:var(--blue)}
+.card .meta{display:flex;gap:6px;align-items:center;margin-top:7px;flex-wrap:wrap}
+.card .sum{font-size:12px;color:#8a909a;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{font-size:10px;padding:1px 7px;border-radius:4px;font-weight:600;white-space:nowrap}
+.tag-wiki{background:#e7f6ec;color:#1f8a4c}
+.tag-raw{background:#fdf0e2;color:#d97706}
+.tag-concept{background:#e3f0fd;color:#1d6fd0}
+.tag-entity{background:#fde8ee;color:#d6336c}
+.tag-synthesis{background:#f4e9fb;color:#9333ea}
+.tag-paper{background:#e1f4f3;color:#0f766e}
+.date{font-size:11px;color:#a4a9b1}
+.page-title{font-size:24px;margin:4px 0 8px;font-weight:800;line-height:1.35}
+.md{font-size:15px;color:#20242c}
+.md h1{font-size:21px;margin:24px 0 10px;line-height:1.4}
+.md h2{font-size:17px;margin:22px 0 10px;padding-bottom:4px;border-bottom:1px solid #eef0f4;line-height:1.4}
+.md h3{font-size:15px;margin:18px 0 8px}
+.md h4,.md h5{font-size:14px;margin:14px 0 6px}
+.md p{margin:10px 0}
+.md blockquote{border-left:3px solid #3b82f6;padding:6px 14px;margin:12px 0;background:#f6f8fc;color:#4b5563;border-radius:0 6px 6px 0}
+.md ul,.md ol{padding-left:26px;margin:10px 0}
+.md li{margin:4px 0}
+.md table{border-collapse:collapse;width:100%;margin:14px 0;font-size:13px;display:block;overflow-x:auto}
+.md th,.md td{border:1px solid #dde0e6;padding:6px 10px;text-align:left}
+.md th{background:#f4f5f7;font-weight:600}
+.md code{background:#f0f1f4;padding:1px 5px;border-radius:3px;font-size:13px}
+.md pre{background:#f4f5f8;padding:14px;border-radius:8px;overflow-x:auto;font-size:13px;margin:14px 0}
+.md pre code{background:none;padding:0}
+.md a{color:#1d6fd0}
+.md .wl-miss{color:#9aa0a6;border-bottom:1px dashed #c7ccd4;cursor:help}
+.md img{max-width:100%;border-radius:6px;cursor:zoom-in}
+#lb{position:fixed;inset:0;background:rgba(15,18,24,.93);z-index:9999;display:none;overflow:auto;cursor:zoom-out;text-align:center;padding:26px 18px}
+#lb.on{display:block}
+#lb img{max-width:none;width:auto;height:auto;background:#fff;box-shadow:0 10px 44px rgba(0,0,0,.55)}
+#lb em{position:fixed;top:14px;right:18px;font-style:normal;font-size:12.5px;color:#cbd3e0;background:rgba(0,0,0,.45);padding:4px 11px;border-radius:14px}
+.md hr{border:none;border-top:1px solid #e8eaef;margin:18px 0}
+.backrow{display:flex;gap:16px;flex-wrap:wrap;margin-top:30px;padding-top:14px;border-top:1px solid #e6e8ee}
+.backrow a{color:#555;text-decoration:none;font-size:13px}
+.backrow a:hover{color:var(--blue)}
+.no-results{display:none;text-align:center;padding:50px 20px;color:#9aa0a6}
+.empty{color:#9aa0a6;font-size:13px;padding:24px 8px}
+/* 首页一级分类 tab（白马 / 学股 / 疯狂的里海 / 多学科） */
+.casegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+.casegrid .grp{margin-bottom:0;min-width:0;background:#fbf6fe;border:1px solid #e2c9f0;box-shadow:0 1px 2px rgba(120,40,160,.06)}
+.casegrid .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+.casegrid .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+.casegrid .grp-hd .pill{align-self:center}
+@media (max-width:768px){.wrap{padding:12px}.grid{grid-template-columns:1fr}.secstocks{gap:14px}.secgrid,#sec-general,#sec-cases,.casegrid{grid-template-columns:1fr}.md table{display:block}.topbar .crumb{display:none}.tabbar{overflow-x:auto;flex-wrap:nowrap}.tabbtn{padding:7px 12px;font-size:13px}}
+</style></head><body><div class="topbar"><a class="logo" href="../../../index.html">投研<b>Wiki</b></a><div class="crumb"><a href="../../../index.html">投研 Wiki</a> › <a href="index.html">感悟 · 投资思考</a> › <a href="2026-12-03-投资感悟-价值兑现与变化定价两条脉络.html">2026-12-03-投资感悟-价值兑现与变化定价两条脉络</a></div><div class="topnav"><a href="../../../../report/index.html">📊 Value Line</a></div></div><div class="wrap"><h1 class="page-title">2026-12-03-投资感悟-价值兑现与变化定价两条脉络</h1><div class="meta-line"><span class="tag tag-wiki">Wiki</span><span style="margin-left:auto;color:#b0b5bd">research/感悟</span></div><div class="md" id="md"><h1>2026-12-03 投资感悟 · 价值兑现与变化定价两条脉络</h1>
+<blockquote>
+<p>性质：本人原创感悟，按口述原话记录整理；用户定性照录，未增删观点。<br />
+记录日期：2026-12-03<br />
+触发：由动力煤长协双轨制 → 煤企利润与估值中枢 → 达人知命五年复利 PB 尺 →《边际变化与绝对价值》（京东案例）→ 达人知命 / 王文 / 里海三种模式对比，串联而成<br />
+关联：<a href="%E6%8A%95%E8%B5%84%E6%84%9F%E6%82%9F%E7%B4%A2%E5%BC%95.html">感悟/投资感悟索引</a> · <a href="2026-11-02-%E6%8A%95%E8%B5%84%E6%84%9F%E6%82%9F-%E8%AF%BB%E7%8E%8B%E6%96%87%E4%B8%98%E6%A0%8B%E8%8D%A3%E6%88%B4%E6%96%8C%E4%B8%89%E7%AF%87%E8%AE%BF%E8%B0%88.html">感悟/2026-11-02-投资感悟-读王文丘栋荣戴斌三篇访谈</a> · <a href="2026-11-19-%E6%8A%95%E8%B5%84%E6%84%9F%E6%82%9F-%E4%BA%8F%E9%92%B1%E7%9A%84%E4%BA%94%E4%B8%AA%E5%85%B1%E6%80%A7.html">感悟/2026-11-19-投资感悟-亏钱的五个共性</a> · <a href="2026-10-23-%E6%8A%95%E8%B5%84%E6%84%9F%E6%82%9F-2444%E5%AE%9E%E6%96%BD%E8%B7%AF%E5%BE%84%E4%B8%8E%E6%B3%A1%E6%B3%A1%E7%8E%9B%E7%89%B9%E6%B7%B1%E7%A0%94.html">感悟/2026-10-23-投资感悟-2444实施路径与泡泡玛特深研</a> · <a href="../%E7%96%AF%E7%8B%82%E7%9A%84%E9%87%8C%E6%B5%B7/%E9%87%8C%E6%B5%B7%E4%BD%93%E7%B3%BB-%E6%80%BB%E8%A7%88.html">疯狂的里海/里海体系-总览</a></p>
+</blockquote>
+<hr />
+<h2>一、用户定性（原话照录）</h2>
+<blockquote>
+<p>我有点明白这个脉络了，达人知命、王文他们都是非常聪明的价值投资者，从现金流、分红、回报率的角度去践行巴菲特，结合市场的周期来管理仓位和时机。</p>
+<p>但是里海是从跟踪边际变化赚取超额收益，这个难度更高，属于巴菲特的小资金的搞法，里海从市场博弈、依靠变化的跟踪与预测、远离机构的正面战场等这些策略和模式来保护自己的概率和赔率，从而提高概率的做法。</p>
+</blockquote>
+<h2>二、精炼总结（按上述定性）</h2>
+<p><strong>一路是价值兑现</strong>（达人知命、王文）：从现金流、分红、回报率出发践行巴菲特，赚企业本身产生的钱。市场周期只用来管仓位和时机，不决定赚什么钱。难度在选对、买得便宜、拿得住。</p>
+<p><strong>一路是变化定价</strong>（里海）：从跟踪边际变化赚超额收益，赚的是预期差。正因为要在变化被定价之前介入，才必须用市场博弈、变化的跟踪与预测、远离机构正面战场这一整套模式，先把概率和赔率保护住，再把胜率做上去——巴菲特小资金阶段那套，难度更高。</p>
+<p>一句话：<strong>前者把周期当时机，后者把变化当标的；前者用确定性换时间，后者用赔率换空间。</strong> 两者共同的底座仍是安全边际和弱者姿态，分野只在赚谁的钱。</p>
+<h2>三、事实 / 判断 / 存疑</h2>
+<p><strong>判断（本人观点，即上文定性）</strong></p>
+<ul>
+<li>达人知命、王文与里海同源不同流：前者赚企业本身产生的钱，后者赚预期差的钱。</li>
+<li>里海模式难度更高，因为需要在变化被定价之前介入，必须靠一整套策略保护概率与赔率。</li>
+<li>周期在前者手里是「时机」，在后者手里「变化」本身就是标的。</li>
+</ul>
+<p><strong>事实（本次讨论引用材料及其库内位置）</strong></p>
+<ul>
+<li>达人知命体系与账本：<code>raw/research/投资/基金经理/2026-11-25-ljm94-拆透老股民達人知命的投资体系与真账本.md</code>（第三方拆解，非当事人自述）。</li>
+<li>王文访谈：<code>raw/research/投资/基金经理/2026-10-28-管清友对话王文-周期仓位与杠杆的底层思考.md</code>，及 <a href="2026-11-02-%E6%8A%95%E8%B5%84%E6%84%9F%E6%82%9F-%E8%AF%BB%E7%8E%8B%E6%96%87%E4%B8%98%E6%A0%8B%E8%8D%A3%E6%88%B4%E6%96%8C%E4%B8%89%E7%AF%87%E8%AE%BF%E8%B0%88.html">感悟/2026-11-02-投资感悟-读王文丘栋荣戴斌三篇访谈</a>。</li>
+<li>里海体系：<a href="../%E7%96%AF%E7%8B%82%E7%9A%84%E9%87%8C%E6%B5%B7/%E9%87%8C%E6%B5%B7%E4%BD%93%E7%B3%BB-%E6%80%BB%E8%A7%88.html">疯狂的里海/里海体系-总览</a> · <a href="../%E7%96%AF%E7%8B%82%E7%9A%84%E9%87%8C%E6%B5%B7/%E9%87%8C%E6%B5%B7-2444%E6%8A%95%E8%B5%84%E4%BD%93%E7%B3%BB.html">疯狂的里海/里海-2444投资体系</a>（业绩为作者自述口径）。</li>
+<li>达人知命《边际变化与绝对价值》：雪球 2025-03-06，https://xueqiu.com/8632046745/326301415 。原文「班级排名」比喻及「今天有一个我看好的互联网零售股公布了业绩，利润增长了92%，其实 ROE 也不过才 13.2%。目前 PB2.2」。</li>
+<li>「远离机构正面战场」与 <a href="2026-11-19-%E6%8A%95%E8%B5%84%E6%84%9F%E6%82%9F-%E4%BA%8F%E9%92%B1%E7%9A%84%E4%BA%94%E4%B8%AA%E5%85%B1%E6%80%A7.html">感悟/2026-11-19-投资感悟-亏钱的五个共性</a> 第 3 条「扎堆资金智力密集的正面战场」是同一问题的正反两面，可作后续对接点。</li>
+</ul>
+<p><strong>存疑（待核，不改写上述定性）</strong></p>
+<ul>
+<li>「属于巴菲特的小资金的搞法」：里海本人曾表述长持赚 ROE 的钱支撑不了 30% 以上年化；此归类按用户定性记录，待核原文后校准。</li>
+<li>「变化的跟踪与预测」：里海原文多处为「只跟踪企业」「底部不是预判出来的，是市场先生走出来的」，与「预测」口径有差异，待核。</li>
+<li>上述《边际变化与绝对价值》原文尚未入 <code>raw/</code>（只进不改），链接待补录；文中「利润+92% / ROE 13.2% / PB 2.2」的互联网零售股，按发布时点与财务特征指向京东集团（09618.HK），<strong>作者未点名，属推断</strong>。</li>
+<li>本次讨论曾产出详细版模式对照（体系细节、案例、四种介入时点），经用户判定为过度展开、不采用，故不入库。</li>
+</ul>
+</div><div class="backrow"><a href="index.html#dir=%E6%A6%82%E8%A7%88">← 返回 概览</a><a href="index.html">目录</a><a href="../../../index.html">首页</a><a href="../../../research/感悟/2026-12-03-投资感悟-价值兑现与变化定价两条脉络.md" style="margin-left:auto">原文文件 ↗</a></div></div></body></html>
