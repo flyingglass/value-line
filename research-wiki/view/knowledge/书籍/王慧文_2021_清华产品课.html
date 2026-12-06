@@ -1,0 +1,769 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>王慧文_2021_清华产品课</title><style>:root{--bg:#f6f7f9;--text:#1a1a1a;--blue:#2563eb;--border:#e0e0e0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+.topbar{background:#16181d;color:#fff;padding:9px 20px;position:sticky;top:0;z-index:200;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.topbar .logo{color:#fff;text-decoration:none;font-size:16px;font-weight:600;white-space:nowrap}
+.topbar .logo b{color:#3b82f6}
+.topbar .crumb{color:#9aa0a6;font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar .crumb a{color:#c0c4cc;text-decoration:none;margin:0 2px}
+.topbar .crumb a:hover{color:#fff;text-decoration:underline}
+.topbar .topnav a{color:#c0c4cc;text-decoration:none;font-size:12px;padding:5px 12px;border:1px solid #4a4f5a;border-radius:6px;margin-left:8px;white-space:nowrap}
+.topbar .topnav a:hover{color:#fff;border-color:#8a8f9a;background:#262a33}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 20px 70px}
+.filters{display:flex;gap:8px;padding:2px 0 12px;flex-wrap:wrap}
+.filters input{flex:1;min-width:200px;padding:8px 12px;border:1px solid #d6d9e0;border-radius:8px;font-size:14px;outline:none}
+.filters input:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+.section-title{font-size:15px;font-weight:700;color:#333;margin:24px 0 12px;padding-bottom:8px;border-bottom:2px solid #3b82f6;display:flex;align-items:center;gap:8px}
+.section-title .count{font-size:12px;color:#9aa0a6;font-weight:400}
+/* 白马 / 消费（能力圈）：五个具体组名分节，搜索时整块隐藏空组 */
+.circlegroup .section-title{margin:18px 0 10px}
+.circlegroup:first-child .section-title{margin-top:2px}
+.pillrow{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;align-self:center}
+.pill.sw2{background:#eef2f7;color:#475569;font-size:10px}
+.grp{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+/* 首页标的区：网格排布，一行 4-5 个（无文件夹 chip）；案例/多学科整宽条 */
+.secstocks{display:flex;flex-direction:column;gap:18px}
+.secstocks .secgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+.secstocks .grp{margin-bottom:0;min-width:0;background:#f2f7ff;border:1px solid #b7cdea;box-shadow:0 1px 2px rgba(30,60,120,.06)}
+.secstocks .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+.secstocks .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+.secstocks .grp-hd .pill{align-self:center}
+#sec-general{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+#sec-general .grp{margin-bottom:0;min-width:0;background:#f2f7ff;border:1px solid #b7cdea;box-shadow:0 1px 2px rgba(30,60,120,.06)}
+#sec-general .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+#sec-general .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+#sec-general .grp-hd .pill{align-self:center}
+.pill.topic{background:#ede9fe;color:#6d28d9}
+#sec-cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+#sec-cases .grp{margin-bottom:0;min-width:0;background:#fbf6fe;border:1px solid #e2c9f0;box-shadow:0 1px 2px rgba(120,40,160,.06)}
+#sec-cases .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+#sec-cases .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+#sec-cases .grp-hd .pill{align-self:center}
+.grp-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.grp-hd h2{font-size:16px;font-weight:700}
+.grp-hd a.name{font-size:16px;font-weight:700;color:inherit;text-decoration:none}
+.grp-hd a.name:hover{color:var(--blue)}
+.grp-hd .go{margin-left:auto;font-size:12px;color:var(--blue);text-decoration:none;font-weight:500}
+.grp-hd .go:hover{text-decoration:underline}
+.pill{font-size:11px;padding:2px 9px;border-radius:10px;background:#eef2ff;color:#4338ca;font-weight:500;white-space:nowrap}
+.pill.industry{background:#eef0f3;color:#555}
+.pill.case{background:#f6ecf9;color:#8e24aa}
+.dirchips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:1px solid #e0e2e8;background:#fafbfc;border-radius:9px;padding:6px 13px;font-size:13px;color:#333;transition:all .15s}
+.chip:hover{border-color:#3b82f6;color:var(--blue);background:#f3f7ff}
+.chip b{color:var(--blue);font-weight:600;font-size:12px}
+.chip.raw{border-style:dashed}
+.page-hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 4px}
+.page-hd h1{font-size:24px;font-weight:800;letter-spacing:.3px}
+.meta-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 12px;color:#888;font-size:13px;border-bottom:1px solid #eee;padding-bottom:10px}
+.tabbar{display:flex;gap:2px;flex-wrap:wrap;margin:0 0 16px}
+.tabbtn{border:1px solid transparent;background:transparent;padding:8px 16px;font-size:14px;color:#555;cursor:pointer;border-radius:8px 8px 0 0;white-space:nowrap;transition:all .12s;font-weight:500}
+.tabbtn:hover{color:var(--blue);background:#eef4ff}
+.tabbtn.active{color:var(--blue);background:#fff;border-color:#d0d5e0;border-bottom-color:#fff;font-weight:700;box-shadow:0 -1px 4px rgba(0,0,0,.04)}
+.tabbtn .n{opacity:.6;font-size:11px;margin-left:5px;font-weight:600}
+.panel{display:none}
+.panel.active{display:block;background:#fff;border:1px solid #e6e8ee;border-radius:0 12px 12px 12px;padding:16px}
+.panel .subhead{font-size:13px;font-weight:700;color:#555;margin:6px 0 10px;display:flex;align-items:center;gap:8px}
+.panel .subhead:first-child{margin-top:0}
+.panel .subhead .count{font-size:12px;color:#9aa0a6;font-weight:400}
+.subhead{border-bottom:1px dashed #eceff4;padding-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:9px}
+.card{display:block;background:#fbfcfe;border:1px solid #e7eaf0;border-radius:10px;padding:11px 13px;text-decoration:none;color:var(--text);transition:box-shadow .15s,border-color .15s,transform .1s}
+.card:hover{box-shadow:0 3px 12px rgba(30,60,120,.1);border-color:#b9cdf5;transform:translateY(-1px)}
+.card .t{font-size:13.5px;font-weight:600;line-height:1.4;color:#1f2937}
+.card:hover .t{color:var(--blue)}
+.card .meta{display:flex;gap:6px;align-items:center;margin-top:7px;flex-wrap:wrap}
+.card .sum{font-size:12px;color:#8a909a;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{font-size:10px;padding:1px 7px;border-radius:4px;font-weight:600;white-space:nowrap}
+.tag-wiki{background:#e7f6ec;color:#1f8a4c}
+.tag-raw{background:#fdf0e2;color:#d97706}
+.tag-concept{background:#e3f0fd;color:#1d6fd0}
+.tag-entity{background:#fde8ee;color:#d6336c}
+.tag-synthesis{background:#f4e9fb;color:#9333ea}
+.tag-paper{background:#e1f4f3;color:#0f766e}
+.date{font-size:11px;color:#a4a9b1}
+.page-title{font-size:24px;margin:4px 0 8px;font-weight:800;line-height:1.35}
+.md{font-size:15px;color:#20242c}
+.md h1{font-size:21px;margin:24px 0 10px;line-height:1.4}
+.md h2{font-size:17px;margin:22px 0 10px;padding-bottom:4px;border-bottom:1px solid #eef0f4;line-height:1.4}
+.md h3{font-size:15px;margin:18px 0 8px}
+.md h4,.md h5{font-size:14px;margin:14px 0 6px}
+.md p{margin:10px 0}
+.md blockquote{border-left:3px solid #3b82f6;padding:6px 14px;margin:12px 0;background:#f6f8fc;color:#4b5563;border-radius:0 6px 6px 0}
+.md ul,.md ol{padding-left:26px;margin:10px 0}
+.md li{margin:4px 0}
+.md table{border-collapse:collapse;width:100%;margin:14px 0;font-size:13px;display:block;overflow-x:auto}
+.md th,.md td{border:1px solid #dde0e6;padding:6px 10px;text-align:left}
+.md th{background:#f4f5f7;font-weight:600}
+.md code{background:#f0f1f4;padding:1px 5px;border-radius:3px;font-size:13px}
+.md pre{background:#f4f5f8;padding:14px;border-radius:8px;overflow-x:auto;font-size:13px;margin:14px 0}
+.md pre code{background:none;padding:0}
+.md a{color:#1d6fd0}
+.md .wl-miss{color:#9aa0a6;border-bottom:1px dashed #c7ccd4;cursor:help}
+.md img{max-width:100%;border-radius:6px;cursor:zoom-in}
+#lb{position:fixed;inset:0;background:rgba(15,18,24,.93);z-index:9999;display:none;overflow:auto;cursor:zoom-out;text-align:center;padding:26px 18px}
+#lb.on{display:block}
+#lb img{max-width:none;width:auto;height:auto;background:#fff;box-shadow:0 10px 44px rgba(0,0,0,.55)}
+#lb em{position:fixed;top:14px;right:18px;font-style:normal;font-size:12.5px;color:#cbd3e0;background:rgba(0,0,0,.45);padding:4px 11px;border-radius:14px}
+.md hr{border:none;border-top:1px solid #e8eaef;margin:18px 0}
+.backrow{display:flex;gap:16px;flex-wrap:wrap;margin-top:30px;padding-top:14px;border-top:1px solid #e6e8ee}
+.backrow a{color:#555;text-decoration:none;font-size:13px}
+.backrow a:hover{color:var(--blue)}
+.no-results{display:none;text-align:center;padding:50px 20px;color:#9aa0a6}
+.empty{color:#9aa0a6;font-size:13px;padding:24px 8px}
+/* 首页一级分类 tab（白马 / 学股 / 疯狂的里海 / 多学科） */
+.casegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+.casegrid .grp{margin-bottom:0;min-width:0;background:#fbf6fe;border:1px solid #e2c9f0;box-shadow:0 1px 2px rgba(120,40,160,.06)}
+.casegrid .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+.casegrid .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+.casegrid .grp-hd .pill{align-self:center}
+@media (max-width:768px){.wrap{padding:12px}.grid{grid-template-columns:1fr}.secstocks{gap:14px}.secgrid,#sec-general,#sec-cases,.casegrid{grid-template-columns:1fr}.md table{display:block}.topbar .crumb{display:none}.tabbar{overflow-x:auto;flex-wrap:nowrap}.tabbtn{padding:7px 12px;font-size:13px}}
+</style></head><body><div class="topbar"><a class="logo" href="../../../index.html">投研<b>Wiki</b></a><div class="crumb"><a href="../../../index.html">投研 Wiki</a> › <a href="../index.html">知识库</a> › <a href="../index.html#dir=%E4%B9%A6%E7%B1%8D&amp;g=%E7%8E%8B%E6%85%A7%E6%96%87">书籍</a></div><div class="topnav"><a href="../../../../report/index.html">📊 Value Line</a></div></div><div class="wrap"><h1 class="page-title">王慧文_2021_清华产品课</h1><div class="meta-line"><span class="tag tag-wiki">Wiki</span><span style="margin-left:auto;color:#b0b5bd">raw/research/书籍</span></div><div class="md" id="md"><h1>原始资料：《王慧文清华产品课》（Allen 修订版）</h1>
+<blockquote>
+<p>原文全长：54 页 PDF，约 7.9 万字（讲义逐字稿），含 20 张配图<br />
+入库日期：2026-12-06<br />
+来源：本地 PDF，清华产品课讲义整理稿（Allen 修订版）<br />
+原文链接：本地文件 <code>Z:\LY\投资\书\王慧文\王慧文清华产品课Allen修订版.pdf</code>；原文链接待补（未见公开链接）<br />
+主讲：王慧文（文中自称「老王」，美团联合创始人）<br />
+整理：Allen 修订版；源文档 <code>王慧文清华产品课Allen修订版-20210103.docx</code>（取自 PDF 元数据）<br />
+完稿：文末原文「Allen于2021年元旦完稿／感谢老王的分享和多位朋友的贡献」<br />
+译者 / 出版社：原文未明确说明（非出版图书，为课程讲义整理稿）<br />
+成稿时间：源文档标注 2021-01-03，PDF 导出于 2021-01-04；课程讲授年份原文未明确说明<br />
+结构：7 讲（前言 / 战略 / Strategy for Product / Strategy for Operation / 需求 / 供需关系 / 美团是家科技公司）+ 推荐书单 + Q&amp;A<br />
+定位：以美团创业实战为底的产品经理方法论讲义，「产品经理是CEO的学前班」<br />
+配图：20 张，已逐张视觉识别 + 中文 OCR；结果按章节标注，并汇总于文末\</p>
+</blockquote>
+<hr />
+<h2>全书核心命题</h2>
+<p><strong>一个根本问题</strong>：一个产品／一门生意能不能做成、能做多大，由什么决定？做产品的人又需要具备什么能力？</p>
+<p><strong>作者的答案</strong>：先把「战略」拆成可讨论的对象——老王给出的定义是「<strong>战略是不同时空里ROI最高的Strategy</strong>」，其中 Strategy 偏「策略」，由「形成 Strategy 决策的 Insight（洞察）」与「匹配 Insight 的行动方案」组成。判断一门生意，依次看市场体量、规模效应（曲线形状 / Scope / 参数 / 各要素的规模效应）、马太效应、市场集中度、产业链、先发与后发、增量与存量、高频与低频、入场时机；做产品的人，核心能力是<strong>方法论</strong>与<strong>创业产品经理的思维方式</strong>，而非专业技术。</p>
+<p><strong>核心洞见</strong>：把玄学化的战略讨论还原成几条带限定条件的规律——「规模效应是商业世界里的万有引力」「马太效应是商业世界的进化论」；并用「时空」给所有 Strategy 加限定：引《素书》「失其所强者弱」，同行学会或破解后，原 Strategy 的优势即消失。所有结论都依附于具体时空，不可脱离条件套用。</p>
+<hr />
+<h2>一、前言（P2–P7）</h2>
+<p><strong>核心主题</strong>：用「成功的失败」案例说明产品成败不取决于是否首创，进而给出产品经理的职业定位、课程边界与书单。</p>
+<h3>一、「1:30」与「成功的失败」</h3>
+<ul>
+<li>老王个人经验：一个领域里一款产品的成功对应着无数失败，成功与失败的比例大约是 <strong>1:30</strong>。失败原因多样，讲义只讲「做对了一部分」的案例，称为「<strong>成功的失败</strong>」。</li>
+<li>五组对照：① iPhone vs 诺基亚（2000 年左右诺基亚是手机行业最牛品牌，直到 2007 年 iPhone 登场）；② iPod vs MPMan（韩国公司生产的全球第一款 MP3 播放器，iPod 既非首创，甚至比国内爱国者还晚）；③ 微信 vs Kik（微信模仿 Kik，且前面还有米聊、TalkBox）；④ 搜狗输入法 vs 智能 ABC（有了搜狗之后「大家觉得智能ABC太不好用了」）；⑤ Chrome vs IE（IE 是 Windows 自带、用户无需下载，Chrome 需用户主动下载，故难度更高、成功更可贵）。</li>
+<li>结论：「几乎在每一个大行业里，最终取得成功的通常都不是第一家」——Google 不是第一个（当时业内人士认为格局已定），Tesla 也不是第一个做电动车的。「不是第一个这说明技术可能已经不是瓶颈了，而真正关键的原因是产品经理（笑）。」</li>
+</ul>
+<h3>二、四位成功的产品经理</h3>
+<ul>
+<li><strong>Neil McElroy</strong>（经济学专业，宝洁）：「人类历史上第一个产品经理」，原做品牌与广告，主张设立一个「对产品的成败负责任」的岗位；后成为宝洁总裁，还做过美国国防部部长。</li>
+<li><strong>乔布斯</strong>：与沃兹做出个人电脑 PC（沃兹开发、乔布斯销售），Apple II 大获成功，图形化界面由他们率先普及；被苹果赶走后投资 Pixar 并成为老板（后被迪士尼收购），Apple 收购 NeXT 后回归；老王评价「在他整个人生里都是非常有创新力的人」（并提到 Elon Musk 有可能超越他）。</li>
+<li><strong>张小龙</strong>：Foxmail → QQMail → 微信；微信已不是单一产品，而是微信支付、二维码扫描等多种产品功能的融合。</li>
+<li><strong>Pichai</strong>：学冶金工程、「不懂技术」，却做成技术含量高的 Chrome（「浏览器相当于是一个小型操作系统」）；在以搜索为主、且有安卓 / YouTube / Google Map 的 Google 里，从 Chrome 业务线成为 CEO，老王视为「非常牛的事」。</li>
+</ul>
+<h3>三、课程定位与两类产品经理</h3>
+<ul>
+<li>目标「深入浅出」到高中刚毕业的学生能听懂，无专业门槛。宝洁技术上是化工行业、Neil 学经济学，故「做好产品经理和专业不太有关系」；最根本是<strong>个人三观要和领域相匹配</strong>。产品经理需要终身学习，是跨领域专业，固化知识体系就难有高成就。</li>
+<li>岗位性质：<strong>强专用性 + 强通用性</strong>同时存在。电商产品经理与游戏产品经理专用技能差别很大；但通用能力可迁移（Neil 从肥皂到国防部长）。课程只讲能在互联网行业通用、争取任何行业都能用的东西，核心是方法论：正确的思考／沟通／工作／认知／学习方法。</li>
+<li>老王自创的区分：<strong>创业产品经理</strong>（对整个业务成败负责）vs <strong>职业产品经理</strong>（做细分功能）。美团全公司约 <strong>2000 个</strong>产品经理，外卖业务 <strong>300 多个</strong>；职业产品经理需写「四大文档」（老王自承不会写）。主张「职业产品经理的技能 + 创业产品经理的思维方式」，且从第一天就该具备后者——技能决定能否入行，创业产品经理技能决定职业上限。课程主讲创业产品经理相关内容。</li>
+<li>对课程的两个期望：① 提起对产品的兴趣（老王自述大学成绩不好、不知线性代数有啥用，而微波工程学得最好，因教授讲清了它与手机通讯、探索宇宙的关系）；② 只讲「很重要且大家能听懂、听完觉得有用」的内容，书单上的不讲、PPT 里基本只有一个标题。反面例子是菲利普·科特勒《营销管理》：面试市场营销候选人 <strong>2/3</strong> 读过却基本不用，因其「太全」导致每个知识点不够深、无法内化为工作技能。</li>
+<li>「如果这门课啥都没记住，就记住一句话就行了：<strong>产品经理是CEO的学前班</strong>」，前提是具备创业产品经理的心态与思维。</li>
+</ul>
+<h3>四、推荐书单（5 本）与 Q&amp;A</h3>
+<ol>
+<li><strong>《The PayPal Wars》（支付战争）</strong>：最推荐的公司传记。一般公司传记失真的三点——多为自我宣传、外人写难深刻理解内情（「行业上流传美团的很多事都不是实际情况」）、为回避伤害内部人而略去掉坑与丑事；本书则由亲历者写、出版时 PayPal 已卖掉无情感包袱，且书中人后来多成大器（PayPal 与 X.com 合并，Elon Musk 是 X.com 创始人，Peter Thiel 后为 Facebook 天使投资人；硅谷「PayPal 黑帮」含 LinkedIn、Yelp、Palantir 创始人。原文括注「Elon Musk不认同这点」）。</li>
+<li><strong>《引爆流行》</strong>：「有些知识点是错的」，但细致讲产品广为流传的成功要素，「大部分讲营销的书不关注产品是如何变化的」；例子鲜活、不深但好。</li>
+<li><strong>《精益创业》</strong>：对照此前「发射火箭」式理念（成本高、要求每步精密论证、过程无瑕疵）；互联网「迭代速度快、迭代成本低」如生物实验用果蝇，「互联网是唯一产品发布后可以立即就改的行业」，张小龙的 QQMail 也是 <strong>6.0 版</strong>才大获成功；汽车设计生产推广周期 3–5 年，创业公司错一次即倒闭。智能电动车革命的重要因素之一是软件可在线升级（燃油车软件升级要去 4S 店、一年一个版本；特斯拉「只要有信号有电，一晚上可能就升级完了」）。结论：把试错周期做得比别人短即获得巨大优势，此思想可推广到工作与生活。</li>
+<li><strong>《创新者的窘境》</strong>（哈佛克里斯藤森）：三本系列中最推荐第一本（第二本《创新者的解答》更好但更学术、面向已有规模做新业务的企业）。硬盘行业迭代极快，被颠覆的公司「都不是因为技术被颠覆的，大公司被颠覆的时候这些新技术他们都是有的」——除产品、技术、资源外还要看市场需求变化与<strong>组织</strong>（诺基亚有技术但存在组织障碍）。</li>
+<li><strong>《零售的哲学》</strong>（日本 7-11 创始人铃木敏文）：「入门门槛低的九阳神功」，从入门到大成常读常新，大量篇幅讲当时如何做决策。</li>
+</ol>
+<ul>
+<li><strong>Q&amp;A</strong>：to B 与 to C 方法论「会有一些不同，但在本质的层面上是相通的」，讲 to C 只因易懂，to B 还需理解企业运营；老王大学读《第五项修炼》（不推荐，离日常应用远）与《高效能人士的7个习惯》（「像易筋经一样可以读一辈子」），准备创业时读《消费者行为学》《物流管理》《引爆流行》。</li>
+</ul>
+<h3>配图识别（P2–P4，14 张）</h3>
+<table>
+<thead>
+<tr>
+<th>页码</th>
+<th>图片内容</th>
+<th>对应的正文案例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P2</td>
+<td>白色／金色 iPhone 主屏截图（状态栏 9:41AM、Clock/Maps/App Store 等图标）</td>
+<td>iPhone vs. 诺基亚</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>NOKIA 手机／品牌标识图</td>
+<td>iPhone vs. 诺基亚</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>iPod 点击式转盘菜单界面（Music / Photos / Extras / Settings / Shuffle Songs / MENU）</td>
+<td>iPod vs. MPMan</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>MPMan MP3 播放器机身（可见 <code>.mpman</code> 字样）</td>
+<td>iPod vs. MPMan</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>微信绿色双气泡图标</td>
+<td>微信 vs. Kik</td>
+</tr>
+<tr>
+<td>P2</td>
+<td><code>kik.</code> 黑色文字 logo</td>
+<td>微信 vs. Kik</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>搜狗输入法橙色「S」图标</td>
+<td>搜狗输入法 vs. 智能ABC</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>智能 ABC 输入法候选窗（「1.智能ABC 2.只能 3.智能…」）</td>
+<td>搜狗输入法 vs. 智能ABC</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Google Chrome 彩色圆形图标</td>
+<td>Chrome vs. IE</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Internet Explorer 蓝色「e」图标</td>
+<td>Chrome vs. IE</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>《TIME》周刊封面，标题 <code>THE WEEKLY NEWSMAGAZINE</code>、封面文字 <code>DEFENSE SECRETARY McELROY</code>，背景为鹰与盾牌</td>
+<td>Neil McElroy 任美国国防部长</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>乔布斯黑白肖像（圆框眼镜、黑色高领衫）</td>
+<td>乔布斯</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>张小龙手持 iPhone 的照片，背景为微信双气泡图标</td>
+<td>张小龙／微信</td>
+</tr>
+<tr>
+<td>P4</td>
+<td><code>chrome</code> 文字 logo</td>
+<td>Pichai／Chrome</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>识别方式：14 张中 8 张经视觉确认、6 张由中文 OCR 文字（NOKIA / iPod / .mpman / kik. / 智能ABC / chrome）与正文案例名一一对应确认；原图均已从 PDF 内嵌对象导出。</p>
+</blockquote>
+<hr />
+<h2>二、战略（P8–P25）</h2>
+<p><strong>核心主题</strong>：把「战略」从玄学还原为可讨论的定义与一组判断生意的要素，其中市场体量与规模效应权重最高。</p>
+<h3>〇、定义：战略是不同时空里 ROI 最高的 Strategy</h3>
+<ul>
+<li>老王：外界说美团「战略很强」，但他看完资料觉得「战略这东西基本上是个玄学」，连定义都无共识（明茨伯格 1998 年一口气给了 Strategy 5 个定义）；甚至问过某百亿美金企业首席战略官，聊完发现对方并非在做战略。中文「战略」「策略」在英文都是 Strategy，但中文里战略更宏观、全局、长周期。</li>
+<li>定义：<strong>「战略是不同时空里ROI最高的Strategy」</strong>。空间含不同地区、不同业务；ROI 为投入产出比，老王认为「站在上帝视角来看ROI这个数字是客观存在的，只是我们人类计算不出来」。Strategy = 形成该决策的 <strong>Insight（洞察）</strong> + <strong>匹配 Insight 的行动方案</strong>；后文用 Strategy 一律偏「策略」义。</li>
+<li>限定条件：选择 A 业务还是 B 业务，本质是财务资源、高管注意力、人力资源的配置；且「时空变换了原来的Strategy可能就不成立了」，引《素书》「<strong>失其所强者弱</strong>」——同行也用了或找到应对办法，优势即消失，需要新 Strategy。</li>
+</ul>
+<h3>一、市场体量（TAM: Total Addressable Market）</h3>
+<ul>
+<li>「如果只能看一个要素，我们看什么要素呢？就是这个行业的体量。」很多企业「在这一步就已经决定成败了，和后面的员工老板多努力啥的一点关系都没有」，典型错误是估得过大或过小。</li>
+<li><strong>投入合理性取决于对市场将来价值的判断</strong>：新兴大机会早期普遍巨额亏损（全球打车大战、外卖大战、电动车）。美团融资时某投资商 memo 写「王慧文 is over-aggressive」；乐视高管反而认为蔚来「有点保守」（蔚来当时烧了约 50 亿美金，而特斯拉当时才三四百亿美金市值，老王说「一万亿美金是个很确定的事情了」）。外卖业务历史总计亏损约 <strong>130 亿人民币</strong>（不到 20 亿美金），而今天外卖在美团估值里大概占 <strong>1000 亿美金</strong>，「站在今天你看这个投资回报率还挺高的」。判断对了且尽早投入即获战略先机；反之（共享单车式投入过多，或足够大的市场投入不足）掉坑。</li>
+<li><strong>误判的普遍性</strong>：IBM 总裁小沃森曾说「也许5台计算机就能满足全世界的需要」；美团多数业务不是中国第一家（美团酒店 2013 年才做，携程 2000 年成立；猫眼 2012 年做，先行者格瓦拉后转去做羽毛球馆预订，而猫眼现在港股上市市值约 <strong>140 亿人民币</strong>）；到家美食会 2010 年起步、2013 年北京一两万单，因对标 GrubHub（上市时约 30 亿美金、20 万单）而低估体量、不敢投入。老王自承也犯过同类错误（看 GrubHub「做了10年才上市且经过一次合并，每天才二三十万单」，觉得行业太慢太小），靠组织保障（专职调研外卖的产品经理）发现饿了么「不亏钱经营、年增长率 200%、一天几万单」，推断需求强烈，拟合出「一天 1000 万单」——今天看仍低估一个数量级，但已是当时全行业最激进的估算，且大于美团当时所有业务（餐饮团购约 300 万单）。2015 年初融资时老王答「四五千万单」，并由此观察到不同段位投资人的差距：全球顶级投资人早已自行估算且结论相近，二流投资人听逻辑后才认可，「估算对了的那个投资人那一轮投了美团很多钱」。</li>
+<li><strong>三种估算方法</strong>：① 用现有行业体量与增速拟合，并「不断地对齐拟合，拟合得越准越有竞争力」；② 回到人类根本需求与社会化分工趋势——家庭规模变小使做饭失去规模效应、人口密度高使一次带多份餐可行、手机普及使系统派单调度可行（到家美食会是人工派单）、国内电单车成本全球最低，每一项成本降低都会压低打平客单价、扩大市场空间；③ 类比法——参考日本：提供社会化餐饮解决方案的是便利店，用日本便利店体量测算中国外卖体量。</li>
+<li>过程中最常见的问题不是估错，而是「<strong>不随时校正自己对市场体量的判断</strong>」；老王刻意多讲重要性、少讲方法论，因为「大部分的人是对这件事的重要性认识不足」。</li>
+</ul>
+<h3>二、规模效应</h3>
+<ul>
+<li>定位：「<strong>规模效应是商业世界里的万有引力</strong>」，其重要性如物理世界的万有引力；万有引力大小决定星体大小，规模效应决定生意能做多大。</li>
+<li>定义更新：机械化时代的旧定义是「卖得更多→建更大工厂→采购更多原料／摊低固定成本→成本更低→卖得更多」的正反馈；老王给出的今日定义是「<strong>交易额/客户使用量足够大之后所产生的客户体验优势或成本优势</strong>」，具体是哪一种取决于生意模式。两个层面：不同生意天生规模效应不同；企业发展中越早抓住有规模效应的要素越占优。</li>
+<li><strong>1. 曲线形状（配图 P11）</strong>：横轴「规模」、纵轴「规模效应」（指规模导致的成本优势或体验优势），三条曲线在中部相交——<strong>A 指数增长</strong>（网络效应，互联网价值与节点数平方成正比；典型是社交网络／微信，电话网亦属此类；「Critical Mass／关键规模或临界规模」：先过临界点会迅速拉开差距）、<strong>B 线性增长</strong>（淘宝：每多一个用户就增加一点价值、用户间无竞争）、<strong>C 对数增长</strong>（规模到一定水平后效应增长变缓，常因「双边网络且同边负效应」——打车最典型，单子被抢走就没了；外卖同边负效应较低、商家服务弹性大、配送员可拼单，故比打车稍好但比京东弱）。C 曲线解释「淘宝做到今天竞争对手在变多」（2010 年京东、现在拼多多）、以及外卖与饿了么长期共存：规模效应不够强，且两者「同质化定位」下比拼配送时长、商家数量、客服体验（微信与 QQ 则是差异化关系，源于 13 岁后不想与父母同网的文化隔阂，类似 Snapchat 之于 Facebook）。
+<ul>
+<li>课堂举例（无规模效应／反规模效应）：理发店、连锁理发店（有一定）、奢侈品限量款（无）、艺术品（<strong>反规模效应</strong>，量越大越不值钱）、软件外包（有但不大）、纯广告设计（无，广告媒体则有）、二级市场投资（「据说巴菲特的公司只有25个人」，有一点点但很小）。规律：「和人的个体的创意关系很大、和人的个体主观能动性关系很大的就没什么规模效应」。</li>
+<li>配图（P11 唯一一张图）：坐标轴标注「规模效应」（纵）、「规模」（横），A 曲线陡峭上翘、B 为直线、C 先快后平，三线交于一点，右侧分别标 A / B / C。</li>
+</ul>
+</li>
+<li><strong>2. Scope（起作用的范围）</strong>：全球型（WhatsApp、Facebook，微信也有但被语言文化隔阂阻挡）、全国型（淘宝，乌鲁木齐用户可买浙江商品，「不存在你守着一个区域的可能性」，进入壁垒高）、城市型（打车与团购）、<strong>蜂窝型</strong>（外卖：清华占有率 90% 与北大无关，「你在一个地方做成了，在下一个地方依旧要打巷战」）。蜂窝／城市型无论攻防都是地面巷战、发展周期长：团购 2010 年起步、2011 年底美团已成行业第一，但到 2014 年在厦门仍非第一。「规模效应的曲线形状和起作用的scope决定了很多生意的市场格局。」</li>
+<li><strong>3. 曲线参数</strong>：即便同为线性或指数，斜率／参数也可大可小。案例 Facebook vs MySpace：2010 年美国仍是 MySpace 流量更大，MySpace 曾以 <strong>5.8 亿美金</strong>估值卖给新闻集团，而 Facebook 当时估值仅几千万美金；差别在 MySpace 做陌生人社交、Facebook 做熟人社交网络——Facebook 从常春藤「一个学校一个学校做」，每开一所学校就对比用户活跃度，均高于 MySpace，因真实好友关系对活跃与留存作用巨大（引 51.com 数据：中国人里真正能用好陌生人社交网络的人约 <strong>2%</strong>）。</li>
+<li><strong>4. 要素的规模效应（经营取舍）</strong>：业务已选定后，要逐个判断哪些要素有／无／反规模效应，用于商业模式设计、战略与管理取舍。
+<ul>
+<li><strong>管理是反规模效应</strong>：「只要能把事干了，人越少越好」，正确逻辑是事情太多迫不得已才加人；业务强规模效应会抵消管理的反规模效应。</li>
+<li><strong>加盟 vs 自营</strong>：美日加盟比例远高于中国。原则是「把有规模效应的留在品牌商，把没有规模效应的放给加盟商」——麦当劳的产品库、原材料（供应商夏晖）、7-11 的选品／系统／供应链有规模效应，握在品牌商手里；单店员工是否认真工作等无规模效应要素交给加盟商（原文提 7-11 品牌授权约拿 2%）。</li>
+<li><strong>千团大战开城数</strong>：城市级规模效应似乎支持「少开城市、集中资源」，但<strong>集中力量在少数城市的公司都输掉了</strong>。当时省级城市约 30 个、地级市 300 个、县级市 2000 个；同行有开 25–30 个、150–200 个城市的，<strong>美团开 94 个城市</strong>，前两类都输。原因是多个要素的规模效应相互博弈：① 2010–2011 年流量来自 hao123 等网址导航与团 800，hao123 每个行业只放 1 个「名站」和 6 个「酷站」、且是全国售卖（Web 无 LBS），进不了前 6 就没有流量，因此<strong>营销的规模效应</strong>要求足够多城市分摊费用；② 开 150–200 城则亏损大、人才稀释，体现<strong>管理的反规模效应</strong>；③ <strong>产品研发的规模效应</strong>——外卖若要有竞争力的产品，一年研发成本差不多 <strong>20 亿</strong>，按每天三四千万单摊到每单约 <strong>2 毛钱</strong>，若只有 1000 万单则每单 6 毛，而行业每单净利只有几毛钱、配送成本每单 <strong>7 块钱</strong>，「单量不够单纯研发就导致亏本了」。</li>
+<li><strong>资本市场与直营边界</strong>：百度外卖只直营北京、饿了么直营 80 城、美团直营 200 城，其余加盟。管理能力强的公司反规模效应更小；城市达到规模效应门槛后包给加盟商更易创优势，未达门槛则加盟商能力不足；代理 20 万人口城市需投入小几百万，而代理商几乎拿不到风险投资，涉及<strong>资本的规模效应</strong>；直营太多又因管理反规模效应影响整体业绩与融资能力，「要找到最合适的直营规模」，「这个点就是试出来的」。</li>
+<li><strong>中国为何仍以自营为主</strong>（前文思考题的答案）：① 市场红利还较多，「一个产业成熟就意味着你能犯的错误空间越来越小」；② 商业周期短，错误认知尚未被纠正（老王判断疫情会让更多连锁企业转向加盟，因加盟共担风险成本收益、缓冲更大）；③ 互联网带来研发规模效应（如链家规模大可养更多研发，形成产品优势）。</li>
+</ul>
+</li>
+</ul>
+<h3>三、马太效应</h3>
+<ul>
+<li>来源《马太福音》「凡有的，还要加倍给他叫他多余；没有的，连他所有的也要夺过来」。老王自述因农村出身长期「很痛恨这个理论」、不能正视其科学性，但强调「<strong>马太效应是社会学的主体理论，就像进化论在生物学中一样，马太效应是商业世界的进化论</strong>」。</li>
+<li>成因（老王的解释）：「我们在很多领域里没法做判断，导致我们只能跟随看起来正确的人判断或者跟随大众的判断」，被跟随者因而进一步获益。</li>
+<li>作用场景：风险投资正加速向头部品牌 VC 聚集（钱本无差别，但创业者、IPO 大基金、求职者、地方政府批地造车都以「投资人名气」作判断依据——美团 IPO 路演时十多个业务只能讲半小时，投资人会看由哪家风投投资）；「马太效应决定了有些行业只有3家」，如早期搜狐、新浪、网易三家门户。</li>
+<li><strong>成为受益者而非受害者</strong>：红杉快速投资雅虎（2 个年轻人、200 万美元估值，红杉翻倍投）的理由是行业刚起步、从业者差距只有几周，抢先投会产生「红杉花大价钱投了2个大学生」的话题效应→流量→光环效应→人才简历优先→下一轮融资的正循环。「这个话题性本身就会给雅虎这个网站带来很大流量。」</li>
+<li>早期产品可以很糙：美团外卖起步时产研团队薄弱、靠客服打电话给商家下单、logo 被知乎评论「像屎一样」，「一旦形成了马太效应，很多问题也就迎刃而解了」；反之「如果一个事情一开始什么都完美，你的同行们还没有脱颖而出，那说明你进入了一个错误的行业」。今日资本约 2008 年投京东时给的钱远超京东想融的额度，判断信号有二：销售额快速增长、网上非常多人骂京东——「有人骂还快速增长，说明需求旺盛，边骂边用」。「这个时候最重要的是驱动你的业务进入马太循环。」</li>
+<li>总结句：「<strong>所以我们要尽可能抓住有规模效应的要素，尽可能减少反规模效应，尽快形成马太效应。</strong>」</li>
+</ul>
+<h3>四、市场集中度</h3>
+<ul>
+<li>规模效应、马太效应、反规模效应是市场集中度的决定性要素。「市场体量可以很大，如果市场集中度不够高的话，也产生不了很大的企业」；典型是中国餐饮（大行业小企业），美国也出过麦当劳这样千亿美金公司。「不要觉得这个行业很大就立即大规模投入」。</li>
+<li>两种判断法：① <strong>CR</strong>（如 CR3 为最大 3 家市占率，中国电信行业 CR3 = 100%）；② 讨论「最后剩下几个企业」——1 家 / 2 家 / 3 家 / 7 家 / 无数家，<strong>7 是人的认知常数</strong>（Web 时代主导航项一般不超过 7 个按钮）。「我们应该在尽早判断出行业终局集中度」。</li>
+<li>终局家数决定初期策略：竞争最惨烈的一般是剩 2–3 家，只剩 1 家反而不激烈（长视频网站 16 年未盈利、每年每家亏几十亿、累计亏掉 1000 多亿，是最惨烈的行业）；只剩 1 家要尽快形成马太效应（一般是指数级规模效应行业）；大部分行业剩 2–3 家，故要尽快冲进领先 2–3 家——「不仅你知道，投资人也知道」，不在前三就拿不到钱；但也不宜过度投入，否则低 ROI 的投入长期成为包袱，「从一开始的决策就要为这个行业里有 2 家长期发展而做准备」。</li>
+<li>家数还决定竞争战略：房地产公司数量极多、无强竞争关系，「老板之间的关系都很好」，关键不是同行竞争而是让客户觉得你独特，故按波特三战略应走<strong>差异化</strong>；只有 2–3 家时很难差异化（互联网尤其难，「除非你假定你遇到了一个很弱的同行」）。</li>
+<li>对比：社交网络早期投入小、产品好即自然增长，规模效应起作用后进自增长飞轮；团购必须大投入。美团千团大战的策略是「<strong>确保自己的体量在行业前三，要做前三里ROI最高的而不见得体量是最大的</strong>」——顶级投资人既判断行业多大，也判断最后剩几家，且能拿到所有公司数据。</li>
+</ul>
+<h3>五、产业链</h3>
+<ul>
+<li>行业大不等于每个环节都一样：房地产含万科、链家、建筑公司、设计公司。每个产业链都有<strong>链主</strong>，「链主才是这个行业里生存最好的角色」，在产业变革中更有主动权（电脑行业链主是微软；微软做云计算后「CPU和操作系统不直接卖了，而是放在云上卖」，链内不强势者会被动）。</li>
+<li><strong>微笑曲线</strong>（原文称「一个台湾同胞发明的」）：生存最好的是最上游接近核心供应资源、与最下游接近消费者的企业（沃尔玛、7-11 属后者）。链条长的行业适用；更复杂的行业涉及<strong>生态企业</strong>——Unity 做游戏引擎，若只是技术提供商做不到 200 亿美金市值，靠素材商店、用户端分发建起生态。</li>
+<li>Amazon 出版生态：卖书 → 书评 → Kindle 电子书 → 买断版权电子化 → 让作者直接用 Kindle 格式写作、写完再出纸质书（把过程反过来），在推动行业数字化线上化中「大幅提高了行业效率」。（对比中国：卖书在京东／当当，书评在豆瓣，是分开的。）「如果做生态能提高效率，那么你要么成为生态建设者，要么加入那个生态成为一员，否则就会被生态淘汰掉」；但「有的行业没有生态，你硬要搞生态就会掉到坑里去」。</li>
+<li>外卖小生态案例：起步时市场上有 30 几家外卖公司，美团报价收购被拒（对方自认「有产品有技术有客服，是一个全功能的公司」）；老王当时判断「这个行业里最后只能剩两三家」，听者觉得狂妄。美团自建后，老王劝后来想被收购者转做生态：因管理配送员具反规模效应，美团与饿了么必然「把小的城市拿出来做代理」+「给配送业务发展很多加盟商」，故要么做几十万人口小城市的外卖代理商，要么做配送加盟商——两者都不需研发团队，「做出裁掉研发团队这个决定是个很艰难的决定」；果断转型者生存不错，游离于生态之外者被淘汰。</li>
+<li><strong>波特五力模型</strong>中与产业链相关的是上下游关系：核心变量是<strong>上游或下游的市场集中度</strong>。「对一家公司而言，最好的情况是上下游的集中度都很分散，就只有你的集中度很高，不过这种运气不是总有。」</li>
+</ul>
+<h3>六、先发与后发</h3>
+<ul>
+<li>先发优势是主体：创新者标签、吸引领先人才、提前知道坑、积累不平等的战略资源；「整个商业里先发优势是主体」。但因其「可怕」常使人在后发仍有机会时放弃进场，故重点讲<strong>后发优势</strong>（美团除团购外很多业务都是后发）。</li>
+<li>后发三个优势：① <strong>不必再说服很多人</strong>——老王与王兴 2003 年起做社交网站、2005 年才出校内网，中间两年做「多多友」，「花了两年时间想用一句话描述这个产品，但是始终没想出来」；对照乔布斯 80 年代末介绍 PC 的「电脑就是人类思考的自行车」（以生物移动一公里消耗能量排名，蜂鸟第一、人类靠后，有了自行车大幅提升）。「在抽象层面人类是热爱创新的，在具象层面人类是恐惧创新的。」② <strong>知道这事一定能实现</strong>（先搞原子弹和后搞原子弹的不确定性完全不同）。③ <strong>后发者思维更常规、盲区更小</strong>——创新者思维独特但有认知盲区（沃兹做 PC 出于自身需求，乔布斯才有商业思维；莱特兄弟不知道飞机有什么用与商业模式；自行车源于欧洲叛逆年轻人标新立异）。</li>
+<li>案例：饿了么不是第一家做互联网外卖，但第一家取得突破——创始人到学校数外卖员进出判断需求，给商家做管理软件（网站下单免手抄、勾选完成、显示等待时长），商家主动把外卖铃声设为「点外卖请用饿了么」、把有消费者电话的账单本交给它群发短信；不必补贴用户、不必说服商家、不必自建配送，「从起步做到十几个城市基本没亏钱还有200%左右的增长」。但正因性价比太高而不断重复同一过程（只去外卖需求已旺盛的学校），只发掘到最早期用户与商家，<strong>没开大学生数量最多的武汉</strong>。美团按大学生数量测算市场（调研上交在校生数与订单量、算人均月订单量后估出 200 万单）决定进增量市场，起步开 20 城（「只能招到20个城市经理」）、2 个月后 60 城。老王决定进场的两个判断：① 这是个大生意（市场体量）；② 这个市场不会只剩下 1 家（集中度）。饿了么最后卖掉估值 95 亿美金。</li>
+<li>后发者敢激进的原因（呼应蔚来）：「知道这个市场非常大且不会只有一家」；而先发者 Elon Musk 在特斯拉过程中多次因没钱差点倒闭、一度想卖给 Apple 未被接受（原文注明他不是创始人而是投资人，后因资本市场号召力出任 CEO）。</li>
+<li>「一言以蔽之……创新者和后发者的根本差别是<strong>创新者通常有思维盲区，而后发者思维盲区会小些</strong>。」</li>
+</ul>
+<h3>七、增量与存量</h3>
+<ul>
+<li>任一时间点都要知道在做增量还是存量。存量市场对后发者「差不多全世界都在与你为敌」，格局变化可能性大幅降低，对组织要求也高，最好在增量市场发展。</li>
+<li>衡量标准是<strong>渗透率</strong>（如一天几百万张机票中多少由互联网卖出），「当这个比值超过50%之后市场格局要变就很难了」；互联网生意里增量与存量的<strong>获客成本差别起码是十倍</strong>，「单单一个用户获取成本就会导致这个生意不成立」。</li>
+<li>存量仍有机会，取决于「在多大程度上和第一名做差异化」：百事可乐面对市占率一度百分之九十几的可口可乐与「可乐就是可口可乐」的心智，约翰·斯考利利用 13 岁叛逆期不认同父母消费品牌，把「站在未来的100年来看」的新出生人口当增量市场，喊出「年轻人应该喝百事可乐」——「这个口号是可口可乐是打不了的」，且让这批人变老后仍因觉得自己年轻而继续喝。</li>
+</ul>
+<h3>八、高频低频</h3>
+<ul>
+<li>互联网常用策略「<strong>高频打低频</strong>」：低频行为（订酒店）发生时，用户倾向打开手机里已装且恰好有该功能的 APP，而非去应用市场下载新 APP；高频在获客成本、留存率上有优势。美团酒店比先行者晚 10 年进入却后来居上，另一重要原因是 2010 年在线预订渗透率仅 10% 左右、增量巨大。</li>
+<li>换机（约 2 年一次）时多数人「想到什么装什么」，高频软件先被装回且位置靠前（微信在手指最易触处）；微信因打开频率极高几乎没有启动时间、手机厂商还为其做启动优化，使微信支付即使不在主界面也能有优于支付宝的体验，「这点时间上的优势对消费者潜意识的影响是巨大而潜移默化的」。</li>
+<li>低频业务的活路：<strong>深入产业链</strong>（链家有中国所有小区的户型图，起步是二手房公司而非网站，经纪人自营二手买卖与金融服务；老王自己做过二手房网站，因太重很快不做），或<strong>与高频合作</strong>（微信入口里的贝壳找房）。美团虽吃饭高频但相对聊天仍低频，故与微信合作，且做得很重——给餐饮商家提供供应链服务（快驴）、做餐饮管理软件。</li>
+</ul>
+<h3>九、入场时机</h3>
+<ul>
+<li>「<strong>天时大于地利，地利大于人和</strong>」，明确与孟子「天时不如地利，地利不如人和」相反，并给出反驳：孟子既未给出历史上多少次战争天时输给地利／地利输给人和，例子「都是随手编造的」，且战争成立的理论不必然在商业成立。</li>
+<li>时间窗极窄：「一个行业的入场时机很多情况下也就是3个月」。团购美团 2010 年 3 月 4 日上线，随后一个季度几百家进场，「这3个月没进场的公司就已经没戏了」；社区团购在不到一个季度里美团、拼多多、阿里、滴滴、京东都决定进场。「这个时间窗就像天上的闪电……闪过了机会就没了」。</li>
+<li>难在区分真机会与泡沫：2000 年左右人工智能（80 年代末火过一波）招不到学生；社区团购 2018 年底已有大量创业公司、现大多不在；大学时已有老师研究 3G、水木清华创业版每隔一阵讨论 3G 创业，2009 年有人号召创业时回帖称「3G创业已经有过好几波了，自己的团队刚刚解散」；2008 年左右赶集花很多钱做诺基亚塞班客户端但技术不成熟。且「每次机会都有创业者蜂拥冲进去，也有投资人FOMO大把投钱进去，所以即便是错的机会还有可能拿到钱」。老王与王兴 2003 年做社交网站、2005 年做校内网，第一波 30 几个同行、第二波又 30 几个，「校内网团队是唯一2次机会都参加了的团队」。</li>
+<li>两个结论：借<strong>马克·安德森</strong>「如果你相信一件事早晚会发生，你就每3年试一次」；老王自己的结论「<strong>只要你没有倒闭，就是早入场比晚入场好</strong>」，难在「怎么扛住别倒闭」。</li>
+<li>大公司难处：晋升答辩委员会被成熟业务管理者把持，新业务话语权不够、成果难评审，内部人员追涨杀跌，长期无进展的业务留不住优秀的人，需负责人有强大心志与领导力支持。小公司难处：无进展时优秀的人被挖走、团队自我否定；CEO 见投资人媒体招人、精力离开业务，实际管事的 CTO 受外部职位诱惑并怀疑方向，CEO 坚持则被认为听不进意见、放权改版又可能颠覆原想法，「大部分创业团队会在第二年年底解散」。比喻：创业项目组「脆弱得像人体一样，几分钟不呼吸就死掉了」，离时间窗越远，停止呼吸的时间越长。</li>
+<li>时间窗如何打开：「<strong>所有伟大的需求都一定会用错误的方法或在错误的时间点试过很多次</strong>」；由 PEST（Political / Economic / Social / Technology）等宏观要素变化形成短暂窗口。① 技术变化改变成本与体验可能性：外卖能做这么大，重要原因是智能手机普及（已有 600 元左右的智能机，配送员用得起）、电单车成本低、商家接单软件跑在手机上更便宜（抖音普及也来自便宜流量）；② <strong>从业者认知变化</strong>：技术、基础设施、成本可能都已支持，但误区需反复尝试才能排除（类比爱迪生试电灯）。校内网复用第一波创业的两条认知——真人社区粘性更高、「把社交产品搞到用户体验很好才能让用户指数级增长」是错的（故不死磕功能、把精力放市场推广）；还有六度社交理论在当时的服务器计算量承受不了，只能做「一度半」。「那些正确的认知不是一开始就在某个人脑子里……这个认知是所有创业者社区的共有知识产权」。Facebook 并非一次做对（早期总裁 Sean Parker 做过社交网站、Zynga 的 Mark Pincus 也做过社交网站）；王兴观察美国社交网站创业者，最终受益者「通常是起步就在硅谷，也一直就在硅谷混」，因而能及时捕捉趋势与正确认知。</li>
+<li>结论：「越早入场你越能积累正确认知，你越可能把握住浪潮」；不要说「兄弟们机会来了这次搞一把大的」，而要「相信这个领域早晚会成，我们要一直干下去直到这个行业成功」。</li>
+</ul>
+<h3>十、迈克波特三战略</h3>
+<ul>
+<li>成本领先（Cost Leadership）、差异化（Differentiation）、聚焦（Focus）。强调这只是「<strong>竞争</strong>」的三战略，竞争只是商业中一部分甚至不大的部分，「叫做『迈克波特竞争三战略』可能是更准确的」；提出于上世纪 80 年代，尚无互联网。</li>
+<li>需更新之处：传统 Cost Leadership 假设同品质商品只是成本不同，但互联网时代「只要做不到微信同样的规模，你就做不到微信的用户体验，因为规模就是微信体验的本身」，故应更新为 <strong>Cost Leadership 或规模效应导致的 Experience Leadership</strong>。</li>
+<li>后两个战略有效性下降：互联网平台千人千面，很难说某平台是高端或大众，差异化空间被挤压；且一家公司经营多个差异化产品比传统行业容易（QQ 与微信同属腾讯、钉钉与企业微信）。「在互联网行业要走差异化路线，很可能需要建设在一个『你的竞争对手组织能力不太强』的假定下」；放大 Focus / Differentiation 有效性的办法是采用竞争对手难以建设的组织能力（京东自营电商的组织能力阿里一直建不出来），而有同行用 Focus 解读与美团的竞争，却没认识到「大家组织能力非常相似」。</li>
+</ul>
+<h3>十一、标准化战略和有效战略（老王自创议题）</h3>
+<ul>
+<li>明茨伯格讲战略 10 大流派，MBB 等咨询公司有各自方法论（如波特五力与三大战略），但「迈克波特作为战略大师他自己的企业也倒闭了」。广为流传的理论落到具体公司常常无效，「有效的战略可能常常并不广为流传」。</li>
+<li>类比医生治病：根据症状猜测病症、提出疗法，有效说明猜对，否则换一种；同症状因病因或体质不同疗法也不同（举老王自己对汗水过敏的例子）。企业战略同样有「猜测、假设、验证」过程，但反馈周期远长于治病——「做一个战略转型和落地要2年时间很正常，一旦失败了几次之后公司可能就完蛋了」。</li>
+<li>标准化战略流行是因可规模化复制，但有效战略需很多要素叠加（「就像人类能进化到今天其实是很多复杂的要素集合到一起」）。故后文少用「战略」、多用 <strong>Strategy</strong>：战略很少，Strategy 可以有很多条，应落实到业务选择、资源分配、商业模式、产品设计、品牌营销、经营管理、组织文化、技术选型等各方面。「如果一个简单的一两条战略就能有效的话，就证明你的业务经营、组织情况、产业状况还没到深水区。」推荐《好战略、坏战略》（不教怎么做战略，但讲为什么有些战略是坏战略）。</li>
+<li>两种常见错误认知：<strong>决定论</strong>（认为自己岗位决定一切）与<strong>无用论</strong>（认为自己部门没啥用）；美团大大小小几十个部门里两种都很多，市面书为营销常宣扬决定论，「但其实不是这样，每件事的成败是多个要素决定的」。</li>
+</ul>
+<h3>Q&amp;A（战略部分）</h3>
+<p>共享单车规模效应不强：单车产量达到一定水平后成本不会显著降低（一年几十万辆与几百万辆成本差不多）；用户端单车越多行业体验越好，但对某品牌的体验差别不大；且不少城市是配额制、需竞标，政府不会只选一个供应商，「所以就更是最终只剩下两三家的格局了」。</p>
+<hr />
+<h2>三、Strategy for Product（P26–P34）</h2>
+<p><strong>核心主题</strong>：PMF、《创新的扩散》、STP、4P 不是四个割裂的概念，而是「互相影响互相印证」的一套找切入点的方法论——「一个产品或者一个业务最优雅情况下，会同时符合了这四个概念的理论」。</p>
+<h3>一、PMF</h3>
+<ul>
+<li>PMF（Product Market Fit）最早由 Benchmark Capital 提出、马克·安德森发扬光大。直译「产品匹配一个市场」，老王认为更准确的是「<strong>为市场匹配一个产品</strong>」，「如果为了产品而找一个市场，那就做反了」。</li>
+<li>无论目标市场多大，最开始都要找「更锐利的切入点」；「这个PMF选择的越犀利，那早期的ROI就越高，成功的概率就越高」——注意是<strong>切入点</strong>而非最终目标市场。</li>
+<li>三类失败：没找到 PMF 却发力（早早把钱或信心耗光）；找到了 PMF 却不发力猛搞；更多团队在找 PMF 的过程中丧失信心散掉。</li>
+<li>《创新的扩散》、STP、4P 都是帮你找 PMF 的工具。区别在于：STP、4P 在《营销管理》里用于<strong>最终目标市场与商业模式设计</strong>，此处用于<strong>寻找切入点、找到 PMF</strong>。</li>
+</ul>
+<h3>二、《创新的扩散》</h3>
+<ul>
+<li>用户按接受速度分 5 类；「极少情况下会一个产品各阶段用户的接受速度差不多」，iPhone 也做到第四代才大红大紫。「有一部分用户在产品还很糙的时候就愿意用，要优先匹配这部分用户的需求」；能分清扩散阶段并据此设计产品「会极大的提高ROI」，待资金、组织能力、研发能力上来后再拓展人群。</li>
+<li><strong>配图（P26）</strong>：钟形扩散曲线，按占比分为「创新者 2.5%」「早期采用者 13.5%」「早期大众 34%」「晚期大众 34%」「落伍者 16%」五段（红／橙／黄／绿／蓝色面积图）。</li>
+<li>阶段差异：Innovator 阶段产品「<strong>简单粗暴有效</strong>」，核心是「为什么在这个时间点能实现了」——因出现突破点，「其他的功能做不做没用」；到 Early Adopter 阶段<strong>易用性</strong>开始重要（乔布斯在 PC 史上重要贡献是图形界面，大幅提升易用性、降低使用门槛）。「我们只有在关键变化导致的可行要素里，抓住关键点来推动这件事，然后投入足够多资源来把它最大化，我们的产品才能做得足够犀利。」</li>
+<li>美团外卖路径：校园用户 → 白领 → 送药和水果 → 未来目标「3 公里内啥都能送」，但「万物到家这一定不是第一天就做的事情」。早期内部运营系统很差（客服手抄客户信息再打电话给商家下单、无线上支付、货到付款、平台不提供配送），「这么糙的产品，当时就使用外卖的用户肯定是早期用户」。饿了么与美团最初都切校园；白领市场对时效要求高（吃完要开会）、当时由到家美食会在做，而校园用户「反正很多用户也是在打游戏，对时效要求不高」。</li>
+<li>如何找到 Innovator / Early Adopter：最好自己就是或常与之混（沃兹动手能力最强、乔布斯销售能力最强）；若不在圈内（如美团做 to B 餐饮软件而公司没人开过餐饮店），就用正确划分降低寻找成本。<strong>年龄</strong>是重要维度，引英国科幻作家道格拉斯·亚当斯的「科技三定律」（出生时已有的科技稀松平常；15–35 岁诞生的科技将改变世界；35 岁后诞生的是违反自然规律要遭天谴的）。</li>
+<li>马占凯做搜狗输入法时去看输入法用户论坛——「一个用户用了输入法之后还会去输入法的论坛里去评论那么他大概率是Early Adopter」，看完整个论坛「对于如何做产品心里就有了一个大致的图景」。爱好者社区通常就是 Early Adopter 聚集地；输入法社区用户「可能还不到10万」但理解深刻，故有说法「在一开始的时候你宁可让1000人love你的产品也不要让10000人like你的产品」。小米最早「为发烧友而生」、把种子用户集中到 MIUI 论坛同理。「创新产品最开始基本上都是为了一小波人而设计的」。</li>
+</ul>
+<h3>三、STP（Segmenting / Targeting / Positioning）</h3>
+<ul>
+<li>定义：S 对市场做划分；T 在划分完的市场里选一块作目标市场；P 是「市场和产品（供给端）的认知连接」。老王强调「千万不要觉得听不懂的理论才厉害」，STP 简单但「有非常神奇的效应」，可大幅提高找到 PMF 的效率。</li>
+<li><strong>1. Segmenting（选对坐标系）</strong>：「很多事情难解决可能就是坐标系选错了」。经纬度用球面坐标系把 3 个参数缩为 2 个，且经度与时间相关、纬度与温度相关，参数「和生活场景直接相关」；「我们在分析一个业务搞不明白的时候，可以换个坐标系搞一下」，把哪些要素选入坐标系「非常根本性地影响你对这个行业和生意和产品的看法」。
+<ul>
+<li>零售例：可支配收入、<strong>用户的时间冗余度</strong>（影响对距离的感知）、位置。某公司定位「Women, married well or divorced well」（女的 + 财富水平高 + 有时间）；「Women work well」是有钱没时间的效率型消费，「不能立刻找到自己想要的东西就会很生气」，而有钱有闲者「会觉得场子绕一点也没啥」；老年人有散步需求、无通勤需求，与上班族对房子需求不同。要素选得过多会把市场分割太细而无法分析。</li>
+<li>引《金字塔原理》<strong>不重不漏</strong>（MECE）：「不重不漏是正交分解的文科表达，正交分解是不重不漏的理科表达」。王兴：「如果你分析得足够好，那么决策会自己呈现的」；决策艰难可能是没选对维度和颗粒度。</li>
+<li>市场边界取决于「你心里有多大的东西」：看得足够大，PC 与商用电脑、钉钉与微信都在同一市场。阿里「来往」直接 copy 微信、投入大却没水花（社交是指数级规模效应，应走差异化）；产品经理「无招」提出差异化做出钉钉，「这一刀切得很好」，至今领先（将来会不会被企业微信追上「不好判断」）。「Segmenting这件事你不见得一定要划分地很细，如果你维度选得特别好的话一刀就够了」。</li>
+</ul>
+</li>
+<li><strong>2. Targeting</strong>：不是 S 完了再 T 的流水线，T 找不到往往要回头重做 S（维度或颗粒度不对）。要分清「找切入点」还是「找目标市场空间」——校内网切入点是校园市场，目标市场仍是所有人群。选切入点要选长期对自己最有利的，避免各搞 5 年后交叉竞争时才发现是「不平等竞争」。
+<ul>
+<li>上节课作业答案：「<strong>淘宝和京东谁的规模效应更强？其实是京东更强</strong>」，但今天淘宝市值大得多。「规模效应不是商业的唯一理论就像牛顿力学只在宏观低速的情况下成立……规模效应虽然是商业世界的万有引力，速度是商业世界的相对论」；淘宝因模式更轻而速度更快，「当速度更快和规模效应更强的竞争的时候谁会赢呢，不知道」（中国看似淘宝赢京东，美国是亚马逊打赢 eBay；淘宝是中国的 eBay、京东是中国的亚马逊）。两者最初选了不同市场：淘宝选服装、京东选数码 3C。「小真理的对立面是错误，大真理的对立面是另一个真理」；选 T「不光要关注市场的大小，还要关注规模效应和速度」。</li>
+<li>亚马逊是「只有……在第一天的时候就真正想过切入点」的公司：目标 Everything Store，切入点选卖书，六个理由——① 书 SKU 足够多，无论什么城市总有买不到的书；② 美国的书非常标准化；③ 物流仓储上不怕压、不过期、不怕摔；④ 早期电商怕假货，而「盗版书里的知识也是真的」；⑤ 客单价不算太高；⑥ 互联网早期用户教育水平高，与买书用户匹配率高。对比中国：当当同样从卖书切入但「没有抓住合适时机尽早迭代到Everything Store」，8848 一开始就是 Everything Store、创始人 think big，但「一开始就那么复杂的SKU早期企业的经营能力很难hold的住」。</li>
+<li>警惕 T 选得太大而被「专注」战略肢解：男装里西装、牛仔裤、T恤、衬衫各有品牌；Craigslist（类似 58 同城、不到 100 人、利润几亿美金）每个板块都被别的公司替换掉（有人做过一张把首页每个板块换成另一家公司名的图）；百度作为通用搜索引擎，「你现在不会去里面搜衣服，你也不太会去里面搜餐馆」。选 T 时「脑子里要存在着产品设计、想着营销效率、想着组织能力、想着资金效率」——Craigslist 不细分是因每个板块都要成千上万人的团队。</li>
+<li>美团外卖从校园起步的另一层原因：学生密集、商家配送简单、雇勤工俭学的学生送「每单成本1块钱」，不必自建配送；自建配送对组织能力要求高且耗巨额资金，作为晚 4 年的后入者很难说服投资人（当时到家美食会自建配送已做 4 年）。校园市场能较快做出可观单量，并「建立起初步的组织能力、系统能力以及投资人的信心」。</li>
+</ul>
+</li>
+<li><strong>3. Positioning</strong>：「对于用户来说，你的产品是什么，用户为什么要选你的产品」，与用户心智直接相关（参考《定位》《二十二条商规》）。百达翡丽广告词「没有人真正拥有百达翡丽，你不过是为后代保管而已」是传家宝定位。饮料可按茶饮/碳酸、有糖/无糖划分：元气森林的 <strong>P</strong> 是「无糖碳酸饮料」，<strong>T</strong> 是「认为高甜度饮料不健康同时身体比较好没必要喝完全无口味饮料的人」（老王自嘲只能喝矿泉水或无味苏打水，不是目标用户）。「T更偏需求和客户而P更偏供给和产品，高效的营销是能快速把T和P关联起来的营销」；「一个to C的产品经理如果不懂营销那么说明这个产品经理还没入门」。</li>
+</ul>
+<h3>四、4P 理论</h3>
+<ul>
+<li>Price / Product / Place / Promotion（价格、产品、渠道、推广）；老王倾向认为有顺序：<strong>Price → Product → Place → Promotion</strong>。「<strong>定价决定产品，而不是反过来</strong>」，类似需求与供给的关系（规模化生产行业里需求比供给重要，定价影响需求、产品是供给）。例：消费者愿为智能手机第一品牌付 1W 元，与 iPhone 制造成本是 1 千还是 5 千无关；「iPhone利润的市占率远高于出货量的市占率」，第一品牌的炫耀性溢价使产品不必处处令人满意（「消费者也可以装作产品没问题」）；油车高端车与低端车底盘可能一样，低端车只是减配。</li>
+<li><strong>Place（渠道）</strong>：宝洁的渠道是沃尔玛、淘宝京东；游戏厂商的渠道是手机电子市场与抖音。「最好的情况是你的STP和渠道产生了共振」——二次元游戏题材与推广渠道都在 B 站，目标用户、题材、渠道高度集中，成功率大幅上升。</li>
+<li><strong>综合案例（校内网 vs 多多友）</strong>：多多友「是个所有人都能用的网站」、怎么搞都没起色；2005 年春讨论是否市场选得太泛，2005 年底选细分市场上线校内网。产品做得极切合学生需求，2006 年秋新生入学时「甚至有学生觉得校内网就是一个学校官方的网站」——能用「校内网」这个品牌名，正因只选了校园市场（想象仍叫「多多友」会不会被误认官网）。为强化 P，注册限定大学 IP 或学校邮箱后缀、可选学院专业、聚合推送生源地与高中信息（「并不复杂神奇但是强化了用户对我们的认知」）；又请几百个校园大使推广，学生人群密度高使推广成本低（全国推广则得央视打广告），实现 Place 与 Promotion 的高效；大学生接受新事物能力和意愿更强，多属 Early Adopter / Early Majority。「一根针扎破天」，「一开始的时候不要怕把市场切入点选小了」。</li>
+<li><strong>4P 是组合</strong>：酒店预订（到店无房由平台负责找房且质量有保障，价格高一点）与酒店团购（价格低、消费者自己提前打电话确认、到店无房平台不负责）是服务与价格的对应；酒店渠道分散客、旅行团、企业客户、线上导流，价格差异大且需<strong>渠道隔离</strong>（不要让价格最高的散客变成企业客户或旅行团客户）。企业同时经营多个 4P 组合（如宝洁多个洗发水品牌）复杂度高，容易把定价、产品、渠道、营销搞乱。「用STP做完选择之后再分别应用4P」。</li>
+<li>书单：《金字塔原理》《营销管理》、马克·安德森博客 <code>pmarchive.com</code>。</li>
+</ul>
+<h3>五、互联网时代的 4P 理论</h3>
+<ul>
+<li>比特 vs 原子的三条根本差异：① <strong>比特传输速度</strong>接近光速（原子从美国运到中国即便飞机也要 12 小时）；② <strong>比特复制成本</strong>近 0（1G 片子复制近 0 成本，多造一辆宝马要几十万，有些领域甚至无法原样复制）；③ <strong>比特可编程</strong>、原子不可编程。</li>
+<li>成本结构变化：开发 Windows 的成本高于开发一款宝马车，但开发完复制成本极低（下载一份 Windows 算上带宽「最多也就几分钱」）。故比特时代「固定成本高，复制成本和运输成本低」→ 软件可无限压缩定价甚至压到 0，「定价变成0这件事本身对推广的影响就非常大了」，即影响 Promotion。组织表现：纯线上互联网公司市场部老大常是 PR 出身，而宝马、宝洁、联合利华是 Marketing 出身、PR 向其汇报；「美团的市场部是老王负责的，很长一段时间里不怎么打广告，主要做PR」。</li>
+<li><strong>360 vs 瑞星</strong>：瑞星卖杀毒软件光盘（打广告、铺渠道、给渠道分钱），Price 不低；消费者「盗版软件里常常有病毒，但我又想用盗版软件，所以杀毒软件不能用盗版」的认知支撑了其定价。360 免费后 Place 改变（官网免费下载，无渠道可分销）、Promotion 改变（免费自带冲击力、不需打广告，成为「中国互联网公司里非常会PR的一家」）。其 PR 做法：雇一批原本擅长网络写作的写手（团队约二三十人，KPI 一人每天两三篇），由产品技术团队收集各种电脑问题症状，针对「电脑蓝屏了怎么办」等搜索词写教程文章、文末附 360 下载链接，发到百度搜索高权重网站，「消费者并不觉得自己是显意识地下载了360，只是跟着教程下载了360」。</li>
+<li><strong>认知大于事实</strong>：消费者不专业、无中立评测机构（即便有也不信），「只告诉消费者你的电脑没中毒消费者是不满意的」；360 即便只是删掉拖慢速度的无关文件也「杀个毒」，让消费者感知电脑变快（「所以产品经理一定要懂用户认知懂营销」）；并用「扁鹊三兄弟」说明默默杀毒消费者感知不到。瑞星是软件公司、新版本需经销售渠道重新售卖，360 在线更新，「这就让消费者形成了『360的软件实时出现病毒实时杀』的认知」，后续还出「开机打败多少人」提示。</li>
+<li><strong>为什么免费却没倒闭</strong>：关键是「<strong>比特是可编程的</strong>」。传统行业 4P 分工明确（分众传媒赚 Promotion 广告费、沃尔玛/711/全家赚 Place 渠道费、宝洁赚 Product 的钱，Price 要被 Promotion 与 Place 分走）；360 案例中「Promotion被大幅降低了，Place没有，Price又变成0了」，但软件到用户手里一段时间后「这个Product就变成了Place渠道」，开始赚游戏厂商推广的渠道钱——「它把Product应该赚的钱变为0，将来赚Place的钱」。</li>
+<li>同类模式：淘宝对宝洁同时是 Place 与 Promotion（能下单是 Place、各种排名是 Promotion），「通过Promotion和Place二合一的方式将Place收费变为0而收Promotion的钱」；eBay 收上架费的错误在于照搬传统零售的「有限货架空间」，而电商是「无限货架空间」。Costco 把 Promotion 变成 0（白牌／自有品牌不花大量市场费），省下的费用传导为更低价格，赚的是<strong>会员费</strong>（「甚至成为了在亚马逊战无不胜的时代里为数不多的不太受影响的零售公司」）。</li>
+<li>结论：「4P理论一方面是我们做商业模式设计的框架，另一方面是定义产业链的利益分配的」；今天最厉害的商业模式是「将4P中的某一个挤压为0进而获得强大的优势，然后在另一个P里赚钱」，互联网大幅提升了这种可能性。</li>
+</ul>
+<h3>Q&amp;A（Strategy for Product）</h3>
+<ol>
+<li><strong>社区团购</strong>：「现在不是做社区团购的好时机，只是比起明年，现在更好」，若美团有更好洞见应更早进场；社区团购 T+1 送达、履约成本更低，适合对价格敏感而对时间不敏感的需求；前置仓 1 小时送达，适合对时效要求高而对价格不敏感的需求。</li>
+<li><strong>美国单一战略 vs 中国平台战略</strong>（三个原因）：① 聚合功能多导致下载包大、对网络带宽要求高，中国 4G 基础设施建设好于美国及其他国家；② 中国人均消费水平还可以（小米在中国的普通机型在印度卖不出去，印度卖得好的是低端机型、CPU 慢）；③ 美国公司有语言优势、产品默认国际化面向全球市场，汉语基本只用于大中华地区及新加坡、语言障碍大，而中国国内市场又很大，故判断多基于中国市场独特性——国际化不能把 APP 做太复杂，本地化则「用户一旦获取了你就要把用户价值最大化」。</li>
+</ol>
+<hr />
+<h2>四、Strategy for Operation（P35–P39）</h2>
+<p><strong>核心主题</strong>：「运营和经营相关的Strategy非常复杂」，本讲只讲分层经营与分类经营；引张小龙（「龙神」）「<strong>分类就是设计</strong>」。</p>
+<h3>一、分层经营</h3>
+<ul>
+<li>起因与 STP 相关：「没有任何单一产品可以满足其所在领域的所有需求」，但「领域」如何定义取决于看需求还是看解决方案——若认为口香糖为解决口臭，则牙医与口香糖在同一领域；火车解决「移动」问题，故飞机是火车的同行，且火车内部还有高铁／普通车、商务座／普通座、软卧／硬卧。「如果你不做经营分层而同行做了，这会导致你在对手的分层里没有竞争力」。</li>
+<li>挑战在<strong>认知与组织</strong>：团购若觉用户少就抓头部商家（吸引力最强），觉商家数量少就抓尾部商家（数量多），「偏偏腰部商家被忽略了」；「如果只用一个KPI去考核就会导致偏差」。</li>
+<li>分两种：不同产品的分层经营、同一种产品的经营分层。</li>
+<li><strong>配图（P35）</strong>：横轴「用途」（左消费／右商用）、纵轴「价格」，IBM 位于右上（高价、商用），PC 位于左下（低价、个人），图中橙色箭头沿用途方向由 PC 指向右，示意两个原不重叠的分层随时间发生侵蚀。</li>
+<li><strong>IBM 与 PC 的分层关系变化</strong>：80 年代两者看似不在一个市场，IBM 很长时间不重视 PC；PC 市场体量变大后 IBM 才搞小团队，且「搞不定PC的全链条设计」，于是「搞了一个标准把不同的供应商攒起来」（「今天我们用的PC除了苹果的之外用的都是IBM的标准」）；随 PC 成本降低、体验变好，开始侵蚀要求较低的商用领域（「阿里去IOE也是类似的情况」）。「一开始看起来完全没关系的两个行业可能随着时间推移会产生冲突，如果你在一开始经营了一个会被别人挤压的市场，那你在原来的市场里怎么努力都没有用的」。</li>
+<li><strong>同一公司经营两个分层的风险</strong>：宝洁多个洗发水品牌，若大家对「飘柔和海飞丝哪个更高端」有不同看法，「就说明它的分层经营已经失败了」。老王给出的结论是海飞丝（去屑）最低端、飘柔（柔顺，含油量高→勤洗头）其次、沙宣（塑形）最高端；趋同原因是市场饱和后海飞丝团队「偷偷摸摸涨价」并提升广告档次、飘柔降成本并降低广告档次，「随着时间的推移消费者心智就逐渐发生变化」。同类微妙变化：矿泉水瓶硬度与价格线性相关，经营压力下降成本把瓶子做薄「大家也注意不到」，但「当消费者对一个品牌的认知不犀利的时候，消费者对其认可度也会下降，在STP的分层里就会逐渐让出一个格子」。又如主打产品总利润高、花钱灵活度高，通用汽车曾请泰戈尔·伍兹为大众款车代言，「那么凯迪拉克请谁做代言呢」——短期反馈可能正向，长期不利。</li>
+<li><strong>不显意识的分层</strong>：麦当劳优惠券「易用性不高，需要各种组合拼在一起能省几块钱或获得一个礼物」，实为扩大用户群的分层经营——匹配「价格敏感而时间成本低」的用户；「如果不做优惠券的话就让出了经营分层，是一种错误的经营方法」。并提醒互联网人追求极致体验的前提是「产品复制成本为0且用户群足够大」，「在有些行业里那些不好的体验有时候是产品设计的一部分」。Costco 会员与 Amazon Prime 成功使会员制一度成为显学，但「做会员这个事是高级经营方法，不是所有企业都学得来的」（麦当劳在定价里已把优惠券考虑进去，Costco 定价也已考虑会员因素）。</li>
+<li><strong>外卖高低端之辩</strong>：投资人曾质疑美团从校园市场起步「太低端了，赚不了钱」，到家美食会做白领更高端；三种可能（高低端共存／高端颠覆低端／低端颠覆高端）都有过往案例支持（高端颠覆低端：特斯拉、保时捷、携程对去哪儿；低端颠覆高端：硬盘行业；微信则不分高低端）。老王判断「外卖这个行业是 ii) 高端颠覆低端的可能性最大，次之是 i) 高低端共存」；百度外卖没赢是因为「是假高端」——骑手服饰更整齐、广告与 APP 设计更高端，「但客单价比美团低」。</li>
+<li><strong>天子星案例（配图 P37 之一）</strong>：美团收购过餐饮软件公司天子星。战投按「最头部餐饮商家选了哪家＝哪家竞争力强」分层，向最大的两家天子星与辰森都开 offer（辰森先被阿里收购），结果天子星财务很差。调研发现「财务状况好的都是头部商家占有率低的」——头部商家议价能力强、定制化需求「是个无底洞」，且不断有新公司低价做标杆项目，做完转头去做腰部商家，「因此只做头部商家的软件公司很难赚钱」。配图为金字塔：顶层「头部商户」（天子星），中层蓝色斜线区域「腰部商户」标注为「<strong>蓝色：最赚钱部分</strong>」，底层「尾部商户」，右侧标「其它中型厂商」「其它尾部厂商」，左侧虚线注明「为寻求标杆商户不计成本侵占头部商户」。由此解释「中国的to B软件发展得比较慢」：企业分布「头部很大尾部很多，但腰部企业少」，软件厂商难以找到合适客户群做产品化。</li>
+</ul>
+<h3>二、分类经营</h3>
+<ul>
+<li>「<strong>分类就是设计</strong>」（张小龙）。只砍一刀：把中国互联网公司分成<strong>供给和履约都在线上</strong>与<strong>供给和履约在线下</strong>两类；后者再分以 SKU 为核心与以 Location 为中心的生意（原文注明此处略过，详见老王 2017 年分享《王慧文：互联网有AB面，最惨烈战争发生在B2》）。</li>
+<li>基建不同：淘宝的基建是物流与支付，服务业电商的独特基建是<strong>地图</strong>（外卖、单车、打车、点评对地图要求高，「因此定位时长就很重要」）。商品零售供应商有规模效应（淘宝、京东供应商规模化生产），服务业供应商如配送员、滴滴司机没有规模效应——「物是生产出来的，人有反规模效应」：巨量订单下淘宝商家因大批量生产与库存周转快而成本下降，服务业边际成本更高、时效要求高且「消费者没法攒着一起消费」，「生产经营逻辑变成了削峰填谷」。招商亦不同：淘宝全国招商、备选供应商多（招商团队在杭州、纯线上），美团须逐地地推（「美团的招商团队在全国」）。</li>
+<li><strong>配图（P37 之二）</strong>：A/B 分类表——「A：腾讯、百度、网易、今日头条、微博、快手、陌陌、爱奇艺、知乎」；「B1：阿里巴巴、京东、小米、拼多多、网易严选、唯品会、瓜子二手车」；「B2：美团点评、滴滴、携程、饿了么、摩拜、高德地图、AirBnB、链家」。</li>
+<li><strong>线上按信息可见度分 A1–A4（配图 P38）</strong>：A1 微信、WhatsApp、Line（互发消息，有没有特定好友别人看不到）；A2 Facebook（好友别人看得到）；A3 Twitter、微博、抖音、快手、Ins（所有人可见但关注者优先看到）；A4 今日头条、Google、百度、腾讯视频（信息所有人都能看到）。配图表按四栏列出：A1 Whatsapp／微信／QQ，A2 Facebook，A3 Twitter／抖音／快手／Instagram／微博／映客，A4 今日头条／Google／Baidu／腾讯视频，下方横跨一格为 B。若把不同可见度功能集成到一个产品，用户会混淆（微博刚出现时有人在公域和年轻女性朋友聊天），「这对用户的体验是非常致命的」。做得最好的是 Facebook（Facebook / WhatsApp / Instagram 分开，「只有最后一个没搞定，最后一个都在Google手里」）；「微信做的再好也不影响微博的生存」，微博有 2 亿 DAU。</li>
+<li>核心方法差异：「A1A2主要靠用心，A3A4主要靠算法」——张小龙说做产品要用心，字节跳动全数据驱动；「时至今 日腾讯还没做好信息流和短视频，当然字节跳动搞个飞聊也完全没有进展」；腾讯长期靠人脑而非机器，「尤其是把搜索业务卖给搜狗之后」，但老王强调「不是他们算法不行，而是他们应用算法的能力不够强」。</li>
+<li>能否集成到一个 APP 取决于分类：淘宝与支付宝流量大，放上饿了么效果也不明显；微信与朋友圈流量大，微博仍能蓬勃发展；美团能在一个 APP 集成很多东西「因为大都在B2」；抖音与今日头条分开，「并没有因为今日头条的流量很大而把抖音集成到今日头条里去」。分类涉及「核心能力、资源配置、消费者心智、组织能力」。</li>
+</ul>
+<h3>Q&amp;A（Strategy for Operation）</h3>
+<ol>
+<li>中国「腰部企业少、头尾企业多」是否不健康：老王答「目前看还是挺健康的」，「只要经济政治制度互相匹配不错位，就是健康的」。</li>
+<li>交叉学科的 Synergy：查理·芒格的思维理论与乔布斯「学习很多领域最前沿的成果」有相似之处；芒格不太投科技业故只需经典理论，乔布斯在创新最前沿故要最前沿成果。「贝索斯是科技业的巴菲特，他把巴菲特的资本理论用在了科技业」，是管理领域的集大成者。</li>
+<li>美团为何不做小程序生态：美团有微信小程序与内部小程序，但像微信那样让别人在生态里开发小程序没做，原因是「在互联网行业里和在平台公司里江湖地位没达到，用户量不够」。</li>
+</ol>
+<hr />
+<h2>五、需求（Needs）（P40–P46）</h2>
+<p><strong>核心主题</strong>：先澄清概念——产品经理口中的「需求」是 <strong>Needs</strong>（用户原始动机成因），不是经济学定义下的 Demand，也不是 Requirement；再从不可满足性、永恒性与变化性、识别方法、微观层面四个维度展开。</p>
+<h3>〇、概念澄清</h3>
+<ul>
+<li>中文「需求」对应英文三个词，工作中都会出现：<strong>Needs → Requirement → Demand</strong>。Needs 是用户原始的动机成因；Requirement 是根据 Needs 产生的对产品的设计要求；Demand 是产品生产出来后市场上的需求量，常与供给量一起讨论。经济学对 Demand 的定义是「一定的周期内，一定的价格水平下，消费者愿意并且能购买的商品数量」，但「基本上只在讨论『供需关系』的时候才用」。</li>
+<li>差别举例（北京→上海）：经济学 Demand 里飞机与火车的产品形态已确定；产品经理讨论 Needs 时「需要在多种解决方案中洞察消费者真正想解决的问题是什么，才能给出可能更优的解决方案」——若疫情后机票更便宜更快而不强调「背后诉求是从北京去上海」，就给不出合适方案。「消费者要买的那个商品是消费者需求(Needs)的解决方案」。</li>
+<li>「一个很多人都在用的产品就一定满足了很多人的需求(Needs)」，即大需求；需求有大有小，故对需求的理解与判断非常重要。</li>
+</ul>
+<h3>一、需求的不可满足性</h3>
+<ul>
+<li>四层逐级收窄：① 「能满足的需求(Needs)远远少于不能满足的」——长生不老正当但不可能满足（老王自述第一次认识到「抑郁了半年」）、人不能飞（莱特兄弟成功但很多尝试者死掉）；认识这点可坦然面对无法满足用户，「这是一个非常Powerful的认知」。② 自然科学框架内能解决的里，「ROI正的需求远远少于ROI负的」（「一骑红尘妃子笑，无人知是荔枝来」是典型 ROI 为负；to B 客户会提更多莫名其妙的需求；类比正／负外部性）。③ 「可支持一个团队规模化运作的需求(Needs)远远少于不可支持的」——「满足需求(Needs)的ROI不是正的就可以，还要达到一定体量」。④ 即便支持规模化团队，还要看是否支持一家公司有竞争力地生存（「有些事只适合有一定的业务体量基础的公司去做，并不支持独立做一个公司」）。</li>
+<li>结论：「我们在任何一个时间点看这个社会上存在的靠谱的大商业机会，我们默认是没有的」；「真正有效的大需求是非常稀缺的」。但对需求要高度尊重，「实现不了的需求(Needs)也是需求(Needs)」——老王微博签名曾叫「轻松成功学创始人」，因「轻松成功的需求过大，而轻松成功是不可能的，所以即便这是实现不了的需求，你给他一些虚假的期望都可以获利」（举《穷爸爸富爸爸》），「通过这个签名表达对需求的致敬」。</li>
+</ul>
+<h3>二、需求的永恒性和变化性</h3>
+<ul>
+<li>个体需求会变（这个时间点想不想结婚生子），但群体层面「需求(Needs)是永恒存在的，但其数量多少是发生变化的，跟整个社会的客观条件非常相关」。成因：各种客观先决条件聚合才产生特定需求（马斯洛：大部分人实现一层才产生上一层，底层被破坏则上层垮台，《1942》即为例；利他主义在社会财富达到一定水平后群体会多起来）。「要尊重需求(Needs)的客观性」，多数人只讨论「我」怎么样，而不考虑社会基础设施、财富水平、文化水平、社会思潮等宏观变化。</li>
+<li>引铃木敏文「最重要的是读懂世界的变化」；老王自承没能把「赘婿文」的流行与宏观基本面变化联系起来，「如果我们不能理解基本面的变化，我们就不能抓住基本面带来的行业的产业机会」。唯物主义史观（「环境塑造了英雄」，「没有爱因斯坦也会有别人搞出相对论」）。「需求(Needs)的强弱、广泛度、可实现性是受很多因素影响的」；产品经理要持续评估「需求的普遍程度、需求强度、实现需求的ROI」。</li>
+<li><strong>机会窗比喻</strong>：「伟大需求(Needs)的机会窗就像天空中的闪电，是正负电荷团击穿空气发生的瞬间，正负电荷团起码有一个在移动中积累，要么是需求(Needs)电荷团，要么是实现可行性电荷团」。</li>
+<li><strong>基建让需求可实现</strong>：B2 领域公司大多 2010 年后出现，因「在用户有手机之前，获取用户的位置非常难」。到家美食会初期只能服务客单价 80 块钱的客户，因配送方案里没有可给配送员定位的手机，只能一单一单派、无法系统拼单；美团「很重要的一个团队就是调度团队」，用实时位置信息拼单——欧洲配送员一天送十单八单，美团配送员二三十单。电单车能否全球化：中国电单车成本极低、且高度依赖移动支付（「把全球的主要国家的移动支付渗透率拉一个列表下来，发现中国30%几，其他全都是2%、3%的水平」），故其他国家难做；若反过来「能不能用电单车做移动支付」，战略性质就变成出海做移动支付了。「很多东西之所以成为可行是它的基础建设出现了突破，基建让实现这个功能的成本降低了」。</li>
+<li><strong>赤子之心</strong>：人在成长中学会「管理我们的期望」，以致事情已可实现仍意识不到。需求分两类——① 一直强烈广泛但实现很难（长生不老、会飞、万事如意；美团外卖使命「把世界送到你手中」），这类「是最伟大的需求(Needs)」，要保持赤子之心；② 一直存在但近期强度与广泛度变大。</li>
+<li>校内网已上线几百个用户时，仍有朋友论证「社交网络在美国火在中国缺行不通」（中国女性保守、不会上传照片被人指指点点）；老王与王兴当时「对人性的把握也不够强」，做社交网络的起因只是「六度社交理论不错」。「所有伟大的需求(Needs)都有两个很重要的特征，一个是人们会说这是一个伟大的需求但不可能实现，另一个是人们会说没有这个需求」（小沃森否认大众对电脑的需求）；老王自述 42 岁、每年做几次飞起来的梦（扇动胳膊飞过清华主楼），而现实中恐高。更明白事理者还会问第三个问题「为什么是现在」——「所有伟大的需求(Needs)一定会被前人在错误的时间用错误的方式尝试过，如果没有，那这就不是个伟大的需求」（无人驾驶；据传闻 Larry Page 博士的备选科研课题之一即无人驾驶，「这个伟大需求也过去20多年了」）。</li>
+</ul>
+<h3>三、如何识别需求</h3>
+<ul>
+<li>方法：既然过去有人试过，「我们要搞清楚过去那些人为什么没有成功」，尤其研究「<strong>挺成功的失败</strong>」——曾红火过甚至接近成功、最终却失败的案例。</li>
+<li><strong>社交产品演化链</strong>（原文的完整论证链）：个人网站（现象背后的需求难说清，引傅盛「现象既规律」；需内容、技术、设备、钱租空间、会设计，门槛高）→ Chinaren 个人主页大巴 / 美国 GeoCities（免费、不用编程、拼组件，门槛下降易用性上升，用户规模上一个大台阶；后因硬盘出错、备份无法恢复而消失）→ 2000 年左右博客（固定格式与更新版式，提示作者与读者定期更新；主页大巴因「看你一次知道是谁就差不多了」使站主失去维护动力）→ RSS（解决读者不知作者何时更新）→ 分叉一为微博，随流量成本下降、手机拍照方便、机器学习个性化推荐依次发展出 Instagram、今日头条、抖音、快手；分叉二为 Facebook。</li>
+<li>Facebook 形态成型的关键两步：① 做校内网时面临要不要做博客，以及博客是开放式（看到的人多、更新意愿强，但不确定能否激发创作）还是封闭式——受美国某网站启发「一个人每天那些唧唧歪歪的东西还是这个人的朋友还是会看的」，默认封闭式使内容「写给朋友看」，创作门槛大幅下降，「关心自己朋友的人比关注学术成果的人要多多了」；② 借鉴 RSS 做 <strong>News Feed</strong>（此前要挨个好友点开才知道谁更新了日志照片），「News feed是Facebook的一个里程碑性的产品，走到这一步，Facebook的最终形态才基本成型」。</li>
+<li>用《创新的扩散》重读这条链：个人主页使用者是 Innovator，主页大巴介于 Innovator 与 Early Adopter 之间，博客 Early Adopter 更多，到 Facebook、抖音、微博渗透率越来越高；「这个创新的扩散是通过类似产品形态在不同时代里的迭代，通过代次来实现不同人群的覆盖的」。内容泛化与基建（网速、流量费、手机普及度、像素、CPU）强相关（从电脑 PS 到手机 P 图、视频美化、实时视频流美化）；「博客这个功能是2000年左右实现的，而技术上1995年左右就能实现了，但从业者的认知没有迭代到」，故直播相关领域「应该是3G→4G→5G最大的受益者」。</li>
+<li>相册演化：纸质相册 → 光盘相册 → 电脑相册 → 网上相册（引用、转发更方便）→ 手机相册（拍照即传即转，使成本大幅降低、转化率上升）。Facebook 在相册里「圈人」的功能以真实好友关系为前提，老王做校内网时「很shock，觉得这个功能太炫酷了」。</li>
+<li>YouTube vs B 站：中国的 YouTube 不是优酷（优酷是 Hulu／Netflix），B 站多少类似但体量不可比（B 站 DAU 约 3000 万，YouTube 约十亿）；YouTube 约 2004 年发展起来时中国有摄像机的人比美国少很多，土豆等尝试后「内容供给太少了，所以被迫转型成为像Netflix和Hulu这样的长视频公司」。抖快入场时要素已变（用户用手机拍、受网速带宽限制只能做短视频，而 YouTube 至今很多用户仍用摄像机、是 Web 与移动混合产品），「现在抖快的视频长度也越来越长」——「虽然切入点不一样，切入点匹配了当时的基建情况，但最终可能会像相似的方向演变」。</li>
+<li>小结：「产品里的很多取舍一定要洞察突破的原因来做匹配」。</li>
+</ul>
+<h3>四、微观层面的需求</h3>
+<ul>
+<li>难在「很难直接看到需求(Needs)的真面目」：「基本没有用户会直接说出自己的需求(Needs)，大部分人提的是Demand或者Requirement」。例：销售团队说需要 CRM，「总不能因此搞一个Salesforce出来」；没有汽车时人们想要更快的马而非福特汽车；用研中的<strong>霍桑效应</strong>（Taylor 管理学时代研究流水线灯光亮度，调高或调低效率都提高，实因工人知道在做实验）。</li>
+<li>心理与组织障碍：「人的心理活动是非常复杂微妙的系统，最后的反应只是一个结果」；沉默时很多人「为了打破沉默的局面，会愿意说任何话」；体验不好时用研可能没结果（「有人能用自己不能用会让自己显得傻」，用户不会完整反馈操作流程）；挫折经历讲出来时人会脆弱、只变成情绪；有时「公司里是管理的问题，但却要求产品经理做一个产品，是管理问题而不是工具问题」；引<strong>彼得原理</strong>「在一个科层制的组织中所有人都会晋升到一个自己不胜任的岗位上去」，称其为「管理学里的万有引力定律」。</li>
+<li>美团 CRM 案例：最开始做了 3 版，前两版「根本不能用」，老王因忙于市场与 PR 未亲自管产品，被王兴质问「你能不能做产品」；第三版从阿里挖来阿干，告知前两版失败、只有十几个工程师，列功能清单让他「从中选3个」，「做完之后就是整个团购行业最好的CRM产品了」——即前文「简单粗暴有效」。失败原因是产品、销售、BI、总部、城市「不同人想要的不一样，对于销售团队该怎么管理的认知也不一样」，即便阿干与王兴提出同样的 Requirement，也可能「只是用了相同的词而拥有不同的期望」。</li>
+<li>「很多时候需求(Needs)只能猜，猜的命中率就很重要了」，方法是<strong>设置产品功能选项让客户选择</strong>来识别（类比男生不断试探猜测女生为何生气）。美团内部「商家评分」功能：各部门都觉得需要，做一版却都不满意；追问后才发现品控团队既不想按用户满意度也不想按销量区分商家，而是「想把拿了预付款后没有偿付能力商家找出来」——「同样是想要『商家评分』销售和品控的需求(Needs)差别很大」。</li>
+<li>外部客户同理：客户说缺某功能「只是因为你问了他不得不回答」，可能只因不回答显得自己傻，或「他可能只是不是你的目标客户而已」；产品太难用未必直说。「在产品早期的时候去问不用这个产品的人为什么不用很可能是一个无效的方法，真正有效的方法是问那些用了产品的人」。「很多人会提解决方案，因为解决方案不是需求(Needs)本身」。</li>
+</ul>
+<hr />
+<h2>六、供需关系（Demand and Supply）（P47–P52）</h2>
+<p><strong>核心主题</strong>：「到了商业产品，供需就变得很重要，甚至可以说供需决定一切，和供需相关的事情基本都会影响战略」；难在任一时间点识别处于供过于求还是供不应求，并据此指导工作。</p>
+<blockquote>
+<p>小节编号按原文：正文出现两个「五」（「五、非市场要素」与「五、线上线下」），目录作「2、空间要素 / 3、时间要素 / 4、分层 / 5、非市场要素 / 6、线上与线下」，此处如实保留。</p>
+</blockquote>
+<h3>一、供需关系的重要性</h3>
+<ul>
+<li>三种常见错误：不主动判断供需情况（工作缺乏重点「眉毛胡子一把抓」）；认为供需互相影响而判断不清；即便判断正确也不按供需状况指导工作。结果「一般团队都会在实际工作中把供需状况搞反」，且「团队甚至是有很大动力搞反的」——供大于求时本该在需求端发力，但需求方难伺候、供给方更迫切，「团队在和供给方打交道的时候就如沐春风」，于是逃避难搞的一方、装作它不重要。</li>
+<li><strong>零售业的认知错位</strong>：老王问各便利店与超市品牌老大「零售这个行业供给重要还是需求重要」，所有人均答供给重要；但问「什么事情非你自己干不可」，答案一致是<strong>选址</strong>（有老大的上千个门店选址都亲自去选），「而选址是需求的集合——虽然老大们语言上说供给很重要，但行为却很诚实」。《零售的哲学》里铃木敏文讲需求的篇幅多于供给，同样体现时间分配。</li>
+<li>为什么会说反：① 老大自己做了选址，需让下面做供给的人「觉得自己被重视被认可有价值」；② 公司整体花在供给上的时间远多于选址（「选址是一个偏insight的事情，供给是一个偏operation的事情」），「人们很容易认为花时间多的事情就是重要的事情」；③ 若说自己做的都是苦活累活，「别人就不想进来竞争了」。「我们只有识别那些重要的事，把时间花在最重要的事上，才能提高ROI，这一定是供需里更稀缺的那一方」。</li>
+<li>搞反的后果：<strong>人人车</strong>很懂消费者心理、需求端设计好、用户体验好，但二手车是供不应求行业，「用户体验好但如果没有车就没用」，瓜子二手车很多经营面向卖方。就业市场同理：美团内部做招聘产品时团队汇报「商家都有招聘的需求」，老王指出「这就把供需关系找反了」——稀缺的是服务员（岗位工资低且辛苦），「只有解决了劳动力不愿意去做服务员这个问题才为商家和社会做出了贡献」。劳动力稀缺的国家通常两种解法：移民；或提供培训与薪水增长的职业通道（评级证书、做得好可去五星级酒店），「所以提供培训方案和评级体系是比做个招工网站更有效的解决方法」。</li>
+</ul>
+<h3>二、空间因素</h3>
+<ul>
+<li>同一行业供需状态受空间影响。在线婚恋例：中国男女比 107:100、男性供过于求，清华也是男性供过于求，但所有大学生里女生多于男生；农村比例更悬殊（女性在城市生存更容易），而大城市适龄单身男女数量女多于男。「你做相亲网站定位城市白领和定位农村市场时，打广告推广应该面向哪一方，哪一方更容易成为付费会员，可能完全相反。」</li>
+</ul>
+<h3>三、时间因素</h3>
+<ul>
+<li>变化频率因行业而异：打车一周内即快速切换（早高峰供不应求、中午平峰、下午供过于求、晚上又供不应求）；零售宏观上变化慢，「过去大概30年一次左右会有一次大的革新」，且随不断革新「零售业的毛利率是逐步下滑的」。</li>
+<li>变化慢也可怕：一个人 30 岁适合做零售创业、60 岁做得不错要退休时行业变革来了。<strong>沃尔玛 vs Kmart</strong>：当时 Kmart 上千店、沃尔玛几十店，沃尔玛长期不与其直接竞争（不在其辐射范围内开店），直到 Kmart 老大退休时叮嘱团队「有个叫沃尔玛的团队虽然很小但我们要重视」，退休后沃尔玛在 Kmart 势力范围内开了一家店「然后沃尔玛就赢了」。</li>
+<li><strong>「天天平价」与商分团队</strong>：沃尔玛口号 Everyday low price，多数人第一反应是「店多集采量大成本低」，老王指出这是错的——「沃尔玛在有第一个店的时候就实现了天天平价」。多品类使经营极复杂，外卖同理（区域内很多商家、消费者、配送员），需要一帮人专门分析经营状况；美团当时无成规模团队，互联网公司与线下零售都无此类人才供给，零售老大的答复是「有需求就找MBB这样的咨询公司」，于是老王从咨询公司挖人建立<strong>美团外卖商分团队</strong>。</li>
+<li>为何最需要商分的零售公司反而不养商分与产研团队（沃尔玛有）：「他们变化慢」——行业变化慢会使这类又贵又专业的岗位工作不饱和，「如果公司不养这样的团队而是在又需要的时候找咨询公司付咨询费更加划得来」；软件多找 SAP、迭代慢，但「当行业发生突变的时候公司内长期不养这样的人……外部解决方案如果不能跟上行业节奏就很容易导致公司被颠覆掉」。是否在公司内建设技术／产品／商分团队，「取决于你所处行业的特征」。</li>
+<li>宏观慢、微观可快：零售业微观层面的季节性单品变化很快、管理难度高，「所以大家常常把难以管理的品类外包，采用联营的形式」。</li>
+</ul>
+<h3>四、分层因素</h3>
+<ul>
+<li>「回到STP划分的格子，每个格子里的供需状况都是不一样的」；常见情况是高端供大于求、低端供不应求，或相反。</li>
+<li>克里斯坦森在《创新者的窘境》末章预测电动车将「低端颠覆高端」（零件更少使生产成本低、电比油便宜，理论成本低，可能从幼儿园校车或老年代步车做起），「今天来看克里斯滕森预测错了」——Elon Musk 从高端做起（跑车 → Model S → Model X → Model 3 → Model Y）。老王强调不能因此说该理论不靠谱，「他的这套理论在创新的理论上是一个重要的理论分支」。</li>
+<li>原因不在「供不应求／供过于求」两种状态本身，而在<strong>供需弹性</strong>：「不管在高端是供过于求还是供不应求，高端的供需弹性大，低端供需弹性小（刚需）」；高端客户有钱、买错试错成本低，「只要你有一个理由让他试一试他就愿意买」（Elon Musk 打中「我不仅有钱，还关注环保问题」，且「你买完车之后还会有更多钱买股票成为股东，成为融资对象」）。即便产品未做到 Must have、成本不够低也能起步；有了体量后成本下降、性能上升，再做一个产品「让它在需求分层上下一个台阶，然后形成正反馈」。「随着需求下沉，产品必要性的属性逐渐加强。」</li>
+</ul>
+<h3>五、非市场要素</h3>
+<ul>
+<li>「无论大家多么强调市场要素，非市场要素都是非常多的，即便在美国」；不常起作用，但一起作用影响很大。例：加州立法要求 Uber 与 Lyft 司机按自有员工标准保障福利（法律要素）；Uber 全球化中与各国政府关系不同（伦敦吊销其资质、日本也有诸多问题）。「非市场要素常常有它的道理」，纯自由市场派的理念「也有他们狭隘的地方」。</li>
+<li><strong>路权</strong>论证：道路是社会公共基础设施，宽度有限，故使用权分配是公共议题（美国高速 Carpool 道提高单位时间单位空间的承载人数；地铁不占路面且可地下多层，路权使用高效）。路修得过宽会使便利店只能经营半条街生意、对消费者不友好，而日本便利店又是解决就业的重要业态（夫妻可开加盟店）。网约车相比公共交通「路权使用率很低」，因此不能太多，也带来打车难；「按照刚才路权使用的论述，这个需求不该被无限满足，因为路权根本不支持」。</li>
+<li>若靠提价解决？美国在有 Uber 前打车很贵、日本与香港也贵，「按定价来决定出行的权利这公平吗？我虽然可能没钱，但我今天打车是因为家人生了病或身体不好，难道你就不给我提供出行的解决方案了吗？」——「所以我们不该用钱和完全市场化的方式来解决所有问题」，这使市场供需可能长期失衡，「这种失衡站在更大的生态格局来看也是有很大合理性的」；此时惯用的供需经营方法与价格调节工具「都不见得能行得通」。</li>
+</ul>
+<h3>五、线上线下（目录作「6、线上与线下」）</h3>
+<ul>
+<li>「一个市场线下供不应求，可能在线上却供大于求」。外卖例：线下餐厅服务受空间与辐射范围约束，若相信有效市场理论则基本动态平衡；有了外卖后「点楼下麦当劳和一公里之外的麦当劳对你来说是基本没差别的」，原来平衡的麦当劳可能变成供过于求，进而影响店面设计（后厨大一点、前厅小一点）、布局选点（位置可蹩脚、不需引人注意）；若公司能做到「在区域内有一家麦当劳之后就不谈其他的麦当劳了」，线下团队效率与麦当劳经营效率都会更高（纯外卖店可完全没前厅、流程为配送员快进快出设计）。</li>
+<li>淘宝例：线下受行动半径与检索能力限制（要么半径内没货、要么有货找不到），搬到线上后辐射范围无所谓，「只要不是即时性的需求，全国哪怕只有一个供应商也可以，这导致线上的供过于求非常剧烈」，「整个商业供需关系原本的动态平衡状态被打破，打破后就需要重建」。</li>
+<li><strong>路径依赖案例（校园外卖起步）</strong>：团购口号「狂拜访，狂上单」（不断增加供给），到校园后老王认为行不通并要求「打破路径依赖」，但「讲完是没用的」——「人类在认知上只能听到符合自己认知的话，不符合的完全听不到」，「<strong>路径依赖是商业世界的牛顿第一定律</strong>」。于是让一个城市经理只开一个城市、一个城市只开一个学校、每校只招 6 人；销售上线很多商家后订单根本不涨。原因：饿了么是线下已做起来、帮商家管理外卖订单（导上来的用户本就有需求，开了 12 个城市），美团一下开 20 多个城市、含饿了么认为不能开的城市，「这个学校没有被培育过，根本没需求」；每家订单少、平台不提供配送、商家优先服务线下消费者，进入「消费者数量少→商家单量少→服务不好→消费者觉得外卖不好用」的死循环。</li>
+<li><strong>成都解法</strong>：一个城市经理只上 <strong>8 个商家</strong>，在学校猛搞推广（发传单 + 促销），并提前和商家说好明天会有很多订单、最好多招几个人；因商家少而平均订单多，「商家认识到了外卖的需求很旺盛」；一天结束后要求配送不够好的商家立即改善，商家补齐配送员；再做一波推广，留存率随之上升；之后才逐步补充商家，但「速度不能过快」，让商家数量增长、订单增长、消费者体验提升、配送效率形成有机循环。「认清这个业务阶段里是需求不足还是供给不足……如果搞反了，就搞砸了」。</li>
+<li><strong>2015 年转白领市场再次掉坑</strong>：校园练成的地推能力极精细（一个学校多少栋楼、每栋多少人、画作战地图、按每栋楼新增用户数与地推结算），但写字楼进不去（早高峰地铁边小喇叭被城管赶走）、业务不涨；真正原因是白领对商家与配送速度要求更高，受欢迎的连锁店很忙且自主权弱（校园商家让招配送员明天就招，大牌连锁要问「配送员穿什么衣服」、还得向总部申请制服），故「这个时候就需要搞供给驱动」，而优质商家无力配送使<strong>平台自建配送</strong>成为最重要的事，「所以美团外卖就走上了大搞配送之路」。</li>
+</ul>
+<hr />
+<h2>七、美团是家科技公司（P53–P54）</h2>
+<p><strong>核心主题</strong>：「美团做的这些业务只是表象，科技才是美团这家公司的本质。」</p>
+<ul>
+<li>使命「We help people eat better, live better」；以吃为核心，战略 <strong>Food + Platform(s)</strong>，覆盖游购娱住行并在商家端提供各种服务。</li>
+<li>业务年表（原文列举）：2003 年大众点评在上海成立做餐厅点评；2010 年美团在北京成立做团购、引发千团大战（四五千家网站），2010 年 3 月 4 日上线为国内第一家，2010 年底上千家，2011 年 11 月美团成第一，2012 年格局清晰（剩美团、大众点评、糯米、拉手、窝窝团）；2012 年中猫眼电影、2013 年酒店、2013 年底 2014 年初外卖；2015 年四大方向（团购、猫眼电影、外卖、酒店）且每条业务线都在亏钱，业界称「美团就是二战时期的德国……德国也只是东西双线开战，美团是四线开战」；2016 年餐饮软件、2017 年打车、2018 年快驴送货并收购摩拜、2019 年美团买菜、2020 年电单车／充电宝／美团优选，以及试点的无人车配送、无人机配送，「当然还有很多没提到的已经没做成关掉的」。</li>
+<li>为何能做这么多业务：核心是<strong>科技基因</strong>。中国商业史短、红利多，「企业即使只抓住了一个红利也能发展得很好」，但美国红利越来越少，长期增长驱动力就是科技；科技也包括科学的管理与经营方法（沃尔玛 80 年代末就发射了卫星，「可见沃尔玛在科技上有多领先」）。「所有公司如果想在长期有竞争力，不管表象是什么，内核都必须是科技公司」。</li>
+<li>千团大战胜出与技术直接相关：团购商家要求随时能结款（平台跑路或破产会使商家现金流很紧甚至倒闭），美团提供了「能随时结款且算账算得清楚的系统」，「这让商家在和美团合作的时候非常有安全感」，从而获得商家供给优势。</li>
+<li><strong>经营颗粒度</strong>：超市以店为颗粒度（选址由老板负责，选完找店长，半年不盈利换店长、再半年不盈利再换、再不行说明选址错了，「这个颗粒度比较粗」）；品类经营下沉一个维度（哪些引流、哪些赚钱、哪些是必需）；7-11 的单品经营再下沉一个维度（按每个 SKU 经营，对系统要求高很多）。「经营的颗粒度越细，经营的合理性就越强」，而这在无互联网时代几乎不可能。</li>
+<li>技术促进线下经济数字化：餐饮商家管理软件使商家经营效率与算账能力不断进步；内部产品「商企通」做企业消费报销线上化（员工免攒发票贴发票、财务免查发票、监察部门提高查处虚假报销效率）。</li>
+<li><strong>打击灰产黑产</strong>：Uber 中国补贴大战失利原因之一是补贴被黑产刷走（打车平均客单价 18 元，最激烈时消费者补 15、司机补 10，「补贴比客单价还高」，司机找人刷单还倒赚）；「黑产是产业化经营的，也有非常优秀的工程师」，需把用户／司机行为特征与正常群体比较并识别群体性特征，「这些常常就需要大数据技术」。</li>
+<li><strong>AI</strong>：语音识别主动发现客服来电中体验不好的通话以提高质检效率；简单问答由客服 AI 处理；对美团与大众点评海量用户反馈与上传图片自动识别违规违法内容以提高审核效率；后续还可用于无人机配送、无人车配送。</li>
+<li>文末：「（课程完）／Allen于2021年元旦完稿／感谢老王的分享和多位朋友的贡献」。</li>
+</ul>
+<hr />
+<h2>全书配图识别索引</h2>
+<table>
+<thead>
+<tr>
+<th>页码</th>
+<th>图内容</th>
+<th>识别方式</th>
+<th>在正文中的作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P2</td>
+<td>iPhone 主屏、NOKIA、iPod 菜单、MPMan 机身、微信图标、kik logo（6 张）</td>
+<td>视觉 + OCR</td>
+<td>前言「成功的失败」案例配图</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>搜狗 S 标、智能ABC 候选窗、Chrome 图标、IE 图标、TIME 封面 McElroy（5 张）</td>
+<td>视觉 + OCR</td>
+<td>案例配图 + 首位产品经理人物</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>乔布斯肖像、张小龙与微信合影、chrome 文字 logo（3 张）</td>
+<td>视觉 + OCR</td>
+<td>产品经理人物配图</td>
+</tr>
+<tr>
+<td>P11</td>
+<td>规模效应 A/B/C 三条曲线图</td>
+<td>视觉 + OCR</td>
+<td>论证「规模效应曲线形状」</td>
+</tr>
+<tr>
+<td>P26</td>
+<td>创新扩散钟形曲线五段占比图</td>
+<td>视觉 + OCR</td>
+<td>论证「创新的扩散」</td>
+</tr>
+<tr>
+<td>P35</td>
+<td>价格 × 用途矩阵（IBM / PC）</td>
+<td>视觉 + OCR</td>
+<td>论证「分层经营」</td>
+</tr>
+<tr>
+<td>P37</td>
+<td>餐饮软件商户金字塔分层图、A/B 公司分类表（2 张）</td>
+<td>视觉 + OCR</td>
+<td>论证分类经营</td>
+</tr>
+<tr>
+<td>P38</td>
+<td>线上信息可见度 A1–A4 分类表</td>
+<td>视觉 + OCR</td>
+<td>论证分类经营</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>合计 20 张：P2 六张、P3 五张、P4 三张、P11 / P26 / P35 / P38 各一张、P37 两张。JPEG 内嵌图直接导出；FlateDecode 原始 RGB 像素按源尺寸还原为 PNG 后识别；全部图片另经 <code>rapidocr_onnxruntime</code> 中文 OCR 交叉校验。</p>
+</blockquote>
+<hr />
+<h2>全书核心关系式（对原文语句的归纳，非原文数学公式）</h2>
+<pre><code>有效战略 = Σ Strategy（多要素叠加，各落到业务选择/资源分配/商业模式/产品设计/品牌营销/经营管理/组织文化/技术选型）
+Strategy = Insight（洞察） + 匹配 Insight 的行动方案；战略 = 不同时空里 ROI 最高的 Strategy
+终局格局 ≈ f(规模效应曲线形状 A/B/C × Scope 全球/全国/城市/蜂窝 × 参数, 马太效应, 反规模效应)
+生意价值 ≈ 市场体量 × 市场集中度；投入合理性 ≈ 对市场将来价值的判断
+找 PMF = 《创新的扩散》找 Innovator/Early Adopter × STP 选锐利切入点 × 4P 组合匹配
+互联网 4P：把某一个 P 挤压为 0 → 在另一个 P 赚钱（比特可编程使 Product 可变成 Place）
+伟大需求的机会窗 = 需求(Needs)「电荷团」 × 实现可行性「电荷团」（至少一个在移动积累）
+经营取舍 = 先识别当下是需求不足还是供给不足 → 只往稀缺的一侧发力
+</code></pre>
+<h2>全书关键概念表</h2>
+<table>
+<thead>
+<tr>
+<th>章节</th>
+<th>核心概念</th>
+<th>对全书的意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一、前言</td>
+<td>成功的失败 / 1:30、创业产品经理 vs 职业产品经理</td>
+<td>产品成败不在首创而在产品经理；课程只讲通用方法论与创业心态</td>
+</tr>
+<tr>
+<td>二、战略</td>
+<td>战略＝不同时空里 ROI 最高的 Strategy</td>
+<td>给所有结论加「时空」限定，避免玄学与决定论</td>
+</tr>
+<tr>
+<td>二、1</td>
+<td>TAM 市场体量、三种估算法、持续校正</td>
+<td>「如果只能看一个要素」；投入是否激进取决于对未来价值的判断</td>
+</tr>
+<tr>
+<td>二、2</td>
+<td>规模效应 A/B/C 曲线、Scope、参数、要素的规模效应</td>
+<td>「商业世界的万有引力」；解释蜂窝巷战、开 94 城、加盟/直营边界</td>
+</tr>
+<tr>
+<td>二、3</td>
+<td>马太效应</td>
+<td>「商业世界的进化论」；早期靠话题与光环进入正循环</td>
+</tr>
+<tr>
+<td>二、4</td>
+<td>CR3 / 终局 1·2·3·7·无数家</td>
+<td>终局家数决定早期投入强度与竞争战略</td>
+</tr>
+<tr>
+<td>二、5</td>
+<td>链主、微笑曲线、生态企业、上下游集中度</td>
+<td>行业大不等于每个环节都能活；要么建生态要么加入生态</td>
+</tr>
+<tr>
+<td>二、6–9</td>
+<td>后发优势、增量/存量与渗透率、高频打低频、时间窗 3 个月</td>
+<td>判断「什么时候进、从哪进」，PEST 与认知积累决定窗口</td>
+</tr>
+<tr>
+<td>二、10–11</td>
+<td>迈克波特竞争三战略的更新、标准化战略 vs 有效战略</td>
+<td>经典理论有边界；有效战略是多要素叠加、需假设验证</td>
+</tr>
+<tr>
+<td>三</td>
+<td>PMF / 创新扩散五段 / STP / 4P / 比特与原子</td>
+<td>四个概念互相印证，共同服务于「找锐利切入点」</td>
+</tr>
+<tr>
+<td>四</td>
+<td>分层经营、分类经营（AB 面、A1–A4 信息可见度）</td>
+<td>「分类就是设计」；分层失败源于认知与组织（单一 KPI）</td>
+</tr>
+<tr>
+<td>五</td>
+<td>Needs ≠ Requirement ≠ Demand、赤子之心、霍桑效应、彼得原理</td>
+<td>需求难被直接说出；只能猜，用功能选项试探</td>
+</tr>
+<tr>
+<td>六</td>
+<td>供需决定一切、空间/时间/分层/非市场/线上线下</td>
+<td>先判断稀缺侧再发力；搞反即死循环</td>
+</tr>
+<tr>
+<td>七</td>
+<td>Food + Platform(s)、经营颗粒度、科技基因</td>
+<td>业务是表象，科技（含科学管理）是本质</td>
+</tr>
+</tbody>
+</table>
+<h2>全书思维导图</h2>
+<pre><code>王慧文清华产品课
+│
+├── 一、前言 ─── 产品成败 → 产品经理（CEO 的学前班）→ 终身学习 + 方法论 + 创业心态
+│
+├── 二、战略 ─── 定义：不同时空里 ROI 最高的 Strategy
+│   ├── 判断生意：市场体量 → 规模效应(形状/Scope/参数/要素) → 马太效应
+│   │            → 市场集中度 → 产业链 → 先发后发 → 增量存量 → 高频低频 → 入场时机
+│   └── 理论边界：波特竞争三战略（更新为 Experience Leadership）
+│                标准化战略 vs 有效战略（多 Strategy 叠加、猜测-假设-验证）
+│
+├── 三、Strategy for Product ─── 找 PMF（切入点，非最终市场）
+│   ├── 创新的扩散：Innovator → Early Adopter → Early Majority → …（先找早期人群）
+│   ├── STP：选对坐标系(MECE) → T 选切入点(兼顾规模效应与速度) → P 建心智连接
+│   ├── 4P：Price → Product → Place → Promotion（组合，先定价后产品）
+│   └── 互联网 4P：比特(快/可复制/可编程) vs 原子 → 某一 P 归零、另一 P 收钱
+│
+├── 四、Strategy for Operation ─── 分层经营 × 分类经营
+│   ├── 分层：IBM/PC 侵蚀、宝洁洗发水趋同、麦当劳优惠券、天子星商户金字塔
+│   └── 分类：AB 面（线上/线下供给履约）、A1–A4 信息可见度 → 决定能否集成到一个 APP
+│
+├── 五、需求(Needs) ─── 概念澄清 → 不可满足性(四级收窄) → 永恒性与变化性(基建/PEST)
+│   ├── 识别：研究「挺成功的失败」→ 个人主页→主页大巴→博客→RSS→微博/FB→抖快
+│   └── 微观：用户只说 Demand/Requirement；用研陷阱；只能猜 + 设置选项试探
+│
+├── 六、供需关系 ─── 先识别稀缺侧（需求 or 供给）
+│   ├── 空间 / 时间（快慢与组织能力）/ 分层（高端弹性大）/ 非市场（路权、公平）
+│   └── 线上线下打破动态平衡 → 校园 8 商家解法 → 白领市场改供给驱动、自建配送
+│
+└── 七、美团是家科技公司 ─── Food + Platform(s) × 经营颗粒度 × 商分/AI/反黑产
+                            → 「科技才是美团这家公司的本质」
+</code></pre>
+<h2>与 Wiki 的关系</h2>
+<ul>
+<li><a href="../%E6%96%87%E7%AB%A0/concepts/%E8%8A%92%E6%A0%BC-%E4%B8%B4%E7%95%8C%E8%B4%A8%E9%87%8F.html">articles/concepts/芒格-临界质量</a> — 本讲 P11「Critical Mass（关键规模／临界规模）」：先过临界点会迅速拉开差距，与芒格思维模型同名同义</li>
+<li><a href="../%E6%96%87%E7%AB%A0/concepts/%E9%98%BF%E7%91%9F-%E6%94%B6%E7%9B%8A%E9%80%92%E5%A2%9E%E4%B8%8E%E6%B6%8C%E7%8E%B0.html">articles/concepts/阿瑟-收益递增与涌现</a> — 规模效应 A 曲线／网络效应（互联网价值与节点数平方成正比）的收益递增视角</li>
+<li><a href="../%E6%96%87%E7%AB%A0/concepts/%E7%AB%9E%E4%BA%89%E6%80%A7%E6%AF%81%E7%81%AD.html">articles/concepts/竞争性毁灭</a> — 《创新者的窘境》、低端颠覆高端、特斯拉从高端切入的反例</li>
+<li><a href="../%E6%96%87%E7%AB%A0/concepts/%E8%8A%92%E6%A0%BC%E6%A0%BC%E6%A0%85%E7%90%86%E8%AE%BA-%E5%A4%9A%E5%AD%A6%E7%A7%91%E6%80%9D%E7%BB%B4%E6%8A%95%E8%B5%84%E6%A1%86%E6%9E%B6.html">articles/concepts/芒格格栅理论-多学科思维投资框架</a> — Q&amp;A「交叉学科的 Synergy」：芒格取经典理论、乔布斯取最前沿成果</li>
+<li><a href="../%E6%96%87%E7%AB%A0/concepts/%E6%8A%95%E8%B5%84%E6%A1%86%E6%9E%B6-%E5%A4%8D%E6%9D%82%E7%BB%8F%E6%B5%8E%E5%AD%A6%E6%8C%87%E5%AF%BC%E6%89%8B%E5%86%8C.html">articles/concepts/投资框架-复杂经济学指导手册</a> — 与「多要素叠加才形成有效战略」「决定论/无用论之误」的方法论呼应</li>
+<li>本库暂无对应专页、待补：规模效应 Scope（蜂窝型）、STP/4P 与互联网 4P、Needs/Requirement/Demand 三分、供需关系与经营颗粒度</li>
+</ul>
+<h2>笔记</h2>
+<ol>
+<li><strong>元洞见</strong>：全书反复做同一件事——把「玄学」拆成带限定条件的可判断要素，并给每个结论加上时空、Scope、分层与阶段。老王自己给出的最凝练版本是「战略是不同时空里ROI最高的Strategy」：没有放之四海皆准的战略，只有此时此地 ROI 最高的 Strategy； counterpart 是「失其所强者弱」。</li>
+<li><strong>最有实践价值的五个概念</strong>：① 规模效应的曲线形状 × Scope × 参数（判断生意能做多大、格局剩几家、要不要打巷战）；② 终局集中度决定早期投入（前三里 ROI 最高，而非体量最大）；③ PMF 是找切入点而非目标市场，配合创新扩散找 Early Adopter；④ 4P 中「把某一个 P 挤压为 0、在另一个 P 赚钱」；⑤ 供需判断先定稀缺侧（搞反则死循环），且 Needs / Requirement / Demand 不可混用。</li>
+<li><strong>与其他已知作品的交叉点</strong>：推荐书单中《精益创业》对应「试错周期比别人短」与 OTA 升级；《创新者的窘境》对应组织障碍与低端/高端颠覆之辩（并以特斯拉为例指出克里斯坦森预测错了）；《零售的哲学》对应铃木敏文「读懂世界的变化」与讲需求的篇幅；《金字塔原理》对应 MECE 与「分析足够好，决策会自己呈现」；《引爆流行》对应扩散与早期人群。本库已有《资本回报》（资本周期 / 供给驱动）与《周期》可与「供需决定一切」对读，但本讲并未引用二者。</li>
+<li><strong>作者的论证策略</strong>：几乎每个抽象结论都立刻配一个美团内部或亲历案例（开 94 城、天子星、8 个商家、CRM 三版、成都城市经理、成都→白领掉坑），再用一句物理学式类比收束（「商业世界的万有引力」「商业世界的进化论」「路径依赖是商业世界的牛顿第一定律」「速度是商业世界的相对论」「机会窗像闪电」「彼得原理是管理学里的万有引力定律」）。大量结论以「不知道」「不好判断」「这个点就是试出来的」显式标注边界——如「当速度更快和规模效应更强的竞争的时候谁会赢呢，不知道」「将来会不会被企业微信再追上不好判断」。</li>
+<li><strong>本书的有意不完整性</strong>：原文自述时间原因只讲分层经营与分类经营、书单上的内容不讲、「PPT里也基本只有一个标题」；「如果这门课啥都没记住，就记住一句话就行了：产品经理是CEO的学前班」。此外这是讲义逐字稿而非系统著作，含课堂举手、Q&amp;A 与口语（「笑」），部分数字为主讲人记忆口径（如「大约」「据说」「印象」），本摘要按原文照录、未作外部核验；原文无公开链接，来源见文件头元数据。</li>
+</ol>
+</div><div class="backrow"><a href="../index.html#dir=%E4%B9%A6%E7%B1%8D&amp;g=%E7%8E%8B%E6%85%A7%E6%96%87">← 返回 书籍</a><a href="../index.html">目录</a><a href="../../../index.html">首页</a><a href="../../../raw/research/书籍/王慧文_2021_清华产品课.md" style="margin-left:auto">原文文件 ↗</a></div></div></body></html>
