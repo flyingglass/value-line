@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>泡泡玛特 · 王慧文 TAM × Needs 框架分析</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#fff; --ink:#1c2230; --muted:#667085; --faint:#98a2b3;
+    --line:#e7eaf0; --blue:#2563eb; --blue-bg:#eff4ff;
+    --up:#d92d20; --up-bg:#fef3f2;      /* 中国惯例：涨/增长=红 */
+    --down:#039855; --down-bg:#ecfdf3;  /* 跌/下滑=绿 */
+    --warn:#dc6803; --warn-bg:#fffaeb;
+    --purple:#7f56d9; --purple-bg:#f4f3ff;
+    --shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.04);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased;font-size:15px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px 80px}
+
+  header{background:#141821;color:#fff;padding:34px 0 30px;margin-bottom:30px}
+  header .wrap{padding-bottom:0}
+  .kicker{font-size:12px;letter-spacing:.14em;color:#8ea0c8;text-transform:uppercase;margin-bottom:10px}
+  header h1{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+  header h1 span{color:#7aa2ff}
+  .sub{color:#aab4c8;font-size:14px;margin-top:10px}
+  .meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+  .meta span{font-size:12px;background:#232a38;color:#c3ccdd;padding:4px 11px;border-radius:20px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:24px 26px;margin-bottom:20px;box-shadow:var(--shadow)}
+  h2{font-size:20px;font-weight:700;margin:34px 0 14px;padding-left:12px;border-left:4px solid var(--blue)}
+  h3{font-size:16px;font-weight:650;margin:22px 0 10px;color:#243049}
+  p{margin:10px 0}
+  .lead{font-size:16px;line-height:1.85}
+  strong{font-weight:650;color:#101828}
+
+  /* 核心结论块 */
+  .verdict{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border:none}
+  .verdict .tag{font-size:12px;letter-spacing:.1em;color:#bcd0ff;margin-bottom:12px}
+  .verdict p{font-size:17px;line-height:1.85}
+  .verdict strong{color:#fff;background:rgba(255,255,255,.16);padding:0 5px;border-radius:4px}
+
+  /* 表格 */
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:#f4f6fa;font-weight:650;color:#344054}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr:nth-child(even) td{background:#fcfdff}
+  .up{color:var(--up);font-weight:650}
+  .down{color:var(--down);font-weight:650}
+  .pill{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+  .p-ok{background:var(--down-bg);color:var(--down)}
+  .p-warn{background:var(--warn-bg);color:var(--warn)}
+  .p-no{background:var(--up-bg);color:var(--up)}
+  .p-info{background:var(--blue-bg);color:var(--blue)}
+  .p-purple{background:var(--purple-bg);color:var(--purple)}
+
+  .note{background:#f8f9fc;border-left:3px solid var(--faint);padding:12px 16px;
+    color:var(--muted);font-size:13px;border-radius:0 8px 8px 0;margin:14px 0}
+  .note b{color:#344054}
+  .chain{background:#0f1729;color:#d7e2f5;border-radius:10px;padding:18px 22px;
+    font-family:"SF Mono",Consolas,monospace;font-size:13px;line-height:1.9;margin:14px 0}
+  .chain .hi{color:#7aa2ff}
+  .chain .dim{color:#7c8aa5}
+
+  ul,ol{margin:10px 0 10px 22px}
+  li{margin:6px 0}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:720px){.cols{grid-template-columns:1fr}}
+  .mini{background:#f8f9fc;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .mini h4{font-size:14px;margin-bottom:8px;color:#344054}
+  .mini.bad{background:var(--up-bg);border-color:#fecdca}
+  .mini.good{background:var(--down-bg);border-color:#a6f4c5}
+  .mini.bad h4{color:var(--up)} .mini.good h4{color:var(--down)}
+
+  /* 图示区 */
+  .figs{margin-top:10px}
+  .figs .card{padding:22px}
+  .figs h3{margin-top:0}
+  svg{width:100%;height:auto;display:block}
+  .cap{font-size:12px;color:var(--faint);margin-top:10px;text-align:center}
+
+  footer{text-align:center;color:var(--faint);font-size:12px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+  footer a{color:var(--blue);text-decoration:none}
+  @media print{header{background:#141821!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card,.verdict{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Value Line · 框架应用分析</div>
+    <h1>泡泡玛特 <span>× 王慧文 TAM / Needs</span></h1>
+    <div class="sub">用一条因果筛选链，而不是两个并列镜头，重看泡泡玛特的池子与需求</div>
+    <div class="meta">
+      <span>标的 09992.HK</span>
+      <span>数据截至 2026H1 中报（2026-08-20）</span>
+      <span>生成 2026-12-08</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- 核心结论 -->
+  <section class="card verdict">
+    <div class="tag">核心结论 · 结论先行</div>
+    <p>王慧文这两个概念<strong>不是并列维度</strong>，而是一条因果筛选链：<strong>Needs 是起点，TAM 是终点，规模效应是中间的闸门</strong>。把它套到泡泡玛特上——</p>
+    <p>它的 Needs 是真的（情绪 / 审美 / 拆盒过程），但 Demand 几乎是自己设计出来的（持续上新）；TAM 的上限不在"潮玩"品类，而在<strong>情绪价值消费 × 地理渗透 × 载体轮换</strong>。可这个池子里真正有规模效应的只有渠道和供应链，创意环节天然没有——所以它必须靠不断上新来续命。</p>
+    <p>落到当下：海外 2026H1 分部利润率 44.1%→<strong>30.3%</strong>，是<strong>第三道闸没能通过</strong>的实测。而发力重点应是<strong>海外拉新</strong>——但不是继续堆门店，是重建获客能力。</p>
+  </section>
+
+  <!-- 一、框架校准 -->
+  <h2>一、先把王慧文的原意校准</h2>
+  <p class="lead">第一版分析把两者拆成并列的两个镜头（"池子多大" vs "为什么买"），<strong>关系讲错了</strong>。回到原文：Needs 三道闸的最后一句直接通向体量——TAM 是 Needs 筛选后的结果，不是并列的另一维。</p>
+
+  <table>
+    <thead><tr><th style="width:26%">要点</th><th>王慧文原文口径</th><th style="width:24%">对泡泡玛特的含义</th></tr></thead>
+    <tbody>
+      <tr><td><b>Needs 与 TAM 的关系</b></td><td>Needs 第三道闸："满足需求的 ROI 不是正的就可以，<b>还要达到一定体量</b>"——体量是 Needs 筛选的终点</td><td>不能把"份额 / 运营能力"当成"需求存在"，这是最常见的高估来源</td></tr>
+      <tr><td><b>规模效应</b></td><td>"规模效应是商业世界里的万有引力……和人的个体主观能动性关系很大就没什么规模效应"（举艺术品限量款、名师教学）</td><td>能规模化的是签约—商品化—渠道—供应链，<b>不是设计本身</b></td></tr>
+      <tr><td><b>TAM 不是静态市场规模</b></td><td>"如果一个市场只值 20 亿美金，怎么能投入 20 亿美金呢？"——用饿了么"不亏钱 + 年增长 200%"拟合出日 1000 万单</td><td>+185% 不能线性外推；它是五力共振，不是常态斜率</td></tr>
+      <tr><td><b>批判性前提</b></td><td>"任何一个大的需求，在任何一个时间点，<b>默认是没有机会的</b>"</td><td>Labubu 现象证明 Needs 强度，不等于机会；机会来自可行性电荷团击穿</td></tr>
+      <tr><td><b>管理是反规模效应</b></td><td>原文："管理是反规模效应"；二手整理稿：麦当劳 / 711 用加盟，因品牌供应链有规模效应而单店管理没有</td><td>泡泡几乎全直营，<b>把没有规模效应的环节自己扛了</b></td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><b>来源层级：</b>王慧文清华产品课「需求篇」整理稿（mp.weixin.qq.com/s/fcc5107398906ad27e93f4b14358893a）、「战略篇」整理稿（quail.ink/orange/p/wang-hui-wen-lecture-strategy-1）。均为<b>网络现场实录整理稿，非其亲笔原文</b>；加盟制例子属二手转述，已标注。</div>
+
+  <div class="chain">
+<span class="dim"># 修正后的完整链条</span>
+Needs（原始动机：普遍程度 × 强度 × ROI）
+   <span class="hi">↓ 四层递进 / 三道闸：能满足？ROI 正？可规模化且达到体量？能支撑独立公司？</span>
+   <span class="hi">↓ 机会窗：需求电荷团 × 可行性电荷团击穿空气</span>
+TAM（体量 × 增速拟合出的<b>可投资</b>市场）
+   <span class="hi">↓ 规模效应决定这门生意的 ROI 上限</span>
+战略 = 不同时空里 ROI 最高的 Strategy
+  </div>
+
+  <!-- 二、第三道闸 -->
+  <h2>二、"第三道闸"到底在问什么</h2>
+  <div class="note">"三道闸"是本分析的归纳标签，<b>不是王慧文原话</b>。严格按原文是四层递进，第四层被上一版合并进第三层。</div>
+
+  <table>
+    <thead><tr><th style="width:6%">#</th><th>原文逐字</th><th style="width:26%">反例</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>"在人类的需求中，能满足的需求远远少于不能满足的需求。"</td><td>长生不老：正当但科学解决不了</td></tr>
+      <tr><td>2</td><td>"在自然科学框架内能解决的需求里，ROI 正的需求远远少于 ROI 负的需求。"</td><td>一骑红尘妃子笑：正当但成本远大于产出</td></tr>
+      <tr><td>3</td><td>"即便是 ROI 为正的需求，可支持一个团队规模化运作的需求远远少于不可支持……满足需求的 ROI 不是正的就可以，还要达到一定体量。"</td><td>名师教学：单笔利润高，产能绑在个人身上</td></tr>
+      <tr><td>4</td><td>"即便有需求支持一个可规模化的团队，也要考虑它是否支持一个公司有竞争力地生存。"</td><td>养得活小团队，养不出有竞争力的公司</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>第三道闸问的是：这笔账能不能重复一万遍还不塌。</strong>第二道闸算单笔 ROI；第三道闸问规模化后 ROI 还在不在。落到泡泡玛特，这道闸就是分水岭：</p>
+  <table>
+    <thead><tr><th>环节</th><th style="width:20%">第三道闸判定</th><th>依据</th></tr></thead>
+    <tbody>
+      <tr><td>设计 / IP 创意</td><td><span class="pill p-no">不过闸</span></td><td>依赖艺术家个体创意——"艺术品限量款"几乎点名画像；IP 生命周期 3–5 年一轮，不可复制</td></tr>
+      <tr><td>签约—商品化—渠道—供应链</td><td><span class="pill p-ok">过闸</span></td><td>抽盒机私域、676 家门店、2,827 台机器人商店、全球仓网，可复制且有规模效应</td></tr>
+      <tr><td>海外单店管理（自营）</td><td><span class="pill p-warn">未过闸</span></td><td>门店净增但单店产出腰斩、利润率 44.1%→30.3%——规模上去了，规模效应没出来</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 三、TAM -->
+  <h2>三、TAM：池子有多大，哪一层的规模效应是真的</h2>
+  <table>
+    <thead><tr><th style="width:16%">王慧文估法</th><th>泡泡玛特读数</th><th style="width:32%">判断</th></tr></thead>
+    <tbody>
+      <tr><td>数据拟合</td><td>2025 营收 <b>371.2 亿</b>（<span class="up">+185%</span>），2026H1 <b>171.7 亿</b>（<span class="up">+23.8%</span>）</td><td>不能线性外推。+185% 是五力共振（新 IP × 毛绒载体 × Lisa 传播 × 全球铺货 × 消费力上行），非常态斜率</td></tr>
+      <tr><td>回归根本需求</td><td>为"没用但开心"付费——装饰（7 万年前贝壳项链）+ 收藏 + 娱乐，叠加少子化 / 单身化 / 支付能力上行</td><td>池子远大于"潮玩"，但这是马斯洛上层需求，强度弱一档，约束落在后两闸</td></tr>
+      <tr><td>类比法</td><td>三丽鸥 52 年、迪士尼 100 年、游戏载体轮换（街机→主机→手游）</td><td>证明"需求不灭、载体轮换"；但三丽鸥是内容资产沉淀，泡泡是孵化平台 + 渠道，不能直接给估值</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>增量 / 存量的裁决最硬：</strong>中国内地会员 8,244 万、会员销售占比 92.9%、复购 51.6% → 已是存量精细化市场；海外 2026H1 收入 <span class="down">-11.2%</span>、线上亚太 <span class="down">-39.8%</span> / 美洲 <span class="down">-45.6%</span>，中报原话"线上通用流量和获客能力仍在建设阶段" → <strong>正在失去"增量获客成本低十倍"这个优势</strong>。</p>
+
+  <p>规模效应的唯一可靠 readout 是分部利润率：</p>
+  <div class="cols">
+    <div class="mini good"><h4>中国分部 · 过闸读数</h4>48.1% → <b>53.0%</b>（随规模上升）。成熟星体：419 家门店密度 + 8,244 万会员把自营刚性成本摊掉。</div>
+    <div class="mini bad"><h4>海外分部 · 未过闸读数</h4>44.1% → <b>30.3%</b>（<span class="down">-13.8pp</span>）。门店净增 105 家却在铺货期，销售员工 6,219→9,734 人（+56%）、租赁 +43%，刚性成本直接吃掉利润率。</div>
+  </div>
+
+  <!-- 四、Needs -->
+  <h2>四、Needs：用户买的不是玩具，是"拆盒的过程"</h2>
+  <table>
+    <thead><tr><th style="width:16%">层次</th><th>定义与泡泡玛特落点</th><th style="width:26%">硬证据</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill p-purple">Needs</span><br>为什么需要</td><td>拆盒的兴奋感 + 审美 / 身份表达。<b>这是过程消费 + 审美生意，不是收藏生意。</b></td><td>抽盒机 2025 年 34.2 亿占线上 40.2%（2026H1 回到 43.2%）；"集齐系列"到访动机 1.88 分垫底，深度收藏者仅 5.56%</td></tr>
+      <tr><td><span class="pill p-info">Requirement</span><br>需要什么</td><td>盲盒可变奖励、隐藏款、IP 矩阵、59→299→1999 元多载体价格带、私域抽盒机。<b>这些全是公司设计的，不是用户说出来的</b>——正是"不能过分依赖用户调查"的注脚。</td><td>伯恩斯坦调研否定的是"收藏"这个 Requirement，否定不了 Needs 本身</td></tr>
+      <tr><td><span class="pill p-ok">Demand</span><br>需要多少</td><td>2025 营收 371 亿。"93% 计划继续购买"是<b>意向不是需求量</b>；"年支出 &lt;¥500 占 68.8%"才是量级读数。花旗人均 US$95–132 的时间周期未标注，不可用。</td><td>外资行调研只覆盖下面两层——这是两家结论相反却都没说错的根因</td></tr>
+    </tbody>
+  </table>
+
+  <p>机会窗的"为什么是现在"：王慧文说伟大需求必被前人在错误时间用错误方式试过。泡泡的轨迹是 2019–21 Molly 高峰 → 2022 衰退（整体增速跌到 2.8%）→ 2024–25 Labubu × 毛绒 × 社交传播 × 全球渠道五力共振。<strong>需求电荷团（情绪消费）一直在，击穿瞬间靠的是可行性电荷团</strong>（毛绒载体、社交平台传播效率、全球供应链）。</p>
+
+  <div class="note"><b>唯一可裁决事实：</b>"一年以上老客约 12%"（伯恩斯坦 11.70% / 花旗 12%，两家独立样本同值）——这是 Needs 强度不足的硬信号，但指的是"持续购买的习惯没养成"，不是"这个品类没被接受"（86% 最近一次购买在 3 个月内）。注意：公司口径复购率 51.6% 与调研口径客龄 12% <b>不是同一维度，不能互相验证</b>。</div>
+
+  <!-- 五、自营门店辩证 -->
+  <h2>五、反规模效应：自营不是问题，密度才是</h2>
+  <p>王慧文原话"管理是反规模效应"——自营门店是典型。泡泡几乎全直营（批发及其他仅 4.3%/4.5%），把没有规模效应的环节自己扛了。但同样是全自营，中国和海外结果完全相反：</p>
+  <table>
+    <thead><tr><th style="width:30%">同一自营模式</th><th>中国分部</th><th>海外分部</th></tr></thead>
+    <tbody>
+      <tr><td>分部利润率</td><td>48.1% → <b class="up">53.0%</b></td><td>44.1% → <b class="down">30.3%</b></td></tr>
+      <tr><td>门店数（2026-06-30）</td><td>455（内地 419 + 港澳台 36）</td><td>221（亚太 90 / 美洲 86 / 欧洲 45）</td></tr>
+      <tr><td>单店半年零售收入</td><td>12.95 百万（<span class="up">+45%</span>）</td><td>美洲 <span class="down">-42%</span>、欧洲 <span class="down">-41%</span>、亚太 <span class="down">-12%</span></td></tr>
+    </tbody>
+  </table>
+  <p>精确的读法不是"自营 = 反规模效应所以不好"，而是：<strong>自营的管理成本是刚性的，只有密度够高才能被摊薄</strong>。泡泡做的是一笔<strong>用反规模效应换规模效应的交易</strong>——主动扛下单店管理 / 人员 / 选址 / 本地化，换回抽盒机私域（2026H1 +83.3%、占线上 43.2%）、会员数据闭环、IP 陈列体验控制、全球库存调拨能力。中国跑通了，海外还没跑通。</p>
+
+  <!-- 六、门店与会员 -->
+  <h2>六、门店与会员：国内 / 海外分布</h2>
+
+  <h3>门店（口径差异比数字本身更重要）</h3>
+  <table>
+    <thead><tr><th>时点</th><th>大陆（不含快闪）</th><th>海外</th><th>来源与口径</th></tr></thead>
+    <tbody>
+      <tr><td><b>2026-06-30</b></td><td class="num">419 内地 + 36 港澳台 = <b>455</b></td><td class="num"><b>221</b>（亚太 90 / 美洲 86 / 欧洲 45）</td><td><b>公司中报正式披露</b>；全球 676 家，机器人 2,827 台</td></tr>
+      <tr><td>2026-09-30</td><td class="num">449</td><td class="num">262</td><td>券商统计，海外不含港澳台</td></tr>
+      <tr><td><b>2026-11-30</b></td><td class="num"><b>454</b></td><td class="num"><b>279</b>（不含港澳台）/ <b>313</b>（含）</td><td>中泰传媒月跟踪；券商自注"统计可能不完全"</td></tr>
+    </tbody>
+  </table>
+  <div class="note">券商跟踪 ≠ 公司公告。估值 / 报告建议以中报 455 / 221 为准，月跟踪只看趋势方向。5 个月净增约 90 家，<b>绝大部分来自海外</b>——正是"第三道闸尚未通过"的现场。</div>
+
+  <h3>会员（只有中国内地有质量数据）</h3>
+  <table>
+    <thead><tr><th style="width:34%">指标</th><th>数值</th><th>性质</th></tr></thead>
+    <tbody>
+      <tr><td>全球累计注册会员</td><td><b>&gt;1 亿</b></td><td><span class="pill p-ok">披露</span> 2026H1 首度</td></tr>
+      <tr><td>中国内地累计注册会员</td><td><b>8,244 万</b>（2025 末 7,258 万）</td><td><span class="pill p-ok">披露</span></td></tr>
+      <tr><td>海外会员（倒算）</td><td>≈ 1,750 万～2,250 万</td><td><span class="pill p-warn">推算</span> 全球 1 亿 − 内地 8,244 万；全球"超 1 亿"是模糊数</td></tr>
+      <tr><td>会员销售贡献占比 / 复购率（内地）</td><td>92.9% / 51.6%</td><td><span class="pill p-ok">披露</span> 海外均为 <span class="pill p-no">不披露</span></td></tr>
+      <tr><td>客龄（内地 vs 海外）</td><td>入坑 &gt;2 年 22%（六国最高） vs 英 82% / 日 80% / 美 78% 为一年内首购</td><td>调研口径</td></tr>
+    </tbody>
+  </table>
+  <p>结构上：内地约占 <b>82%</b>、海外约 <b>18%</b>；而门店结构约 61% / 39%。<strong>会员比门店更偏国内——海外是"店开得比会员快"。</strong></p>
+
+  <h3>会员密度外推与单店模型复核</h3>
+  <table>
+    <thead><tr><th>口径（2026-06-30 同时点）</th><th>中国密度</th><th>海外"应有"会员</th><th>实际</th><th>达成率</th></tr></thead>
+    <tbody>
+      <tr><td>内地 8,244 万 ÷ 419 店</td><td class="num">19.68 万/店</td><td class="num">4,348 万</td><td class="num">≈1,750 万</td><td class="num"><b>40.2%</b></td></tr>
+      <tr><td>内地 8,244 万 ÷ 455 店（含港澳台）</td><td class="num">18.12 万/店</td><td class="num">4,004 万</td><td class="num">≈1,750 万</td><td class="num"><b>43.7%</b></td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>⚠️ 会员/店密度 ≠ 规模效应。</b>海外单店零售产出（13.68 百万/半年）反而比中国（12.95）高 5.6%；换成期中均值分母，海外 14.89 vs 中国 13.11，差距扩大到 13.6%。所以"会员少"不能直接用"少了 2,600 万个会员"解释——原因在下面一节。</div>
+
+  <!-- 七、三点误差来源 -->
+  <h2>七、三点误差来源逐条裁决</h2>
+  <table>
+    <thead><tr><th style="width:22%">质疑</th><th>核实结果</th><th style="width:16%">裁决</th></tr></thead>
+    <tbody>
+      <tr><td><b>① 海外单价贵</b></td><td>成立。花旗调研："降价"是海外提频第一因（美 46% / 英 45% / 澳 43%），中国仅 19%；2025 中期业绩会明确毛利率提升有"海外定价 +4pct"贡献。若海外单价溢价 20% / 30% / 40%，剔除价格因素后海外单店收入降至 11.4 / 10.52 / 9.77 百万——<b>低于中国的 12.95</b>。</td><td><span class="pill p-ok">成立</span><br>修正"游客高客单"的过度解读</td></tr>
+      <tr><td><b>② 单店模型数据时点</b></td><td><b>2026 中报，2026-08-20 披露，截止 2026-06-30</b>，是最新官方口径。且"单店模型"非公司披露——公司不披露同店销售，是用零售店收入 ÷ 门店数倒算的。分母用期末店数会系统性低估海外（新店只贡献部分时间收入）。</td><td><span class="pill p-warn">口径需注明</span><br>数据不旧</td></tr>
+      <tr><td><b>③ 复购不行会员应更多</b></td><td>推断本身不成立：收入 = 会员数 × 购买频次 × 客单价，<b>"高单价 + 新客首购驱动"足以撑起组合，不需要更多会员</b>（海外一年内首购英 82% / 日 80% / 美 78%）。但"海外复购不行"本身是 🟡 推断——海外复购率、会员贡献占比公司一概不披露。</td><td><span class="pill p-no">推断不成立</span><br>但结论方向对</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 八、结论 -->
+  <h2>八、发力重点：海外拉新——但拉新 ≠ 继续开店</h2>
+  <p class="lead">方向认同，且比"等复购数据验证"更可操作——拉新是当下能做的动作。但要拆成三类，只有前两类成立：</p>
+  <table>
+    <thead><tr><th style="width:30%">拉新类型</th><th>现状证据</th><th style="width:24%">可行性</th></tr></thead>
+    <tbody>
+      <tr><td>把客流转成注册会员<br>（游客 → 会员）</td><td>海外会员密度仅四成，线下高单店产出但会员少 → 大量购买未沉淀</td><td><span class="pill p-ok">立刻可做</span>边际成本最低</td></tr>
+      <tr><td>线上获客能力重建</td><td>亚太线上 -39.8%、美洲 -45.6%；中报原话"线上通用流量和获客能力仍在建设阶段"</td><td><span class="pill p-no">当前最大失血点</span>也是拉新主渠道</td></tr>
+      <tr><td>继续堆门店</td><td>美洲单店 -42%、欧洲 -41%，分部利润率 44.1%→30.3%</td><td><span class="pill p-no">不能当拉新手段</span>已在摊薄</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card" style="border-left:4px solid var(--warn)">
+    <h3 style="margin-top:0;color:var(--warn)">一个必须留下的反驳</h3>
+    <p>2025 年海外 +185% 那波拉新主要靠 Labubu 全球爆火的<b>流量红利</b>，不是获客能力。2026H1 线上立刻崩塌，说明红利退潮后能力没接上。现在发力拉新，靠什么拉？如果还是靠下一款爆款（星星人接力），就是把增长押在不可控的爆款上——<strong>真正的护城河是"不依赖爆款也能稳定拉新"，而这恰恰是公司自己承认还没建成的东西。</strong></p>
+  </div>
+
+  <p><strong>一句话收口：</strong>单价修正了"单店高 = 游客"的错读——正确解释是单价；但单价越高，越说明海外是靠首购撑着、拉新是命门。问题是公司缺的不是拉新的意愿，是拉新的能力，这一点中报自己承认了。</p>
+
+  <p><strong>跟踪判据（按王慧文口径收敛为两条）：</strong></p>
+  <ul>
+    <li><b>TAM 端</b>：海外分部利润率是否随规模回升——规模效应有没有。</li>
+    <li><b>Needs 端</b>：一年以上老客 12% 是否抬升——唯一两家可裁决的基线。</li>
+  </ul>
+  <p class="note">不要用公司的"复购率 51.6%"当 Needs 强度——口径不同（期间内购买 ≥2 次 vs 客龄），是两张表。</p>
+
+  <!-- 九、图形（辅助，放最后） -->
+  <div class="figs">
+    <h2>图示 · 辅助理解</h2>
+
+    <section class="card">
+      <h3>图 1 · Needs 三分法在泡泡玛特的落点</h3>
+      <svg viewBox="0 0 920 340" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#98a2b3"/></marker>
+        </defs>
+        <rect x="20" y="40" width="250" height="250" rx="12" fill="#f4f3ff" stroke="#7f56d9" stroke-width="1.5"/>
+        <rect x="335" y="40" width="250" height="250" rx="12" fill="#eff4ff" stroke="#2563eb" stroke-width="1.5"/>
+        <rect x="650" y="40" width="250" height="250" rx="12" fill="#ecfdf3" stroke="#039855" stroke-width="1.5"/>
+        <line x1="272" y1="165" x2="332" y2="165" stroke="#98a2b3" stroke-width="2" marker-end="url(#ar)"/>
+        <line x1="587" y1="165" x2="647" y2="165" stroke="#98a2b3" stroke-width="2" marker-end="url(#ar)"/>
+
+        <text x="145" y="74" text-anchor="middle" font-size="17" font-weight="700" fill="#7f56d9">Needs · 为什么需要</text>
+        <text x="145" y="98" text-anchor="middle" font-size="12" fill="#667085">用户原始动机成因</text>
+        <text x="460" y="74" text-anchor="middle" font-size="17" font-weight="700" fill="#2563eb">Requirement · 需要什么</text>
+        <text x="460" y="98" text-anchor="middle" font-size="12" fill="#667085">据此产生的产品设计</text>
+        <text x="775" y="74" text-anchor="middle" font-size="17" font-weight="700" fill="#039855">Demand · 需要多少</text>
+        <text x="775" y="98" text-anchor="middle" font-size="12" fill="#667085">市场上的需求量</text>
+
+        <text x="40" y="132" font-size="13" fill="#344054">· 拆盒兴奋感 + 审美</text>
+        <text x="40" y="158" font-size="13" fill="#344054">· 过程消费，非收藏</text>
+        <text x="40" y="184" font-size="13" fill="#344054">· "集齐"动机 1.88 垫底</text>
+        <text x="40" y="210" font-size="13" fill="#344054">· 深度收藏者 5.56%</text>
+        <text x="40" y="245" font-size="12" fill="#d92d20" font-weight="600">外资行调研未覆盖 ←</text>
+        <text x="40" y="268" font-size="11" fill="#98a2b3">（这是 Needs 层）</text>
+
+        <text x="355" y="132" font-size="13" fill="#344054">· 盲盒可变奖励 / 隐藏款</text>
+        <text x="355" y="158" font-size="13" fill="#344054">· IP 矩阵 + 多载体价格带</text>
+        <text x="355" y="184" font-size="13" fill="#344054">· 私域抽盒机</text>
+        <text x="355" y="216" font-size="12" fill="#2563eb">全部由公司设计</text>
+        <text x="355" y="240" font-size="12" fill="#2563eb">非用户调研得出</text>
+        <text x="355" y="268" font-size="11" fill="#98a2b3">（伯恩斯坦否定的正是这层）</text>
+
+        <text x="670" y="132" font-size="13" fill="#344054">· 2025 营收 371 亿</text>
+        <text x="670" y="158" font-size="13" fill="#344054">· "93% 继续购买"= 意向</text>
+        <text x="670" y="184" font-size="13" fill="#344054">· 年支出 &lt;¥500 占 68.8%</text>
+        <text x="670" y="216" font-size="12" fill="#d92d20">意向 ≠ 需求量</text>
+        <text x="670" y="240" font-size="12" fill="#d92d20">花旗 $95-132 周期未标</text>
+        <text x="670" y="268" font-size="11" fill="#98a2b3">（无法直接换算）</text>
+      </svg>
+      <div class="cap">调研只覆盖下面两层——这是两家结论相反却都没说错的根因</div>
+    </section>
+
+    <section class="card">
+      <h3>图 2 · 因果筛选链：Needs 是起点，TAM 是终点</h3>
+      <svg viewBox="0 0 920 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ar2" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#98a2b3"/></marker>
+        </defs>
+        <rect x="20" y="105" width="165" height="90" rx="12" fill="#f4f3ff" stroke="#7f56d9" stroke-width="2"/>
+        <text x="102" y="140" text-anchor="middle" font-size="16" font-weight="700" fill="#7f56d9">Needs</text>
+        <text x="102" y="163" text-anchor="middle" font-size="11" fill="#667085">原始动机</text>
+        <text x="102" y="181" text-anchor="middle" font-size="11" fill="#667085">普遍 × 强度 × ROI</text>
+
+        <line x1="188" y1="150" x2="238" y2="150" stroke="#98a2b3" stroke-width="2" marker-end="url(#ar2)"/>
+        <rect x="242" y="88" width="200" height="124" rx="12" fill="#fffaeb" stroke="#dc6803" stroke-width="2"/>
+        <text x="342" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="#dc6803">四层递进 / 三道闸</text>
+        <text x="258" y="143" font-size="11" fill="#344054">① 能满足？</text>
+        <text x="258" y="163" font-size="11" fill="#344054">② ROI 正？</text>
+        <text x="258" y="183" font-size="11" fill="#d92d20" font-weight="600">③ 可规模化且够体量？</text>
+        <text x="258" y="203" font-size="11" fill="#344054">④ 支撑独立公司？</text>
+
+        <line x1="445" y1="150" x2="495" y2="150" stroke="#98a2b3" stroke-width="2" marker-end="url(#ar2)"/>
+        <rect x="499" y="105" width="165" height="90" rx="12" fill="#eff4ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="581" y="140" text-anchor="middle" font-size="16" font-weight="700" fill="#2563eb">TAM</text>
+        <text x="581" y="163" text-anchor="middle" font-size="11" fill="#667085">体量 × 增速</text>
+        <text x="581" y="181" text-anchor="middle" font-size="11" fill="#667085">拟合可投资市场</text>
+
+        <line x1="667" y1="150" x2="717" y2="150" stroke="#98a2b3" stroke-width="2" marker-end="url(#ar2)"/>
+        <rect x="721" y="105" width="180" height="90" rx="12" fill="#f4f6fa" stroke="#344054" stroke-width="2"/>
+        <text x="811" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#344054">战略</text>
+        <text x="811" y="163" text-anchor="middle" font-size="11" fill="#667085">不同时空里</text>
+        <text x="811" y="181" text-anchor="middle" font-size="11" fill="#667085">ROI 最高的策略</text>
+
+        <text x="460" y="45" text-anchor="middle" font-size="13" fill="#dc6803" font-weight="600">规模效应 = 中间的闸门 = 商业世界的万有引力</text>
+        <line x1="342" y1="56" x2="342" y2="86" stroke="#dc6803" stroke-dasharray="4 3" stroke-width="1.5"/>
+        <line x1="581" y1="56" x2="581" y2="103" stroke="#dc6803" stroke-dasharray="4 3" stroke-width="1.5"/>
+        <text x="460" y="260" text-anchor="middle" font-size="12" fill="#667085">Needs 在先，过了闸才有 TAM；池子大小是需求强度经规模化稀释后的余额</text>
+        <text x="460" y="284" text-anchor="middle" font-size="11" fill="#98a2b3">泡泡玛特：设计 / IP 创意不过第三闸；签约—商品化—渠道—供应链过闸</text>
+      </svg>
+      <div class="cap">把"份额 / 运营能力"算进天花板，等于把运营能力当成需求存在——最常见的高估来源</div>
+    </section>
+  </div>
+
+  <footer>
+    数据来源：<code>data/db/09992.db</code> · <code>research-wiki/research/消费/泡泡玛特/运营指标.md</code>（2026 中报）·
+    伯恩斯坦 2025-12 中国 850 人 / 花旗 2026-01 五国 1,501 人调研（已入库 <code>raw/research/消费/泡泡玛特/</code>）·
+    中泰传媒 2026-11-30 月跟踪。<br>
+    王慧文部分为网络整理稿转述，非亲笔原文，已逐处标注。<br><br>
+    <a href="index.html">← 返回报告索引</a>
+  </footer>
+
+</div>
+</body>
+</html>
