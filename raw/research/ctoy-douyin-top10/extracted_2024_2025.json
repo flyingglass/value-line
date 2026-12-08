@@ -1,0 +1,247 @@
+{
+  "2024-10": {
+    "sales": [
+      {"rank": 2, "product": "MEGA SPACE MOLLY 400% 三丽鸥家族系列盲盒手办", "price": "1196.49-1199", "amount": "unclear"},
+      {"rank": 3, "product": "泡泡玛特MEGA SPACE MOLLY 1000% 彩通大号手办", "price": "5998.09-5999", "amount": "unclear"},
+      {"rank": 5, "product": "THE MONSTERS - ANGEL IN CLOUDS 大号搪胶脸公仔", "price": "1291.66-1299", "amount": "unclear"},
+      {"rank": 6, "product": "MEGA α SKULLPANDA 1000% 埃贡·席勒大号手办", "price": "6998.64", "amount": "unclear"},
+      {"rank": 8, "product": "THE MONSTERS-坐坐派对搪胶毛绒盲盒", "price": "101.44", "amount": "unclear"},
+      {"rank": 9, "product": "DIMOO-林中精灵-花与果手办 精灵礼遇套组", "price": "1735.8-1737", "amount": "unclear"},
+      {"rank": 12, "product": "【盲盒屋专属】MEGA SPACE MOLLY 400% 三丽鸥家族盲盒手办", "price": "1183.33-1199", "amount": "unclear"},
+      {"rank": 13, "product": "MEGA SPACE MOLLY 400% 小黄人手办摆件", "price": "1250-1299", "amount": "unclear"},
+      {"rank": 14, "product": "MEGA SPACE MOLLY 400% 黛丝大号手办摆件", "price": "1200-1299", "amount": "unclear"},
+      {"rank": 17, "product": "MEGA SPACE MOLLY 400%+100% 飞天小女警-毛毛手办", "price": "1375-1499", "amount": "unclear"},
+      {"rank": 18, "product": "Zsiga惊慌的表演者-黑色大号手办摆件", "price": "570.42-599", "amount": "unclear"},
+      {"rank": 19, "product": "MEGA SPACE MOLLY 1000% 小丑大号手办摆件", "price": "5991.52-5999", "amount": "unclear"}
+    ],
+    "volume": [
+      {"rank": 2, "product": "MEGA SPACE MOLLY 400% 三丽鸥家族系列盲盒手办", "price": "1196.49-1199", "volume": "15540"},
+      {"rank": 3, "product": "泡泡玛特MEGA SPACE MOLLY 1000% 彩通大号手办", "price": "5998.09-5999", "volume": "1814"},
+      {"rank": 5, "product": "THE MONSTERS - ANGEL IN CLOUDS 大号搪胶脸公仔", "price": "1291.66-1299", "volume": "4869"},
+      {"rank": 6, "product": "MEGA α SKULLPANDA 1000% 埃贡·席勒大号手办", "price": "6998.64", "volume": "820"},
+      {"rank": 8, "product": "THE MONSTERS-坐坐派对搪胶毛绒盲盒", "price": "101.44", "volume": "36272"},
+      {"rank": 9, "product": "DIMOO-林中精灵-花与果手办 精灵礼遇套组", "price": "1735.8-1737", "volume": "2069"},
+      {"rank": 12, "product": "【盲盒屋专属】MEGA SPACE MOLLY 400% 三丽鸥家族盲盒手办", "price": "1183.33-1199", "volume": "2762"},
+      {"rank": 13, "product": "MEGA SPACE MOLLY 400% 小黄人手办摆件", "price": "1250-1299", "volume": "2483"},
+      {"rank": 14, "product": "MEGA SPACE MOLLY 400% 黛丝大号手办摆件", "price": "1200-1299", "volume": "2414"},
+      {"rank": 17, "product": "MEGA SPACE MOLLY 400%+100% 飞天小女警-毛毛手办", "price": "1375-1499", "volume": "1928"},
+      {"rank": 18, "product": "Zsiga惊慌的表演者-黑色大号手办摆件", "price": "570.42-599", "volume": "4546"},
+      {"rank": 19, "product": "MEGA SPACE MOLLY 1000% 小丑大号手办摆件", "price": "5991.52-5999", "volume": "448"}
+    ],
+    "note": "TOP20口径。仅取潮流玩具榜 02.jpeg「抖音-模玩/动漫/周边/娃圈/三坑/桌游-销售额TOP20（2024.10）」，泡泡玛特12款（与正文一致）；01.jpeg为传统玩具榜，未取。该期只发布销售额榜，未发布独立销量榜，且表中无销售额数值列（仅券后价、销量、首要销售渠道、关联店铺），故 sales 的 amount 全部标注 unclear；volume 取自同一张表的「销量」列（单位：件），rank 沿用销售额榜排名，不是独立销量榜排名。"
+  },
+  "2024-11": {
+    "sales": [
+      {"rank": 1, "product": "MEGA SPACE MOLLY 1000% 彩通大号手办", "price": "5997.48", "amount": "unclear"},
+      {"rank": 2, "product": "CRYBABY眼泪工厂系列-搪胶脸毛绒盲盒", "price": "127.13-129", "amount": "unclear"},
+      {"rank": 5, "product": "MEGA SPACE MOLLY 1000% 唐老鸭大号手办", "price": "5857.14-5997.78", "amount": "unclear"},
+      {"rank": 6, "product": "MEGA珍藏系列 1000% SKULLPANDA 光暗之间手办", "price": "6997.62", "amount": "unclear"},
+      {"rank": 7, "product": "MEGA SPACE MOLLY 1000% 黛丝大号手办", "price": "5916.66-5997.82", "amount": "unclear"},
+      {"rank": 8, "product": "SKULLPANDA许愿时间到系列", "price": "62.89-69", "amount": "unclear"},
+      {"rank": 11, "product": "THE MONSTERS 森林秘密基地系列 拼搭积木Labubu", "price": "180.53-359", "amount": "unclear"},
+      {"rank": 12, "product": "MEGA SPACE MOLLY 400% 圣诞2024大号手办", "price": "1290.32-1299", "amount": "unclear"},
+      {"rank": 13, "product": "MEGA SPACE MOLLY 400%+100% 飞天小女警-毛毛手办", "price": "1428.57-1499", "amount": "unclear"},
+      {"rank": 14, "product": "MEGA ROYAL MOLLY 1000% 黄宇兴-气泡大号手办", "price": "5993.33-5999", "amount": "unclear"},
+      {"rank": 15, "product": "泡泡萌粒-圣诞袜系列公仔套盒", "price": "123.07-129", "amount": "unclear"},
+      {"rank": 16, "product": "THE MONSTERS 慵懒瑜伽系列手办盲盒", "price": "69-690", "amount": "unclear"},
+      {"rank": 17, "product": "MOLLY城堡圣诞奇遇盒系列手办盲盒礼盒", "price": "461.53-499", "amount": "unclear"},
+      {"rank": 19, "product": "MEGA ROYAL MOLLY 400% 黄宇兴-气泡大号手办", "price": "1498.13-1499", "amount": "unclear"}
+    ],
+    "volume": [
+      {"rank": 1, "product": "MEGA SPACE MOLLY 1000% 彩通大号手办", "price": "5997.48", "volume": "1272"},
+      {"rank": 2, "product": "CRYBABY眼泪工厂系列-搪胶脸毛绒盲盒", "price": "127.13-129", "volume": "38921"},
+      {"rank": 5, "product": "MEGA SPACE MOLLY 1000% 唐老鸭大号手办", "price": "5857.14-5997.78", "volume": "653"},
+      {"rank": 6, "product": "MEGA珍藏系列 1000% SKULLPANDA 光暗之间手办", "price": "6997.62", "volume": "514"},
+      {"rank": 7, "product": "MEGA SPACE MOLLY 1000% 黛丝大号手办", "price": "5916.66-5997.82", "volume": "595"},
+      {"rank": 8, "product": "SKULLPANDA许愿时间到系列", "price": "62.89-69", "volume": "47315"},
+      {"rank": 11, "product": "THE MONSTERS 森林秘密基地系列 拼搭积木Labubu", "price": "180.53-359", "volume": "9525"},
+      {"rank": 12, "product": "MEGA SPACE MOLLY 400% 圣诞2024大号手办", "price": "1290.32-1299", "volume": "2022"},
+      {"rank": 13, "product": "MEGA SPACE MOLLY 400%+100% 飞天小女警-毛毛手办", "price": "1428.57-1499", "volume": "1710"},
+      {"rank": 14, "product": "MEGA ROYAL MOLLY 1000% 黄宇兴-气泡大号手办", "price": "5993.33-5999", "volume": "419"},
+      {"rank": 15, "product": "泡泡萌粒-圣诞袜系列公仔套盒", "price": "123.07-129", "volume": "18070"},
+      {"rank": 16, "product": "THE MONSTERS 慵懒瑜伽系列手办盲盒", "price": "69-690", "volume": "6975"},
+      {"rank": 17, "product": "MOLLY城堡圣诞奇遇盒系列手办盲盒礼盒", "price": "461.53-499", "volume": "3950"},
+      {"rank": 19, "product": "MEGA ROYAL MOLLY 400% 黄宇兴-气泡大号手办", "price": "1498.13-1499", "volume": "1241"}
+    ],
+    "note": "TOP20口径。取潮流玩具主榜 08.jpeg「抖音-模玩/动漫/周边/娃圈/三坑/桌游销售TOP20（24.11）」泡泡玛特14款；01/04为传统玩具榜，未取。本期另有 11.jpeg「模玩/…/桌游新品销售TOP20（24.11）」潮玩新品榜（泡泡玛特10款，前10名与主榜重合），为避免重复未计入。该期未发布独立销量榜，表中亦无销售额数值列（仅券后价、销量、同比变化/上架时间），故 sales 的 amount 全部标注 unclear；volume 取主榜「销量」列（单位：件），rank 沿用销售额榜排名。第16行券后价图中显示为「69-690」，按原样保留。"
+  },
+  "2024-12": {
+    "sales": [
+      {"rank": 1, "product": "MEGA SPACE MOLLY 1000% 史迪奇大号手办", "price": "5750-6100.92", "amount": "1833.7"},
+      {"rank": 2, "product": "THE MONSTERS 可口可乐系列-搪胶脸盲盒", "price": "159", "amount": "1246.4"},
+      {"rank": 3, "product": "THE MONSTERS ANGEL IN CLOUDS 大号搪胶脸公仔", "price": "1299", "amount": "1101"},
+      {"rank": 4, "product": "MEGA SPACE MOLLY 400% 史迪奇大号手办", "price": "1292-1299", "amount": "1082.4"},
+      {"rank": 5, "product": "CRYBABY 眼泪工厂系列-搪胶脸毛绒盲盒", "price": "122-129", "amount": "1066.9"},
+      {"rank": 6, "product": "MEGA CRYBABY 400% 心碎女王大号手办", "price": "1492-1499", "amount": "982.1"},
+      {"rank": 7, "product": "CRYBABY × 飞天小女警系列-搪胶脸毛绒盲盒", "price": "19.79-81.4", "amount": "698.5"},
+      {"rank": 8, "product": "THE MONSTERS - 坐坐派对搪胶毛绒盲盒labubu", "price": "98.39-99", "amount": "649.6"},
+      {"rank": 9, "product": "SKULLPANDA 许愿时间到系列盲盒", "price": "62-69.4", "amount": "647.2"},
+      {"rank": 11, "product": "THE MONSTERS -心动马卡龙搪胶脸盲盒", "price": "98.62-99", "amount": "569.2"},
+      {"rank": 12, "product": "LABUBU x PRONOUNCE - WINGS OF FORTUNE 搪胶吊卡", "price": "198.72-198.99", "amount": "529.2"},
+      {"rank": 14, "product": "THE MONSTERS - FLIP WITH ME 搪胶毛绒公仔", "price": "498.16-498.95", "amount": "489.1"}
+    ],
+    "volume": [
+      {"rank": 1, "product": "SKULLPANDA 许愿时间到系列手办盲盒", "price": "62-69.4", "volume": "94346"},
+      {"rank": 2, "product": "CRYBABY × 飞天小女警系列-搪胶脸毛绒盲盒", "price": "19.79-81.4", "volume": "87349"},
+      {"rank": 5, "product": "CRYBABY眼泪工厂系列-搪胶脸毛绒盲盒", "price": "122-129", "volume": "82717"},
+      {"rank": 6, "product": "THE MONSTERS 可口可乐系列-搪胶脸盲盒", "price": "159", "volume": "78389"},
+      {"rank": 8, "product": "THE MONSTERS - 坐坐派对搪胶毛绒盲盒labubu", "price": "98.39-99", "volume": "65666"},
+      {"rank": 9, "product": "THE MONSTERS-心动马卡龙搪胶脸盲盒", "price": "98.62-99", "volume": "57524"},
+      {"rank": 12, "product": "DIMOO一盏风月系列手办盲盒", "price": "62-69", "volume": "30111"},
+      {"rank": 16, "product": "LABUBU x PRONOUNCE - WINGS OF FORTUNE 搪胶吊卡", "price": "198.72-198.99", "volume": "26626"}
+    ],
+    "note": "TOP20口径，本期首次分设销售额榜与销量榜。sales 取 08.jpeg「抖音热卖潮玩-销售额TOP20（24.12）」泡泡玛特12款（与正文一致）；volume 取 11.jpeg「抖音热卖潮玩-销售量TOP20（24.12）」泡泡玛特8款；01/05为传统玩具榜，未取。此期尚无档位：amount 为表中「销售额（万元）」具体数值，volume 为「销量（个/套）」具体件数，均按原表原样保留。"
+  },
+  "2025-01": {
+    "sales": [
+      {"rank": 1, "product": "MEGA SPACE MOLLY 1000% 心悦大号手办", "price": "5914.7", "amount": "985.4"},
+      {"rank": 2, "product": "MEGA SPACE MOLLY 400% 心悦大号手办", "price": "1299", "amount": "984.4"},
+      {"rank": 3, "product": "THE MONSTERS 可口可乐系列-搪胶脸盲盒", "price": "148.96-159", "amount": "948"},
+      {"rank": 4, "product": "THE MONSTERS - 坐坐派对搪胶毛绒盲盒labubu", "price": "0.01-99", "amount": "910.8"},
+      {"rank": 5, "product": "THE MONSTERS-心动马卡龙搪胶脸盲盒", "price": "0.01-99", "amount": "890.6"},
+      {"rank": 6, "product": "MEGA SPACE MOLLY 400% 熊猫大号手办", "price": "1296.52", "amount": "529.1"},
+      {"rank": 8, "product": "CRYBABY 爱神的眼泪系列-搪胶毛绒吊卡（甜在一起）", "price": "183.5-200.7", "amount": "491.6"},
+      {"rank": 10, "product": "寻找MOKOKO 系列手办盲盒", "price": "69", "amount": "426.6"}
+    ],
+    "volume": [
+      {"rank": 2, "product": "THE MONSTERS - 坐坐派对搪胶毛绒盲盒labubu", "price": "96.8-101.79", "volume": "9.3"},
+      {"rank": 3, "product": "THE MONSTERS-心动马卡龙搪胶脸盲盒", "price": "0.01-99", "volume": "9"},
+      {"rank": 5, "product": "寻找MOKOKO 系列手办盲盒摆件", "price": "69", "volume": "6.2"}
+    ],
+    "note": "TOP10口径。sales 取 08.jpeg「抖音-潮玩销售额 TOP10（25.01）」；volume 取 09.jpeg「抖音-潮玩销量 TOP10（25.01）」；01/04为传统玩具榜，未取。此期尚无档位：amount 为「销售额（万元）」具体数值，volume 为「销量（万件/套）」具体数值。销量榜第1行「盗墓笔记 惊蛰拍立得 吴邪/张起灵」关联店铺为泡泡玛特官方旗舰店但品牌列为「盗墓笔记」，按品牌口径未计入。"
+  },
+  "2025-03": {
+    "sales": [
+      {"rank": 1, "product": "MEGA SPACE MOLLY 1000% 擎天柱大号手办", "price": "5999", "amount": "1000w-2500w"},
+      {"rank": 2, "product": "SKULLPANDA 冬日乐章系列毛绒公仔", "price": "129", "amount": "750w-1000w"},
+      {"rank": 3, "product": "米奇家族萌在一起挂件系列", "price": "99", "amount": "750w-1000w"},
+      {"rank": 4, "product": "THE MONSTERS 可口可乐系列-搪胶脸盲盒", "price": "159", "amount": "500w-750w"},
+      {"rank": 6, "product": "THE MONSTERS - ANGEL IN CLOUDS 大号搪胶脸公仔", "price": "1299", "amount": "500w-750w"},
+      {"rank": 7, "product": "DIMOO WORLD × 迪士尼系列手办盲盒", "price": "79起", "amount": "500w-750w"},
+      {"rank": 8, "product": "DIMOO WORLD ×-米奇搪胶毛绒包", "price": "599", "amount": "500w-750w"},
+      {"rank": 9, "product": "MEGA SPACE MOLLY 1000% 史迪奇大号手办", "price": "5999", "amount": "500w-750w"},
+      {"rank": 10, "product": "DIMOO WORLD × 迪士尼系列-搪胶毛绒钥匙圈盲盒", "price": "179", "amount": "250w-500w"}
+    ],
+    "volume": [],
+    "note": "TOP10口径，本期起销售额改用档位。sales 取 03.jpg「抖音-潮玩销售额 TOP10（25.03）」泡泡玛特9款（与正文一致）；01为传统玩具榜，未取。本期只发布销售额榜，未发布销量榜，故 volume 为空（非读图缺失）。本期另附一季度总榜 09.jpg「抖音-潮玩销售额 TOP10（25.01-03）」（泡泡玛特行含「1亿+」「7500w-1亿」「1000w-2500w」等档位，其中第9行「儿童自行车」品牌列标 POP MART 但零售价 5999，疑为原表误植），因属季度口径且同为销售额榜，未计入本期 sales。"
+  },
+  "2025-04": {
+    "sales": [
+      {"rank": 1, "product": "THE MONSTERS 可口可乐系列-搪胶脸盲盒", "price": "159", "amount": "1000w-2500w"},
+      {"rank": 2, "product": "MEGA SPACE MOLLY 400% 擎天柱大号手办", "price": "1299", "amount": "1000w-2500w"},
+      {"rank": 3, "product": "THE MONSTERS 前方高能系列-搪胶毛绒", "price": "99", "amount": "1000w-2501w"},
+      {"rank": 4, "product": "THE MONSTERS - ANGEL IN CLOUDS 大号搪胶脸公仔", "price": "1299", "amount": "500w-750w"},
+      {"rank": 5, "product": "SKULLPANDA 冬日乐章系列毛绒公仔挂件", "price": "129", "amount": "500w-750w"},
+      {"rank": 7, "product": "DIMOO WORLD × 迪士尼经典系列萌粒公仔", "price": "39", "amount": "250w-500w"},
+      {"rank": 8, "product": "THE MONSTERS 前方高能系列-盲盒水晶球", "price": "99", "amount": "250w-500w"},
+      {"rank": 9, "product": "THE MONSTERS-心动马卡龙搪胶脸盲盒", "price": "99", "amount": "250w-500w"},
+      {"rank": 10, "product": "MEGA SPACE MOLLY 400% 心悦大号手办", "price": "1299", "amount": "250w-500w"}
+    ],
+    "volume": [
+      {"rank": 1, "product": "DIMOO WORLD × 迪士尼经典系列萌粒公仔", "price": "39", "volume": "10w-25w"},
+      {"rank": 2, "product": "THE MONSTERS 可口可乐系列-搪胶脸盲盒", "price": "159", "volume": "10w-25w"},
+      {"rank": 3, "product": "THE MONSTERS 前方高能系列-搪胶毛绒", "price": "99", "volume": "10w-25w"},
+      {"rank": 8, "product": "SKULLPANDA 冬日乐章系列毛绒公仔", "price": "129", "volume": "2.5w-5w"},
+      {"rank": 9, "product": "SKULLPANDA “邸语”观中景系列手办盲盒", "price": "99起", "volume": "2.5w-5w"},
+      {"rank": 10, "product": "THE MONSTERS 前方高能系列-盲盒水晶球", "price": "99", "volume": "2.5w-5w"}
+    ],
+    "note": "TOP10口径。sales 取 04.jpg「抖音-潮玩销售额TOP10（25.04）」；volume 取 06.jpg「抖音-潮玩销量TOP10（25.04）」；01/03为传统玩具榜，未取。销售额榜第3行档位原表印为「1000w-2501w」（相邻行均为 1000w-2500w，疑为原表笔误），按要求原样保留，未改写。"
+  },
+  "2025-05": {
+    "sales": [
+      {"rank": 1, "product": "THE MONSTERS 可口可乐系列-搪胶脸毛绒", "price": "159", "amount": "2500w-5000w"},
+      {"rank": 4, "product": "SKULLPANDA 冬日乐章系列毛绒公仔", "price": "129", "amount": "750w-1000w"},
+      {"rank": 6, "product": "MEGA SPACE MOLLY 400% 乔恩·伯格曼 SPACE CADETS系列", "price": "1199", "amount": "500w-750w"},
+      {"rank": 7, "product": "MEGA SPACE MOLLY 1000% 黛丝大号手办", "price": "5999", "amount": "500w-750w"},
+      {"rank": 8, "product": "MEGA SPACE MOLLY 1000% 唐老鸭大号手办", "price": "5999", "amount": "500w-750w"},
+      {"rank": 10, "product": "MEGA SPACE MOLLY 400% 三丽鸥家族系列", "price": "1199", "amount": "250w-500w"}
+    ],
+    "volume": [
+      {"rank": 1, "product": "THE MONSTERS 可口可乐系列-搪胶脸毛绒", "price": "159", "volume": "10w-25w"},
+      {"rank": 3, "product": "跟我去郊游系列公仔", "price": "16", "volume": "10w-25w"},
+      {"rank": 5, "product": "SKULLPANDA 冬日乐章系列毛绒公仔", "price": "129", "volume": "5w-7.5w"},
+      {"rank": 10, "product": "DIMOO WORLD × 迪士尼经典系列公仔", "price": "39", "volume": "2.5w-5w"}
+    ],
+    "note": "TOP10口径。sales 取 06.jpg「抖音-潮流玩具销售额TOP10（25.05）」泡泡玛特6款（与正文一致）；volume 取 09.jpg「抖音-潮流玩具销量TOP10（25.05）」；01/04为传统玩具榜，未取。档位字符串按原表原样保留。"
+  },
+  "2025-06": {
+    "sales": [
+      {"rank": 1, "product": "THE MONSTERS 前方高能系列-搪胶毛绒", "price": "99", "amount": "2500w-7500w"},
+      {"rank": 2, "product": "SKULLPANDA 冬日乐章系列毛绒公仔", "price": "129", "amount": "2500w-5000w"},
+      {"rank": 3, "product": "θSKULLPANDA 光织园系列毛绒公仔", "price": "129", "amount": "1000w-2500w"},
+      {"rank": 4, "product": "MEGA SPACE MOLLY 400%+100% 飞天小女警-毛毛手办", "price": "1499", "amount": "1000w-2500w"},
+      {"rank": 5, "product": "CRYBABY 爱神的眼泪系列-毛绒礼盒", "price": "599", "amount": "1000w-2500w"},
+      {"rank": 6, "product": "THE MONSTERS - ANGEL IN CLOUDS 大号搪胶脸公仔", "price": "1299", "amount": "1000w-2500w"},
+      {"rank": 8, "product": "DIMOO WORLD × 迪士尼系列-米奇搪胶毛绒包", "price": "599", "amount": "750w-1000w"},
+      {"rank": 10, "product": "THE MONSTERS 森林秘密基地系列拼搭积木", "price": "199起", "amount": "500w-750w"}
+    ],
+    "volume": [
+      {"rank": 1, "product": "THE MONSTERS 前方高能系列-搪胶毛绒", "price": "99", "volume": "50w-100w"},
+      {"rank": 2, "product": "SKULLPANDA 冬日乐章系列毛绒公仔", "price": "129", "volume": "10w-25w"},
+      {"rank": 3, "product": "θSKULLPANDA 光织园系列毛绒公仔", "price": "129", "volume": "10w-25w"},
+      {"rank": 5, "product": "SKULLPANDA 进退之门系列手办盲盒", "price": "69", "volume": "7.5w-10w"},
+      {"rank": 8, "product": "DIMOO WORLD × 迪士尼经典系列公仔", "price": "39", "volume": "5w-7.5w"},
+      {"rank": 9, "product": "Zsiga 慢下来系列手办盲盒", "price": "69", "volume": "5w-7.5w"},
+      {"rank": 10, "product": "泡泡玛特 小手拉小手系列手办盲盒春日摆件", "price": "69", "volume": "5w-7.5w"}
+    ],
+    "note": "TOP10口径。sales 取 09.jpeg「抖音-潮流玩具销售额TOP10（25.06）」；volume 取 12.jpeg「抖音-潮流玩具销量TOP10（25.06）」；01/05为传统玩具榜，未取。本期表格列序为 排名/商品/品牌名称/零售价/销售额/关联店铺。「2500w-7500w」「50w-100w」等非标准跨度档位为原表内容，原样保留。"
+  },
+  "2025-07": {
+    "sales": [
+      {"rank": 1, "product": "θSKULLPANDA 光织园系列毛绒公仔", "price": "129", "amount": "2500w-7500w"},
+      {"rank": 2, "product": "THE MONSTERS 前方高能系列-搪胶毛绒", "price": "99", "amount": "1000w-5000w"},
+      {"rank": 4, "product": "MEGA SPACE MOLLY 400%+100% 蜡笔小新大号手办", "price": "1499", "amount": "500w-750w"},
+      {"rank": 9, "product": "米奇家族萌在一起挂件系列", "price": "99起", "amount": "250w-500w"},
+      {"rank": 10, "product": "MEGA SPACE MOLLY 1000% 彩通大号手办", "price": "5999", "amount": "250w-500w"}
+    ],
+    "volume": [
+      {"rank": 1, "product": "θSKULLPANDA 光织园系列毛绒公仔", "price": "129", "volume": "10w-50w"},
+      {"rank": 2, "product": "THE MONSTERS 前方高能系列-搪胶毛绒", "price": "99", "volume": "10w-50w"},
+      {"rank": 10, "product": "DIMOO 自然的形状系列", "price": "69", "volume": "2.5w-5w"}
+    ],
+    "note": "TOP10口径。sales 取 04.jpeg「抖音-潮流玩具销售额TOP10（25.07）」泡泡玛特5款（与正文一致）；volume 取 08.jpeg「抖音-潮流玩具销量TOP10（25.07）」泡泡玛特3款（与正文一致）；01/02为传统玩具榜，未取。销售额榜第2行「1000w-5000w」与销量榜第1、2行「10w-50w」均为原表非常规档位，经放大切片复核后原样保留，未改写。"
+  },
+  "2025-08": {
+    "sales": [
+      {"rank": 1, "product": "THE MONSTERS 心底密码系列搪胶毛绒挂件盲盒（N-Z）", "price": "79", "amount": "1000w-2500w"},
+      {"rank": 2, "product": "THE MONSTERS 心底密码系列搪胶毛绒挂件盲盒（A-M）", "price": "79", "amount": "1000w-2500w"},
+      {"rank": 3, "product": "MEGA α SKULLPANDA 400% 梵高博物馆·向日葵", "price": "1499", "amount": "1000w-2500w"},
+      {"rank": 4, "product": "θSKULLPANDA 光织园系列毛绒公仔盲盒挂件", "price": "129", "amount": "1000w-2500w"},
+      {"rank": 5, "product": "MEGA α SKULLPANDA 1000% 梵高博物馆·向日葵大号手办", "price": "6999", "amount": "1000w-2500w"},
+      {"rank": 8, "product": "THE MONSTERS 前方高能系列-ROCK THE UNIVERSE 搪胶毛绒公仔", "price": "499", "amount": "500w-750w"},
+      {"rank": 9, "product": "THE MONSTERS 心底密码系列 - 字母挂件盲盒（A-M）", "price": "59", "amount": "500w-750w"},
+      {"rank": 10, "product": "THE MONSTERS 可口可乐系列-搪胶脸盲盒", "price": "159", "amount": "500w-750w"}
+    ],
+    "volume": [
+      {"rank": 1, "product": "THE MONSTERS 心底密码系列搪胶毛绒挂件盲盒（A-M）", "price": "79", "volume": "10w-25w"},
+      {"rank": 2, "product": "THE MONSTERS 心底密码系列搪胶毛绒挂件盲盒（N-Z）", "price": "79", "volume": "10w-25w"},
+      {"rank": 4, "product": "θSKULLPANDA 光织园系列毛绒公仔盲盒挂件", "price": "129", "volume": "10w-25w"},
+      {"rank": 6, "product": "THE MONSTERS 心底密码系列 - 字母挂件盲盒（A-M）", "price": "59", "volume": "7.5w-10w"},
+      {"rank": 7, "product": "THE MONSTERS 心底密码系列 - 字母挂件盲盒 (N-Z)", "price": "59", "volume": "7.5w-10w"},
+      {"rank": 10, "product": "Baby Molly 口袋朋友系列-搪胶毛绒挂件盲盒", "price": "79", "volume": "5w-7.5w"}
+    ],
+    "note": "TOP10口径。sales 取 08.jpeg「抖音-潮流玩具销售额TOP10（25.08）」；volume 取 13.jpeg「抖音-潮流玩具销量TOP10（25.08）」；01/05为传统玩具榜，未取。档位字符串按原表原样保留。"
+  },
+  "2025-09": {
+    "sales": [
+      {"rank": 1, "product": "THE MONSTERS 前方高能系列-搪胶毛绒挂件", "price": "99", "amount": "2500w-7500w"},
+      {"rank": 2, "product": "θSKULLPANDA 不眠剧场系列-毛绒公仔挂件", "price": "159", "amount": "2500w-5000w"},
+      {"rank": 3, "product": "THE MONSTERS 心底密码系列搪胶毛绒挂件（N-Z）", "price": "79", "amount": "2000w-5000w"},
+      {"rank": 4, "product": "THE MONSTERS 心底密码系列搪胶毛绒挂件（A-M）", "price": "79", "amount": "2000w-5000w"},
+      {"rank": 5, "product": "MEGA ROYAL MOLLY 400% 童心", "price": "1499", "amount": "1000w-2500w"},
+      {"rank": 6, "product": "θSKULLPANDA 光织园系列毛绒公仔挂件", "price": "129", "amount": "1000w-2500w"},
+      {"rank": 8, "product": "MEGA SPACE MOLLY 400% 蒂蒂", "price": "1299", "amount": "1000w-2500w"},
+      {"rank": 9, "product": "MEGA ROYAL MOLLY 400% 白雪公主", "price": "1499", "amount": "750w-1000w"},
+      {"rank": 10, "product": "MEGA SPACE MOLLY 1000% 巴斯光年", "price": "5999", "amount": "750w-1000w"}
+    ],
+    "volume": [
+      {"rank": 1, "product": "THE MONSTERS 前方高能系列-搪胶毛绒挂件", "price": "99", "volume": "25w-75w"},
+      {"rank": 2, "product": "THE MONSTERS 心底密码系列搪胶毛绒挂件（N-Z）", "price": "79", "volume": "20w-50w"},
+      {"rank": 3, "product": "THE MONSTERS 心底密码系列搪胶毛绒挂件（A-M）", "price": "79", "volume": "20w-50w"},
+      {"rank": 4, "product": "θSKULLPANDA 不眠剧场系列-毛绒公仔挂件", "price": "159", "volume": "10w-25w"},
+      {"rank": 6, "product": "θSKULLPANDA 光织园系列毛绒公仔", "price": "129", "volume": "10w-25w"},
+      {"rank": 8, "product": "THE MONSTERS 怪味便利店系列手办", "price": "69", "volume": "7.5w-10w"}
+    ],
+    "note": "TOP10口径。sales 取 07.webp「抖音-潮流玩具销售额TOP10（25.09）」；volume 取 11.webp「抖音-潮流玩具销量TOP10（25.09）」；01/03为传统玩具榜，未取。「2000w-5000w」「25w-75w」「20w-50w」等非标准档位为原表内容，原样保留。"
+  }
+}
