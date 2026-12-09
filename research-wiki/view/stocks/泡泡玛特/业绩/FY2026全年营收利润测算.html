@@ -1,0 +1,417 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>泡泡玛特 (09992) — FY2026 全年营收与利润测算</title><style>:root{--bg:#f6f7f9;--text:#1a1a1a;--blue:#2563eb;--border:#e0e0e0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+.topbar{background:#16181d;color:#fff;padding:9px 20px;position:sticky;top:0;z-index:200;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.topbar .logo{color:#fff;text-decoration:none;font-size:16px;font-weight:600;white-space:nowrap}
+.topbar .logo b{color:#3b82f6}
+.topbar .crumb{color:#9aa0a6;font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar .crumb a{color:#c0c4cc;text-decoration:none;margin:0 2px}
+.topbar .crumb a:hover{color:#fff;text-decoration:underline}
+.topbar .topnav a{color:#c0c4cc;text-decoration:none;font-size:12px;padding:5px 12px;border:1px solid #4a4f5a;border-radius:6px;margin-left:8px;white-space:nowrap}
+.topbar .topnav a:hover{color:#fff;border-color:#8a8f9a;background:#262a33}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 20px 70px}
+.filters{display:flex;gap:8px;padding:2px 0 12px;flex-wrap:wrap}
+.filters input{flex:1;min-width:200px;padding:8px 12px;border:1px solid #d6d9e0;border-radius:8px;font-size:14px;outline:none}
+.filters input:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+.section-title{font-size:15px;font-weight:700;color:#333;margin:24px 0 12px;padding-bottom:8px;border-bottom:2px solid #3b82f6;display:flex;align-items:center;gap:8px}
+.section-title .count{font-size:12px;color:#9aa0a6;font-weight:400}
+/* 白马 / 消费（能力圈）：五个具体组名分节，搜索时整块隐藏空组 */
+.circlegroup .section-title{margin:18px 0 10px}
+.circlegroup:first-child .section-title{margin-top:2px}
+.pillrow{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;align-self:center}
+.pill.sw2{background:#eef2f7;color:#475569;font-size:10px}
+.grp{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+/* 首页标的区：网格排布，一行 4-5 个（无文件夹 chip）；案例/多学科整宽条 */
+.secstocks{display:flex;flex-direction:column;gap:18px}
+.secstocks .secgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+.secstocks .grp{margin-bottom:0;min-width:0;background:#f2f7ff;border:1px solid #b7cdea;box-shadow:0 1px 2px rgba(30,60,120,.06)}
+.secstocks .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+.secstocks .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+.secstocks .grp-hd .pill{align-self:center}
+#sec-general{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+#sec-general .grp{margin-bottom:0;min-width:0;background:#f2f7ff;border:1px solid #b7cdea;box-shadow:0 1px 2px rgba(30,60,120,.06)}
+#sec-general .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+#sec-general .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+#sec-general .grp-hd .pill{align-self:center}
+.pill.topic{background:#ede9fe;color:#6d28d9}
+#sec-cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+#sec-cases .grp{margin-bottom:0;min-width:0;background:#fbf6fe;border:1px solid #e2c9f0;box-shadow:0 1px 2px rgba(120,40,160,.06)}
+#sec-cases .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+#sec-cases .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+#sec-cases .grp-hd .pill{align-self:center}
+.grp-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.grp-hd h2{font-size:16px;font-weight:700}
+.grp-hd a.name{font-size:16px;font-weight:700;color:inherit;text-decoration:none}
+.grp-hd a.name:hover{color:var(--blue)}
+.grp-hd .go{margin-left:auto;font-size:12px;color:var(--blue);text-decoration:none;font-weight:500}
+.grp-hd .go:hover{text-decoration:underline}
+.pill{font-size:11px;padding:2px 9px;border-radius:10px;background:#eef2ff;color:#4338ca;font-weight:500;white-space:nowrap}
+.pill.industry{background:#eef0f3;color:#555}
+.pill.case{background:#f6ecf9;color:#8e24aa}
+.dirchips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:1px solid #e0e2e8;background:#fafbfc;border-radius:9px;padding:6px 13px;font-size:13px;color:#333;transition:all .15s}
+.chip:hover{border-color:#3b82f6;color:var(--blue);background:#f3f7ff}
+.chip b{color:var(--blue);font-weight:600;font-size:12px}
+.chip.raw{border-style:dashed}
+.page-hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 4px}
+.page-hd h1{font-size:24px;font-weight:800;letter-spacing:.3px}
+.meta-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 12px;color:#888;font-size:13px;border-bottom:1px solid #eee;padding-bottom:10px}
+.tabbar{display:flex;gap:2px;flex-wrap:wrap;margin:0 0 16px}
+.tabbtn{border:1px solid transparent;background:transparent;padding:8px 16px;font-size:14px;color:#555;cursor:pointer;border-radius:8px 8px 0 0;white-space:nowrap;transition:all .12s;font-weight:500}
+.tabbtn:hover{color:var(--blue);background:#eef4ff}
+.tabbtn.active{color:var(--blue);background:#fff;border-color:#d0d5e0;border-bottom-color:#fff;font-weight:700;box-shadow:0 -1px 4px rgba(0,0,0,.04)}
+.tabbtn .n{opacity:.6;font-size:11px;margin-left:5px;font-weight:600}
+.panel{display:none}
+.panel.active{display:block;background:#fff;border:1px solid #e6e8ee;border-radius:0 12px 12px 12px;padding:16px}
+.panel .subhead{font-size:13px;font-weight:700;color:#555;margin:6px 0 10px;display:flex;align-items:center;gap:8px}
+.panel .subhead:first-child{margin-top:0}
+.panel .subhead .count{font-size:12px;color:#9aa0a6;font-weight:400}
+.subhead{border-bottom:1px dashed #eceff4;padding-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:9px}
+.card{display:block;background:#fbfcfe;border:1px solid #e7eaf0;border-radius:10px;padding:11px 13px;text-decoration:none;color:var(--text);transition:box-shadow .15s,border-color .15s,transform .1s}
+.card:hover{box-shadow:0 3px 12px rgba(30,60,120,.1);border-color:#b9cdf5;transform:translateY(-1px)}
+.card .t{font-size:13.5px;font-weight:600;line-height:1.4;color:#1f2937}
+.card:hover .t{color:var(--blue)}
+.card .meta{display:flex;gap:6px;align-items:center;margin-top:7px;flex-wrap:wrap}
+.card .sum{font-size:12px;color:#8a909a;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{font-size:10px;padding:1px 7px;border-radius:4px;font-weight:600;white-space:nowrap}
+.tag-wiki{background:#e7f6ec;color:#1f8a4c}
+.tag-raw{background:#fdf0e2;color:#d97706}
+.tag-concept{background:#e3f0fd;color:#1d6fd0}
+.tag-entity{background:#fde8ee;color:#d6336c}
+.tag-synthesis{background:#f4e9fb;color:#9333ea}
+.tag-paper{background:#e1f4f3;color:#0f766e}
+.date{font-size:11px;color:#a4a9b1}
+.page-title{font-size:24px;margin:4px 0 8px;font-weight:800;line-height:1.35}
+.md{font-size:15px;color:#20242c}
+.md h1{font-size:21px;margin:24px 0 10px;line-height:1.4}
+.md h2{font-size:17px;margin:22px 0 10px;padding-bottom:4px;border-bottom:1px solid #eef0f4;line-height:1.4}
+.md h3{font-size:15px;margin:18px 0 8px}
+.md h4,.md h5{font-size:14px;margin:14px 0 6px}
+.md p{margin:10px 0}
+.md blockquote{border-left:3px solid #3b82f6;padding:6px 14px;margin:12px 0;background:#f6f8fc;color:#4b5563;border-radius:0 6px 6px 0}
+.md ul,.md ol{padding-left:26px;margin:10px 0}
+.md li{margin:4px 0}
+.md table{border-collapse:collapse;width:100%;margin:14px 0;font-size:13px;display:block;overflow-x:auto}
+.md th,.md td{border:1px solid #dde0e6;padding:6px 10px;text-align:left}
+.md th{background:#f4f5f7;font-weight:600}
+.md code{background:#f0f1f4;padding:1px 5px;border-radius:3px;font-size:13px}
+.md pre{background:#f4f5f8;padding:14px;border-radius:8px;overflow-x:auto;font-size:13px;margin:14px 0}
+.md pre code{background:none;padding:0}
+.md a{color:#1d6fd0}
+.md .wl-miss{color:#9aa0a6;border-bottom:1px dashed #c7ccd4;cursor:help}
+.md img{max-width:100%;border-radius:6px;cursor:zoom-in}
+#lb{position:fixed;inset:0;background:rgba(15,18,24,.93);z-index:9999;display:none;overflow:auto;cursor:zoom-out;text-align:center;padding:26px 18px}
+#lb.on{display:block}
+#lb img{max-width:none;width:auto;height:auto;background:#fff;box-shadow:0 10px 44px rgba(0,0,0,.55)}
+#lb em{position:fixed;top:14px;right:18px;font-style:normal;font-size:12.5px;color:#cbd3e0;background:rgba(0,0,0,.45);padding:4px 11px;border-radius:14px}
+.md hr{border:none;border-top:1px solid #e8eaef;margin:18px 0}
+.backrow{display:flex;gap:16px;flex-wrap:wrap;margin-top:30px;padding-top:14px;border-top:1px solid #e6e8ee}
+.backrow a{color:#555;text-decoration:none;font-size:13px}
+.backrow a:hover{color:var(--blue)}
+.no-results{display:none;text-align:center;padding:50px 20px;color:#9aa0a6}
+.empty{color:#9aa0a6;font-size:13px;padding:24px 8px}
+/* 首页一级分类 tab（白马 / 学股 / 疯狂的里海 / 多学科） */
+.casegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+.casegrid .grp{margin-bottom:0;min-width:0;background:#fbf6fe;border:1px solid #e2c9f0;box-shadow:0 1px 2px rgba(120,40,160,.06)}
+.casegrid .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+.casegrid .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+.casegrid .grp-hd .pill{align-self:center}
+@media (max-width:768px){.wrap{padding:12px}.grid{grid-template-columns:1fr}.secstocks{gap:14px}.secgrid,#sec-general,#sec-cases,.casegrid{grid-template-columns:1fr}.md table{display:block}.topbar .crumb{display:none}.tabbar{overflow-x:auto;flex-wrap:nowrap}.tabbtn{padding:7px 12px;font-size:13px}}
+</style></head><body><div class="topbar"><a class="logo" href="../../../../index.html">投研<b>Wiki</b></a><div class="crumb"><a href="../../../../index.html">投研 Wiki</a> › <a href="../index.html">泡泡玛特</a> › <a href="FY2026全年营收利润测算.html">泡泡玛特 (09992) — FY2026 全年营收与利润测算</a></div><div class="topnav"><a href="../../../../../report/index.html">📊 Value Line</a></div></div><div class="wrap"><h1 class="page-title">泡泡玛特 (09992) — FY2026 全年营收与利润测算</h1><div class="meta-line"><span class="tag tag-wiki">Wiki</span><span class="date">2026-12-09</span><span style="margin-left:auto;color:#b0b5bd">research/泡泡玛特/业绩</span></div><div class="md" id="md"><h1>泡泡玛特 (09992) — FY2026 全年营收与利润测算</h1>
+<blockquote>
+<p><strong>一句话结论</strong>：FY2026 中性情景 <strong>营收 ≈307 亿、归母净利 ≈86 亿</strong>（区间 300~315 / 83~90）；相当于 2025 峰值的 <strong>83% 营收、67% 利润</strong>，但仍是 2024 年的 <strong>2.4 倍营收、2.8 倍利润</strong>——是高位回落，不是崩回原形。</p>
+<p>证据等级：🟢 观测（公告/DB/榜单读图/原话） · 🟡 推算（基数倒算/区间中值/情景假设） · 🔴 不可识别（公司未披露）。绝对金额除 H1 外均为推算，误差约 ±5%。</p>
+</blockquote>
+<h2>一、已披露硬数据（🟢）</h2>
+<table>
+<thead>
+<tr>
+<th>期间</th>
+<th style="text-align:right">营收（亿元）</th>
+<th style="text-align:right">同比</th>
+<th style="text-align:right">毛利率</th>
+<th style="text-align:right">归母净利（亿元）</th>
+<th style="text-align:right">净利率</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2024A</td>
+<td style="text-align:right">130.38</td>
+<td style="text-align:right">+29.6%</td>
+<td style="text-align:right">66.7%</td>
+<td style="text-align:right">31.25</td>
+<td style="text-align:right">24.0%</td>
+<td>DB income</td>
+</tr>
+<tr>
+<td>2025H1</td>
+<td style="text-align:right">138.76</td>
+<td style="text-align:right">+204.4%</td>
+<td style="text-align:right">70.3%</td>
+<td style="text-align:right">45.74</td>
+<td style="text-align:right">33.0%</td>
+<td>DB income</td>
+</tr>
+<tr>
+<td>2025A</td>
+<td style="text-align:right">371.20</td>
+<td style="text-align:right">+184.7%</td>
+<td style="text-align:right">72.1%</td>
+<td style="text-align:right">127.76</td>
+<td style="text-align:right">34.4%</td>
+<td>DB income</td>
+</tr>
+<tr>
+<td><strong>2026H1</strong></td>
+<td style="text-align:right"><strong>171.73</strong></td>
+<td style="text-align:right"><strong>+23.8%</strong></td>
+<td style="text-align:right"><strong>69.7%</strong></td>
+<td style="text-align:right"><strong>50.38</strong></td>
+<td style="text-align:right"><strong>29.3%</strong></td>
+<td>DB income（中报）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>2026H1 经营溢利 67.25 亿、经调整净利 51.56 亿、EPS 3.80 元；中国 122.01 亿（+47.3%，占 71%）／海外 49.72 亿（-11.1%）。</li>
+<li>2026Q3 公告（🟢 未经审计）：整体收入同比 <strong>-45%~-50%</strong>；中国 -25%~-30%（线下 -5%~-10%、线上 -45%~-50%）、亚太 -65%~-70%、美洲 -70%~-75%、欧洲及其他 <strong>-50%~-55%</strong>。</li>
+</ul>
+<h2>二、单季与前三季度（🟡 推算）</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align:right">营收（亿元）</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>26Q1</td>
+<td style="text-align:right">≈90.9</td>
+<td>Q1 公告 +75%~80% × 基数；花旗环比 -16%~-19%</td>
+</tr>
+<tr>
+<td>26Q2</td>
+<td style="text-align:right">≈80.8</td>
+<td>H1 171.73 − Q1</td>
+</tr>
+<tr>
+<td><strong>26Q3</strong></td>
+<td style="text-align:right"><strong>≈65（60~68）</strong></td>
+<td>25Q3 基数 ≈122（120~124，浦银国际+花旗两路倒算）× 公告 -45%~-50%</td>
+</tr>
+<tr>
+<td><strong>9M2026</strong></td>
+<td style="text-align:right"><strong>≈237（232~240）</strong></td>
+<td>H1 + Q3；9M2025 ≈260.8 → 同比 <strong>约 -9%</strong></td>
+</tr>
+<tr>
+<td>9M 中国</td>
+<td style="text-align:right">≈170.5</td>
+<td>H1 122.01 + Q3 ≈48.5；同比 <strong>约 +14%</strong></td>
+</tr>
+<tr>
+<td>9M 海外</td>
+<td style="text-align:right">≈66.5</td>
+<td>H1 49.72 + Q3 ≈16.8；同比约 -40%</td>
+</tr>
+</tbody>
+</table>
+<h2>三、FY2026 三情景（🟡 全部为推算）</h2>
+<h3>营收</h3>
+<table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align:right">Q4 中国</th>
+<th style="text-align:right">Q4 海外</th>
+<th style="text-align:right">Q4 集团</th>
+<th style="text-align:right">FY2026</th>
+<th style="text-align:right">同比</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>保守</td>
+<td style="text-align:right">48.5</td>
+<td style="text-align:right">15.5</td>
+<td style="text-align:right">64</td>
+<td style="text-align:right">≈300</td>
+<td style="text-align:right">-19%</td>
+<td>Q4 持平 Q3；管理层&quot;各市场环比增长&quot;使再降 20% 不成立</td>
+</tr>
+<tr>
+<td><strong>中性</strong></td>
+<td style="text-align:right"><strong>52</strong></td>
+<td style="text-align:right"><strong>18</strong></td>
+<td style="text-align:right"><strong>70</strong></td>
+<td style="text-align:right"><strong>≈307</strong></td>
+<td style="text-align:right"><strong>-17%</strong></td>
+<td>中国&quot;稳中有升&quot;+海外持平 Q3，环比 +8%</td>
+</tr>
+<tr>
+<td>乐观</td>
+<td style="text-align:right">55</td>
+<td style="text-align:right">23</td>
+<td style="text-align:right">78</td>
+<td style="text-align:right">≈315</td>
+<td style="text-align:right">-15%</td>
+<td>旺季新品+在线拆盒延续；无海外圣诞脉冲支持</td>
+</tr>
+</tbody>
+</table>
+<h3>利润</h3>
+<table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align:right">H2 毛利率</th>
+<th style="text-align:right">H2 费用率</th>
+<th style="text-align:right">Q3 归母</th>
+<th style="text-align:right">Q4 归母</th>
+<th style="text-align:right">H2 归母</th>
+<th style="text-align:right">FY2026 归母</th>
+<th style="text-align:right">同比</th>
+<th style="text-align:right">EPS（元）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>保守</td>
+<td style="text-align:right">67.7%</td>
+<td style="text-align:right">37%</td>
+<td style="text-align:right">≈14</td>
+<td style="text-align:right">≈19</td>
+<td style="text-align:right">≈33</td>
+<td style="text-align:right">≈83</td>
+<td style="text-align:right">-35%</td>
+<td style="text-align:right">≈6.2</td>
+</tr>
+<tr>
+<td><strong>中性</strong></td>
+<td style="text-align:right"><strong>68.5%</strong></td>
+<td style="text-align:right"><strong>35%</strong></td>
+<td style="text-align:right"><strong>≈15.5</strong></td>
+<td style="text-align:right"><strong>≈19.5</strong></td>
+<td style="text-align:right"><strong>≈35</strong></td>
+<td style="text-align:right"><strong>≈86</strong></td>
+<td style="text-align:right"><strong>-33%</strong></td>
+<td style="text-align:right"><strong>≈6.4</strong></td>
+</tr>
+<tr>
+<td>乐观</td>
+<td style="text-align:right">69.7%</td>
+<td style="text-align:right">33%</td>
+<td style="text-align:right">≈16</td>
+<td style="text-align:right">≈21</td>
+<td style="text-align:right">≈37</td>
+<td style="text-align:right">≈90</td>
+<td style="text-align:right">-30%</td>
+<td style="text-align:right">≈6.7</td>
+</tr>
+</tbody>
+</table>
+<p><strong>利润约束（🟢 业绩会原话，属管理层预测）</strong>：财务负责人称 H2 毛利率较 H1 下降<strong>不超过 2pct</strong>（H1 69.7% → 下限 67.7%）、H2 费用率<strong>高于上半年</strong>；司德称美国调价对毛利率影响<strong>约 1pct</strong>（已含在 2pct 内，不重复扣）；Ryan 称 9 月底库存明显下降、<strong>暂不做大规模促销</strong>（减值风险下调）。→ 毛利率区间被锁死在 67.7%~69.7%，利润降幅（-33%）约为营收降幅（-17%）的 2 倍，主因海外高毛利占比下降 + 新店固定费用刚性。</p>
+<h2>四、测算输入的权重（哪些进了数字）</h2>
+<table>
+<thead>
+<tr>
+<th>输入</th>
+<th>是否进数字</th>
+<th>实际作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q3 业绩会</td>
+<td>✅ 主要输入</td>
+<td>三条硬约束改写利润模型；Q3 同比区间是营收推算的锚</td>
+</tr>
+<tr>
+<td>抖音月度 TOP10</td>
+<td>❌ 未进数字</td>
+<td>仅方向佐证：10 月席位 6（7/8/9 月 5/4/5）、反推 ≥3,270 万 &gt; 9 月上限 2,625 万 → 支持&quot;Q4 不会比 Q3 更差&quot;。拟合校验判定&quot;方向可信、量级不可用&quot;，不用于反推收入</td>
+</tr>
+<tr>
+<td>10 月供给丰富度</td>
+<td>⚠️ 间接、且是管理层口径</td>
+<td>OTB 订单占比高于前三季、备货充足、9/10 月新品发售突出、10 月旗舰店环比 8 月双位数——均为业绩会 Ryan 原话，支撑中性环比 +8% 假设，未单独量化</td>
+</tr>
+<tr>
+<td>11 月供给丰富度</td>
+<td>❌ 无数据</td>
+<td>库内榜单最新为 2026-10 期（11-13 发布），业绩会原话只到&quot;9 月甚至 10 月&quot;，11 月未纳入</td>
+</tr>
+</tbody>
+</table>
+<h2>五、历史定位与估值</h2>
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th style="text-align:right">营收（亿元）</th>
+<th style="text-align:right">归母（亿元）</th>
+<th style="text-align:right">净利率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2023A</td>
+<td style="text-align:right">63.01</td>
+<td style="text-align:right">10.82</td>
+<td style="text-align:right">17.2%</td>
+</tr>
+<tr>
+<td>2024A</td>
+<td style="text-align:right">130.38</td>
+<td style="text-align:right">31.25</td>
+<td style="text-align:right">24.0%</td>
+</tr>
+<tr>
+<td>2025A</td>
+<td style="text-align:right">371.20</td>
+<td style="text-align:right">127.76</td>
+<td style="text-align:right">34.4%</td>
+</tr>
+<tr>
+<td><strong>2026E 中性</strong></td>
+<td style="text-align:right"><strong>307</strong></td>
+<td style="text-align:right"><strong>86</strong></td>
+<td style="text-align:right"><strong>28.0%</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>全年利润的 <strong>59%</strong> 来自 H1（50.38/86）；H2 约 35 亿、同比约 -57%，基本靠中国区支撑。</li>
+<li>估值：按 2026-10-23 市值 1,748 亿港元，FY2026E PE ≈ <strong>20x</strong>；若用 2025 峰值利润则为 12.6x——分母选择决定结论方向。</li>
+<li>⚠️ DB <code>spot</code> 快照停在 2026-08-27（154 港元、PE 栏为 0），估值市值来自外部资料，非实时。</li>
+</ul>
+<h2>六、边界与缺口</h2>
+<ul>
+<li>🔴 单季绝对额公司从不披露；Q3/Q4 均为推算；Q3 2025 单季利润未披露 → 9M 利润同比不可算。</li>
+<li>🔴 业绩会指引是管理层 10-27 的预测，非审计数字；&quot;毛利率降幅 ≤2pct&quot;以 Q4 按计划发货为前提，若 Q4 收入跌破 64 亿，费用率可能突破 37%，利润率跌破保守情景。</li>
+<li>🔴 11 月供给/渠道数据缺失；待 11 月抖音榜或渠道跟踪入库后，才可上调/下调 Q4 中性假设。</li>
+<li>2025Q3 为流量顶（中国线上 +300%~305%、LABUBU 二手溢价+黄牛囤货），同比读数受超高基数扭曲，不宜单独据此判断需求结构性走弱。</li>
+</ul>
+<h2>参见</h2>
+<ul>
+<li><a href="%E7%BB%8F%E8%90%A5%E6%97%B6%E9%97%B4%E5%BA%8F%E5%88%97%EF%BC%882020-2026%EF%BC%89.html">经营时间序列（2020-2026）</a> — 半年度四大板块序列，本页营收基数的来源</li>
+<li><a href="../../../../research/%E6%B6%88%E8%B4%B9/%E6%B3%A1%E6%B3%A1%E7%8E%9B%E7%89%B9/%E8%BF%90%E8%90%A5%E6%8C%87%E6%A0%87.md">research/消费/泡泡玛特/运营指标.md</a> — 2026H1 毛利率 69.7%、库存周转 201 天、分部业绩</li>
+<li><a href="%E4%B8%9A%E7%BB%A9%E4%BC%9A%E7%BA%AA%E8%A6%81%E7%B4%A2%E5%BC%95%EF%BC%882020-2026%EF%BC%89.html">业绩会纪要索引（2020-2026）</a> — 12 场业绩会指引兑现追踪</li>
+<li><a href="../%E8%B7%9F%E8%B8%AA/04-%E6%B5%B7%E5%86%85%E5%A4%96%E6%94%B6%E5%85%A5%E5%88%86%E5%8C%96%EF%BC%882026H1%EF%BC%89%E6%9C%BA%E5%88%B6%E4%B8%8E%E5%88%A4%E6%8D%AE.html">../跟踪/04-海内外收入分化（2026H1）机制与判据</a> — 中国同店驱动 vs 海外开店掩盖同店</li>
+<li><a href="../%E8%B7%9F%E8%B8%AA/%E5%AD%98%E8%B4%A7%E8%B7%9F%E8%B8%AA.html">../跟踪/存货跟踪</a> — 库存水位与减值计提背景</li>
+</ul>
+<h2>来源</h2>
+<ul>
+<li>泡泡玛特 2026Q3 业绩说明会逐字稿（2026-10-27，微信原文）：https://mp.weixin.qq.com/s/7ydPD_0W4gS00tb3BIFOsg ；回放：https://net.comein.cn/roadshow/home/6492006231673845</li>
+<li>2026Q3 未经审计业务状况公告（2026-10-27，整体 -45%~-50% 及分区降幅）</li>
+<li>中外玩具网 2026-10 抖音潮玩热销榜 TOP10：https://www.ctoy.com.cn/n/d47077.html ；23 期榜单与财报拟合校验见 <code>raw/research/ctoy-douyin-top10/拟合校验报告.md</code></li>
+<li>财务数据：<code>data/db/09992.db</code> income 表（2023A/2024A/2025H1/2025A/2026H1）</li>
+<li>第三方：浦银国际（2025-10-23，Q3 2025 收入 120~130 亿）、花旗（26Q1 环比 -16%~-19%）</li>
+</ul>
+</div><div class="backrow"><a href="../index.html#dir=%E4%B8%9A%E7%BB%A9">← 返回 业绩</a><a href="../index.html">目录</a><a href="../../../../index.html">首页</a><a href="../../../../research/消费/泡泡玛特/业绩/FY2026全年营收利润测算.md" style="margin-left:auto">原文文件 ↗</a></div></div></body></html>
