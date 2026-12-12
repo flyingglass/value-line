@@ -1,0 +1,317 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>2026-12-12-煤炭统计表数据源与分工</title><style>:root{--bg:#f6f7f9;--text:#1a1a1a;--blue:#2563eb;--border:#e0e0e0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+.topbar{background:#16181d;color:#fff;padding:9px 20px;position:sticky;top:0;z-index:200;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.topbar .logo{color:#fff;text-decoration:none;font-size:16px;font-weight:600;white-space:nowrap}
+.topbar .logo b{color:#3b82f6}
+.topbar .crumb{color:#9aa0a6;font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar .crumb a{color:#c0c4cc;text-decoration:none;margin:0 2px}
+.topbar .crumb a:hover{color:#fff;text-decoration:underline}
+.topbar .topnav a{color:#c0c4cc;text-decoration:none;font-size:12px;padding:5px 12px;border:1px solid #4a4f5a;border-radius:6px;margin-left:8px;white-space:nowrap}
+.topbar .topnav a:hover{color:#fff;border-color:#8a8f9a;background:#262a33}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 20px 70px}
+.filters{display:flex;gap:8px;padding:2px 0 12px;flex-wrap:wrap}
+.filters input{flex:1;min-width:200px;padding:8px 12px;border:1px solid #d6d9e0;border-radius:8px;font-size:14px;outline:none}
+.filters input:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+.section-title{font-size:15px;font-weight:700;color:#333;margin:24px 0 12px;padding-bottom:8px;border-bottom:2px solid #3b82f6;display:flex;align-items:center;gap:8px}
+.section-title .count{font-size:12px;color:#9aa0a6;font-weight:400}
+/* 白马 / 消费（能力圈）：五个具体组名分节，搜索时整块隐藏空组 */
+.circlegroup .section-title{margin:18px 0 10px}
+.circlegroup:first-child .section-title{margin-top:2px}
+.pillrow{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;align-self:center}
+.pill.sw2{background:#eef2f7;color:#475569;font-size:10px}
+.grp{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+/* 首页标的区：网格排布，一行 4-5 个（无文件夹 chip）；案例/多学科整宽条 */
+.secstocks{display:flex;flex-direction:column;gap:18px}
+.secstocks .secgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+.secstocks .grp{margin-bottom:0;min-width:0;background:#f2f7ff;border:1px solid #b7cdea;box-shadow:0 1px 2px rgba(30,60,120,.06)}
+.secstocks .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+.secstocks .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+.secstocks .grp-hd .pill{align-self:center}
+#sec-general{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+#sec-general .grp{margin-bottom:0;min-width:0;background:#f2f7ff;border:1px solid #b7cdea;box-shadow:0 1px 2px rgba(30,60,120,.06)}
+#sec-general .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+#sec-general .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+#sec-general .grp-hd .pill{align-self:center}
+.pill.topic{background:#ede9fe;color:#6d28d9}
+#sec-cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+#sec-cases .grp{margin-bottom:0;min-width:0;background:#fbf6fe;border:1px solid #e2c9f0;box-shadow:0 1px 2px rgba(120,40,160,.06)}
+#sec-cases .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+#sec-cases .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+#sec-cases .grp-hd .pill{align-self:center}
+.grp-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.grp-hd h2{font-size:16px;font-weight:700}
+.grp-hd a.name{font-size:16px;font-weight:700;color:inherit;text-decoration:none}
+.grp-hd a.name:hover{color:var(--blue)}
+.grp-hd .go{margin-left:auto;font-size:12px;color:var(--blue);text-decoration:none;font-weight:500}
+.grp-hd .go:hover{text-decoration:underline}
+.pill{font-size:11px;padding:2px 9px;border-radius:10px;background:#eef2ff;color:#4338ca;font-weight:500;white-space:nowrap}
+.pill.industry{background:#eef0f3;color:#555}
+.pill.case{background:#f6ecf9;color:#8e24aa}
+.dirchips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:1px solid #e0e2e8;background:#fafbfc;border-radius:9px;padding:6px 13px;font-size:13px;color:#333;transition:all .15s}
+.chip:hover{border-color:#3b82f6;color:var(--blue);background:#f3f7ff}
+.chip b{color:var(--blue);font-weight:600;font-size:12px}
+.chip.raw{border-style:dashed}
+.page-hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 4px}
+.page-hd h1{font-size:24px;font-weight:800;letter-spacing:.3px}
+.meta-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 12px;color:#888;font-size:13px;border-bottom:1px solid #eee;padding-bottom:10px}
+.tabbar{display:flex;gap:2px;flex-wrap:wrap;margin:0 0 16px}
+.tabbtn{border:1px solid transparent;background:transparent;padding:8px 16px;font-size:14px;color:#555;cursor:pointer;border-radius:8px 8px 0 0;white-space:nowrap;transition:all .12s;font-weight:500}
+.tabbtn:hover{color:var(--blue);background:#eef4ff}
+.tabbtn.active{color:var(--blue);background:#fff;border-color:#d0d5e0;border-bottom-color:#fff;font-weight:700;box-shadow:0 -1px 4px rgba(0,0,0,.04)}
+.tabbtn .n{opacity:.6;font-size:11px;margin-left:5px;font-weight:600}
+.panel{display:none}
+.panel.active{display:block;background:#fff;border:1px solid #e6e8ee;border-radius:0 12px 12px 12px;padding:16px}
+.panel .subhead{font-size:13px;font-weight:700;color:#555;margin:6px 0 10px;display:flex;align-items:center;gap:8px}
+.panel .subhead:first-child{margin-top:0}
+.panel .subhead .count{font-size:12px;color:#9aa0a6;font-weight:400}
+.subhead{border-bottom:1px dashed #eceff4;padding-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:9px}
+.card{display:block;background:#fbfcfe;border:1px solid #e7eaf0;border-radius:10px;padding:11px 13px;text-decoration:none;color:var(--text);transition:box-shadow .15s,border-color .15s,transform .1s}
+.card:hover{box-shadow:0 3px 12px rgba(30,60,120,.1);border-color:#b9cdf5;transform:translateY(-1px)}
+.card .t{font-size:13.5px;font-weight:600;line-height:1.4;color:#1f2937}
+.card:hover .t{color:var(--blue)}
+.card .meta{display:flex;gap:6px;align-items:center;margin-top:7px;flex-wrap:wrap}
+.card .sum{font-size:12px;color:#8a909a;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{font-size:10px;padding:1px 7px;border-radius:4px;font-weight:600;white-space:nowrap}
+.tag-wiki{background:#e7f6ec;color:#1f8a4c}
+.tag-raw{background:#fdf0e2;color:#d97706}
+.tag-concept{background:#e3f0fd;color:#1d6fd0}
+.tag-entity{background:#fde8ee;color:#d6336c}
+.tag-synthesis{background:#f4e9fb;color:#9333ea}
+.tag-paper{background:#e1f4f3;color:#0f766e}
+.date{font-size:11px;color:#a4a9b1}
+.page-title{font-size:24px;margin:4px 0 8px;font-weight:800;line-height:1.35}
+.md{font-size:15px;color:#20242c}
+.md h1{font-size:21px;margin:24px 0 10px;line-height:1.4}
+.md h2{font-size:17px;margin:22px 0 10px;padding-bottom:4px;border-bottom:1px solid #eef0f4;line-height:1.4}
+.md h3{font-size:15px;margin:18px 0 8px}
+.md h4,.md h5{font-size:14px;margin:14px 0 6px}
+.md p{margin:10px 0}
+.md blockquote{border-left:3px solid #3b82f6;padding:6px 14px;margin:12px 0;background:#f6f8fc;color:#4b5563;border-radius:0 6px 6px 0}
+.md ul,.md ol{padding-left:26px;margin:10px 0}
+.md li{margin:4px 0}
+.md table{border-collapse:collapse;width:100%;margin:14px 0;font-size:13px;display:block;overflow-x:auto}
+.md th,.md td{border:1px solid #dde0e6;padding:6px 10px;text-align:left}
+.md th{background:#f4f5f7;font-weight:600}
+.md code{background:#f0f1f4;padding:1px 5px;border-radius:3px;font-size:13px}
+.md pre{background:#f4f5f8;padding:14px;border-radius:8px;overflow-x:auto;font-size:13px;margin:14px 0}
+.md pre code{background:none;padding:0}
+.md a{color:#1d6fd0}
+.md .wl-miss{color:#9aa0a6;border-bottom:1px dashed #c7ccd4;cursor:help}
+.md img{max-width:100%;border-radius:6px;cursor:zoom-in}
+#lb{position:fixed;inset:0;background:rgba(15,18,24,.93);z-index:9999;display:none;overflow:auto;cursor:zoom-out;text-align:center;padding:26px 18px}
+#lb.on{display:block}
+#lb img{max-width:none;width:auto;height:auto;background:#fff;box-shadow:0 10px 44px rgba(0,0,0,.55)}
+#lb em{position:fixed;top:14px;right:18px;font-style:normal;font-size:12.5px;color:#cbd3e0;background:rgba(0,0,0,.45);padding:4px 11px;border-radius:14px}
+.md hr{border:none;border-top:1px solid #e8eaef;margin:18px 0}
+.backrow{display:flex;gap:16px;flex-wrap:wrap;margin-top:30px;padding-top:14px;border-top:1px solid #e6e8ee}
+.backrow a{color:#555;text-decoration:none;font-size:13px}
+.backrow a:hover{color:var(--blue)}
+.no-results{display:none;text-align:center;padding:50px 20px;color:#9aa0a6}
+.empty{color:#9aa0a6;font-size:13px;padding:24px 8px}
+/* 首页一级分类 tab（白马 / 学股 / 疯狂的里海 / 多学科） */
+.casegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+.casegrid .grp{margin-bottom:0;min-width:0;background:#fbf6fe;border:1px solid #e2c9f0;box-shadow:0 1px 2px rgba(120,40,160,.06)}
+.casegrid .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+.casegrid .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+.casegrid .grp-hd .pill{align-self:center}
+@media (max-width:768px){.wrap{padding:12px}.grid{grid-template-columns:1fr}.secstocks{gap:14px}.secgrid,#sec-general,#sec-cases,.casegrid{grid-template-columns:1fr}.md table{display:block}.topbar .crumb{display:none}.tabbar{overflow-x:auto;flex-wrap:nowrap}.tabbtn{padding:7px 12px;font-size:13px}}
+</style></head><body><div class="topbar"><a class="logo" href="../../../../index.html">投研<b>Wiki</b></a><div class="crumb"><a href="../../../../index.html">投研 Wiki</a> › <a href="../index.html">煤炭</a> › <a href="2026-12-12-煤炭统计表数据源与分工.html">2026-12-12-煤炭统计表数据源与分工</a></div><div class="topnav"><a href="../../../../../report/index.html">📊 Value Line</a></div></div><div class="wrap"><h1 class="page-title">2026-12-12-煤炭统计表数据源与分工</h1><div class="meta-line"><span class="tag tag-raw">原始</span><span style="margin-left:auto;color:#b0b5bd">raw/research/周期/煤炭</span></div><div class="md" id="md"><h1>煤炭统计表数据源与分工（skill 资料整理）</h1>
+<blockquote>
+<p>来源：本地 skill <code>coal-energy-monthly-stats</code>（全国煤炭相关基础数据统计）<br />
+原文链接：无单一原文；官方入口为国家统计局 https://www.stats.gov.cn/ 、海关总署 http://www.customs.gov.cn/ 、中国电力企业联合会 https://cec.org.cn/ <br />
+作者：WorkBuddy 整理<br />
+发布时间：2026-12-12<br />
+入库时间：2026-12-12<br />
+原始来源：<code>~/.workbuddy/skills/coal-energy-monthly-stats/SKILL.md</code>、<code>references/table-schema.md</code>、<code>references/data-sources.md</code></p>
+</blockquote>
+<hr />
+<h2>摘要</h2>
+<blockquote>
+<p>核心话题：统计局 · 海关 · 中电联 三家源分工 · CECI 口径 · 跨年数据陷阱</p>
+</blockquote>
+<p><strong>一句话核心</strong>：煤炭月度统计表的数据只来自<strong>三家官方源</strong>——国家统计局负责原煤（含晋蒙陕新分省）、焦炭、火电及累计同比，海关总署负责煤及褐煤进口总量与动力煤/焦煤分项，中电联负责 CECI 曹妃甸5500指数；协会、媒体、SMM、sxcoal 只做交叉验证，不是独立数据源。</p>
+<p><strong>关键数据</strong>（2026年11月实例）：</p>
+<ul>
+<li>11月煤及褐煤进口 <strong>4027.4 万吨</strong>（海关总署）</li>
+<li>1—11月累计进口 <strong>43321.7 万吨</strong>，累计同比 <strong>+0.4%</strong>（海关总署）</li>
+<li>CECI 曹妃甸5500 <strong>1014 元/吨</strong>，11月30日，strict 口径（中电联周报 + 广东省能源运销协会日度表）</li>
+<li>统计局 11月原煤/焦炭/火电及累计数据 <strong>12月15日才发布</strong>，相关单元格留空</li>
+<li>1—10月基准值来自 skill 文档「2026年已核实基准值」，补录日期 2026-12-05</li>
+</ul>
+<p><strong>核心矛盾</strong>：</p>
+<ol>
+<li>统计局发布节奏晚于海关和中电联，月度表无法在同一次补录中填满。</li>
+<li>同一海关数据存在 4027.4 与 4072.4 两个转载版本，需靠累计值闭合判断。</li>
+<li>CECI 有 strict 与 weekly 两种口径，1—5月历史值与6月起口径不同，混用会造成序列断点。</li>
+</ol>
+<p><strong>跟踪要点</strong>：</p>
+<ol>
+<li>12月15日统计局发布后补齐 B—F、L、M 列及第16/17行，J列公式自动重算。</li>
+<li>后续月份 K 列继续沿用 strict 口径，与6—10月保持一致。</li>
+<li>累计行始终取官方累计发布值，不改成月求和。</li>
+</ol>
+<h2>正文</h2>
+<h3>一、三家官方源与负责的数据</h3>
+<table>
+<thead>
+<tr>
+<th>数据源</th>
+<th>负责的数据</th>
+<th>单位</th>
+<th>发布节奏</th>
+<th>表内对应列</th>
+<th>官方入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>国家统计局</strong></td>
+<td>全国原煤总产量；山西/内蒙古/陕西/新疆分省原煤；全国焦炭产量；规模以上火电发电量；以上各项的官方累计值与累计同比</td>
+<td>原煤/焦炭 万吨；火电 亿千瓦时</td>
+<td>次月中旬；1、2月合并发布</td>
+<td>B–F、L、M（第4–15行）；累计行16、同比行17</td>
+<td><a href="https://www.stats.gov.cn/">https://www.stats.gov.cn/</a></td>
+</tr>
+<tr>
+<td><strong>海关总署</strong></td>
+<td>煤及褐煤进口总量；动力煤、炼焦煤分项；1—N月累计进口量与累计同比</td>
+<td>万吨</td>
+<td>次月上旬至中旬</td>
+<td>G、H、I（第4–15行）；G16、G17</td>
+<td><a href="http://www.customs.gov.cn/">http://www.customs.gov.cn/</a></td>
+</tr>
+<tr>
+<td><strong>中国电力企业联合会</strong></td>
+<td>CECI 曹妃甸电煤指数（规格品5500）日度值</td>
+<td>元/吨</td>
+<td>每个交易日发布，周末/节假日不发</td>
+<td>K4:K15（时点值；K16、K17 必须留空）</td>
+<td>接口 <a href="https://cec.org.cn/ms-mcms/mcms/zdlzs">https://cec.org.cn/ms-mcms/mcms/zdlzs</a>；周报 <a href="https://cec.org.cn/">https://cec.org.cn/</a></td>
+</tr>
+</tbody>
+</table>
+<h3>二、各源细节</h3>
+<p><strong>国家统计局</strong></p>
+<ul>
+<li>原煤、焦炭、火电均取「规模以上工业」口径；火电不要用全社会用电量或发电量合计替代。</li>
+<li>1、2月不单独发布：表内第4行填1—2月合计，第5行只留 K 列指数，B5:M5 其余保持空白。</li>
+<li>累计行取官方累计发布值，<strong>不用分月求和</strong>；统计局存在分月调整，分项累加与累计值不同是正常的（如2026年1—10月原煤累计 382942 万吨，分月求和约 384234 万吨）。</li>
+<li>发布时间参考：2026年11月数据于 <strong>12月15日</strong> 由国新办发布会公布；发布前不填数。</li>
+</ul>
+<p><strong>海关总署</strong></p>
+<ul>
+<li>总量口径为「煤及褐煤」，H（动力煤）+ I（焦煤）= G（总量），允许 ±1 的舍入差。</li>
+<li>动力煤有时可用「总量 − 炼焦煤」近似，但必须与报道值核对；没有官方分项发布值时应留空，不倒推。</li>
+<li>2026年11月实例：总量 <strong>4027.4 万吨</strong>，1—11月累计 <strong>43321.7 万吨</strong>，累计同比 <strong>+0.4%</strong>。
+<ul>
+<li>部分转载写作 4072.4 万吨，属数字颠倒：与1—10月累计 39296.1、1—11月累计 43321.7 不闭合，已否决。</li>
+<li>交叉验证渠道：中国煤炭工业协会、中国煤炭经济网、SMM、sxcoal。</li>
+</ul>
+</li>
+</ul>
+<p><strong>中国电力企业联合会</strong></p>
+<ul>
+<li>用接口返回的 <code>name == &quot;曹妃甸指数&quot;</code> 分组，再按 <code>types.index(&quot;规格品5500&quot;)</code> 定位数据下标，不要硬编码下标。</li>
+<li>两种月度口径必须二选一，不能混用：
+<ul>
+<li><code>strict</code>：当月最后一个有发布数据的交易日。2026年6—10月为 842(6/30)、826(7/31)、886(8/31)、989(9/30)、1015(10/30)。</li>
+<li><code>weekly</code>：每月最后一期《CECI指数分析周报》的「截至」日，日期不固定。表内1—5月历史值 693/729/759/793/848 属此口径，对应 1/29、2/25、3/26、4/29、5/28。</li>
+</ul>
+</li>
+<li>2026年11月 strict 值：<strong>1014 元/吨（11/30）</strong>；weekly 近似值：1011（周报截至 11/26）。</li>
+<li>K 列是时点值，不设累计、不设同比；K16/K17 留空。</li>
+<li>接口在本环境曾返回代理 502，改用中电联周报（北极星转载）与广东省能源运销协会日度表交叉核对。</li>
+</ul>
+<h3>三、取数与写表规则</h3>
+<ol>
+<li>检索顺序：<code>domain_search</code> 取全国级月度/累计总量 → <code>WebSearch</code> 补分省与分煤种 → <code>fetch_ceci.py</code> 取 CECI 日度序列 → 交叉验证。</li>
+<li>写入前必须向用户确认：K列口径（strict/weekly）、补录范围（仅当月/含累计与同比）。</li>
+<li>J列必须写公式 <code>=B行+G行</code>，不得写死数值；J16 同样用公式。</li>
+<li>累计行用官方累计值；累计同比按小数写入（<code>-0.038</code> 显示为 <code>-3.80%</code>）。</li>
+<li>A18 备注只追加不改写，用去重关键字防重复。</li>
+<li>写入必须经 Excel COM 原生写回 <code>.xls</code>（BIFF），编辑器内存写入不算落盘；完成后用 <code>verify_xls.py</code> 从磁盘字节复核。</li>
+</ol>
+<h3>四、skill 文件对应</h3>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>~/.workbuddy/skills/coal-energy-monthly-stats/SKILL.md</code></td>
+<td>总流程与不可违背规则</td>
+</tr>
+<tr>
+<td><code>references/table-schema.md</code></td>
+<td>行列映射、合并区域、数字格式、2026年1—10月已核实基准值</td>
+</tr>
+<tr>
+<td><code>references/data-sources.md</code></td>
+<td>三类官方数据源、检索关键词、CECI 接口结构、口径定义与陷阱</td>
+</tr>
+<tr>
+<td><code>scripts/fetch_ceci.py</code></td>
+<td>拉取中电联 CECI 曹妃甸指数日度序列，按 strict/weekly 输出月度取值</td>
+</tr>
+<tr>
+<td><code>scripts/update_xls.ps1</code></td>
+<td>备份 + Excel COM 原生写回 <code>.xls</code></td>
+</tr>
+<tr>
+<td><code>scripts/verify_xls.py</code></td>
+<td>用 xlrd 从磁盘复核值、格式、备注与文件类型</td>
+</tr>
+</tbody>
+</table>
+<h3>五、已识别的数据陷阱</h3>
+<ul>
+<li><strong>跨年混入</strong>：检索结果常把 2025年11月数据（原煤4.3亿吨/-0.5%、1—11月44.0亿吨/+1.4%、焦炭4.61亿吨/+3.2%）当成2026年，须核对发布时间。</li>
+<li><strong>数字颠倒</strong>：海关11月进口 4027.4 万吨被部分媒体写成 4072.4 万吨。</li>
+<li><strong>累计≠分月求和</strong>：保留官方累计值，不改成分月求和公式。</li>
+<li><strong>CECI 口径断点</strong>：1—5月历史值为 weekly，6月起按 strict，混用会造成序列断点。</li>
+</ul>
+<h3>六、本次落表实例（2026年11月）</h3>
+<table>
+<thead>
+<tr>
+<th>单元格</th>
+<th>值</th>
+<th>来源 / 口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G14</td>
+<td>4027.4 万吨</td>
+<td>海关总署，煤及褐煤</td>
+</tr>
+<tr>
+<td>K14</td>
+<td>1014 元/吨</td>
+<td>中电联 CECI 曹妃甸5500，11/30，strict</td>
+</tr>
+<tr>
+<td>G16</td>
+<td>43321.7 万吨</td>
+<td>海关总署官方累计</td>
+</tr>
+<tr>
+<td>G17</td>
+<td>0.004</td>
+<td>海关总署累计同比 +0.4%，显示为 0.40%</td>
+</tr>
+<tr>
+<td>J14 / J16</td>
+<td><code>=B14+G14</code> / <code>=B16+G16</code></td>
+<td>公式，B列补齐后自动重算</td>
+</tr>
+</tbody>
+</table>
+<p>统计局负责的 B14:F14、L14、M14，以及累计行 B16:F16、L16、M16 和对应同比格，均留空待 12月15日发布后补齐。</p>
+</div><div class="backrow"><a href="../index.html#dir=%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99">← 返回 原始资料</a><a href="../index.html">目录</a><a href="../../../../index.html">首页</a><a href="../../../../raw/research/周期/煤炭/2026-12-12-煤炭统计表数据源与分工.md" style="margin-left:auto">原文文件 ↗</a></div></div></body></html>
