@@ -61,7 +61,9 @@ class PDFValidator:
             import pdfplumber
             pdf = pdfplumber.open(path)
             pages = len(pdf.pages)
-            if pages < PDFValidator.MIN_PAGES:
+            # 港股季度「最新業務狀況」为 2 页简短公告，非完整财报，季度类放低门槛
+            min_pages = 2 if report_type in ("Q1", "Q3") else PDFValidator.MIN_PAGES
+            if pages < min_pages:
                 checks.append(f"FAIL 页数过少({pages})")
                 pdf.close()
                 return False, "; ".join(checks)
@@ -254,7 +256,18 @@ def _classify_hk_report(title, t2code):
 # 须按 SEC 口径季度披露，并按《上市规则》13.10B 在港交所同步公布，落点是
 # 「公告及通告 - [內幕消息 / … / 季度業績]」(t1code=10000)，不在「财务报表」(40000) 下，
 # 文件名也不叫「季度报告」。故按全量公告 + 标签过滤，再从标题解析报告期。
-_HKEX_Q_TAG_RE = re.compile(r"季度業績|季度业绩|QUARTERLY\s+RESULTS", re.I)
+_HKEX_Q_TAG_RE = re.compile(
+    r"季度業績|季度业绩|季度最新業務狀況|季度最新业务状况|"
+    r"季度最新業務情況|季度最新业务情况|QUARTERLY\s+RESULTS", re.I)
+_CN_DIGITS = {"零": 0, "〇": 0, "一": 1, "二": 2, "兩": 2, "两": 2,
+              "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
+
+
+def _cn_year(s):
+    """四位中文数字年份 → 字符串；如 二零二六 → '2026'"""
+    if len(s) == 4 and all(ch in _CN_DIGITS for ch in s):
+        return "".join(str(_CN_DIGITS[ch]) for ch in s)
+    return None
 _HKEX_Q_EXCL_RE = re.compile(
     r"六個月|六个月|中期|全年|年度|"
     r"HALF[-\s]?YEAR|SIX\s+MONTHS|ANNUAL|FISCAL\s+YEAR", re.I)
@@ -275,6 +288,13 @@ def _classify_hk_quarter(title, long_text=""):
     # 「三個月及六個月」「季度及全年」属中期/年度口径，已有专门通道
     if _HKEX_Q_EXCL_RE.search(text):
         return None, None
+    # 「二零二六年第三季度最新業務狀況」/「二零二六年第一季度最新业务状况」
+    # 港股自愿性季度更新用中文数字年份 + 第X季度，无「X月」字样。
+    m = re.search(r"([零〇一二三四五六七八九]{4})\s*年\s*第?\s*([一二三四)])\s*季度?", text)
+    if m:
+        fy = _cn_year(m.group(1))
+        qmap = {"一": "Q1", "二": None, "三": "Q3", "四": None, ")": None}
+        return (qmap.get(m.group(2)), fy) if fy else (None, None)
     m = re.search(r"(\d{4})\s*年\s*(\d{1,2})\s*月", text)
     if m:
         period = _HKEX_MONTH_Q.get(int(m.group(2)))
