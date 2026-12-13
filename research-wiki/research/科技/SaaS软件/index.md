@@ -25,7 +25,7 @@ sources:
 
 | 代码 | 名称 | 市场 / 上市 | 核心产品 | 库内主要数据资产 |
 |---|---|---|---|---|
-| 06687 | 聚水潭（JST Group） | 港交所主板，2025-10-21 上市 | 聚水潭ERP + 财务/客服/采购/分销等协同产品 | `data/db/06687.db`（9 表，含 2022–2025 收入结构）、`scripts/06687/business_commentary.py`、`scripts/06687/insert_revenue.py`、`scripts/config.py`、`report/聚水潭.html` |
+| 06687 | 聚水潭（JST Group） | 港交所主板，2025-10-21 上市 | 聚水潭ERP + 财务/客服/采购/分销等协同产品 | `data/db/06687.db`（9 表，含 2022–2025 收入结构）、`scripts/06687/business_commentary.py`、`scripts/06687/insert_revenue.py`、`scripts/config.py`、`report/聚水潭/聚水潭.html` |
 | 688365 | 光云科技 | 上交所科创板（中报 p8） | 超级店长、快递助手、快麦ERP、快麦小智客服机器人、深绘美工机器人、逸淘供应链、有成系列等 | `data/AI软件/688365_光云科技_2026中报.pdf`（194 页完整报告）、`data/AI软件/_manifest.json`、`scripts/out/ai_sw_final41.md`、`research/AI软件/AI软件名单-*.md` |
 
 > 两只标的的档案、生意模式与逐项数据合并写在 [[聚水潭与光云科技-对照分析]]，不另建标的子页（原因见 §五）。
@@ -48,7 +48,7 @@ sources:
 - 通用文章：`research-wiki/raw/research/科技/SaaS软件/2026-11-15-庶人哑士-中国企业软件一次非对称的投资机会.md`（公众号原文，含 11 张配图）。
 
 **B 类 · 库内既有引用（未见原文）**
-- ⚠️ **聚水潭的 2025 年报、招股章程、2026 中期业绩公告 PDF 均不在库**（`data/pdfs/` 无 06687 文件；06687 中报 PDF 于 2026-09-24 从 `data/AI软件/` 清理，见 `research/log.md` L1318）。本分类页聚水潭数字来自 `scripts/06687/business_commentary.py` 对年报 / 公告 / 招股章程的**页码级引用**、`data/db/06687.db`（含 meta `mda_text` 年报 MDA 原文片段）、`scripts/config.py` 与 `report/聚水潭.html`（VL 报告 2026-11-21 生成）。**未获原文逐条复核，引用时保留页码，待回原文核**。
+- ⚠️ **聚水潭的 2025 年报、招股章程、2026 中期业绩公告 PDF 均不在库**（`data/pdfs/` 无 06687 文件；06687 中报 PDF 于 2026-09-24 从 `data/AI软件/` 清理，见 `research/log.md` L1318）。本分类页聚水潭数字来自 `scripts/06687/business_commentary.py` 对年报 / 公告 / 招股章程的**页码级引用**、`data/db/06687.db`（含 meta `mda_text` 年报 MDA 原文片段）、`scripts/config.py` 与 `report/聚水潭/聚水潭.html`（VL 报告 2026-11-21 生成）。**未获原文逐条复核，引用时保留页码，待回原文核**。
 
 **raw 原文口径**：建类时（2026-11-23 早）无新外部资料入库；同日补入聚水潭招股书 **2 章**——INDUSTRY OVERVIEW 章（灼识咨询，市场规模/渗透率/前五名份额表）与 BUSINESS 章（官方定价/收费结构/前五大客户表/客户规模），各含 PDF 原件 + 逐字摘录 md，来源链接见 raw 文件头部元数据；`raw/` 只进不改，未改动任何既有原始文件。
 

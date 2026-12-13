@@ -81,8 +81,7 @@ research-wiki/
 
 **md 源层（内部，收录 / 查看 / wiki 溯源，不对外发布 html 之外的原始稿）**：
 - `research-wiki/raw/`（原始资料，只进不改）、`research-wiki/research/`、`research-wiki/vl/`
-- `report/<公司名>/reading.md`（VL 阅读报告母本，`reading.html` 由它渲染）
-- `report/转债-三券收益率汇总.md`（wiki「跟踪」tab 数据源）
+- `report/转债-三券收益率汇总.md`（wiki「跟踪」tab 数据源）、`report/名创优品/09896-结构画像.md`（手工结构化分析）
 - `publishing/wechat/<文章名>/*.md`（渠道 B 的发布输入）
 
 **`report/` 按公司名组织**（目录名取 `config.STOCKS[code]['name']`，110 个无重名；不可用 `pdf_name()`，B 股会撞车）：
@@ -90,9 +89,10 @@ research-wiki/
 report/<公司名>/
 ├── VL.html          value-line 单页
 ├── reading.html     阅读报告（站点版）
-├── reading.md       阅读报告母本（内部源）
 └── analysis/        专题分析页，数量多才建；平铺、文件名不带公司名前缀
 ```
+
+- 🔴 **流水线的 Markdown 中间产物不落盘**：`generate_reading.py` 的 `build_reading_report()` 产出仅在内存中作 `build_reading_html()` 输入，只写 `reading.html`。原 `report/reading/<code>.md` 属总结性过程产物、无投研出处价值，已删；wiki 的数据出处一律指向 `data/db/<code>.db` / 年报 PDF 原文 / raw 原始资料，不得引用自动生成的评论段落当来源。
 
 - 🔴 **内部 md 不上站**：`.github/workflows/deploy.yml` 用 `rsync --exclude='*.md' --exclude='*.miora'` 且只拷 `research-wiki/index.html` + `view/`；`publishing/` 整个不参与 Pages 部署。新增顶层产物必须同步 `paths` 与站点导航（`report/index.html` 由 `scripts/generate_index.py` 生成，须改脚本后重建，不手改）。
 - 🔴 公众号物料一律建在 `publishing/wechat/<文章名>/`，源稿、封面、`.miora`、预览同放一处，不得分家；渠道 A 的页面**不得链接到** `publishing/` 下的 preview，应链到 `research-wiki/view/` 中的对应站点页。

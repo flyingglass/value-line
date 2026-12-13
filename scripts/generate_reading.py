@@ -1615,18 +1615,15 @@ def generate_one(code, data_path=None):
             f"请先对该标的运行 build.py 再生成阅读报告")
     report = build_reading_report(data)
 
+    # report 是内存中的 Markdown 文本，仅作 html 渲染输入，不落盘
     stock_dir = _stock_dir(code)
-    md_path = os.path.join(stock_dir, "reading.md")
-    with open(md_path, "w", encoding="utf-8") as f:
-        f.write(report)
-
     html_content = build_reading_html(report, data)
     html_path = os.path.join(stock_dir, "reading.html")
     with open(html_path, "w", encoding="utf-8") as f:
         f.write(html_content)
 
-    print(f"[OK] reading reports: {md_path} + {html_path}")
-    return md_path
+    print(f"[OK] reading report: {html_path}")
+    return html_path
 
 
 def generate_all():

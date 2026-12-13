@@ -137,7 +137,7 @@ TCL中环通过子公司 **中环领先** 切入半导体硅片赛道：
 
 - [[制造/TCL中环/overview]] — 数据目录
 - [[制造/TCL中环/thesis]] — 投资 Thesis（护城河 + 风险 + 催化剂）
-- [[../report/reading/002129]] — VL 阅读报告
+- [[../report/TCL中环/002129.html]] — VL 阅读报告
 [[research/周期/安琪酵母/thesis.md]] · [[research/log.md]]
 [[research/制造/TCL科技/operating-metrics.md]] · [[research/医疗/时代天使/运营指标.md]]
 [[research/index.md]] · [[research/消费/泡泡玛特/投资论点.md]]

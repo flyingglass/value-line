@@ -42,8 +42,8 @@ build.py --cf 15.0
 |------|------|------|
 | SQLite 数据库 | data/db/<code>.db | 8 张表，全部财务数据 |
 | 报告 JSON | report_data.json | engine.py 输出，所有计算指标 |
-| VL 单页 HTML | report/<Name>.html | 自包含，含 ECharts K 线图 |
-| 阅读报告 | report/<Name>_reading.md | 8 模块深度分析 |
+| VL 单页 HTML | report/<公司名>/VL.html | 自包含，含 ECharts K 线图 |
+| 阅读报告 | report/<公司名>/reading.html | 8 模块深度分析（仅 HTML，md 不落盘） |
 | 索引页 | report/index.html | 所有标的卡片导航 |
 
 ## 24 行统计阵列

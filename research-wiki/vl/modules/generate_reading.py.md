@@ -9,12 +9,13 @@ updated: 2026-06-09
 
 ## 职责
 
-读取 `report_data.json`，生成深度阅读报告（Markdown + HTML），融合李录投资方法与 VL 分析体系。
+读取 `report_data.json`，生成深度阅读报告 HTML，融合李录投资方法与 VL 分析体系。
 
 ## 输出
 
-- `report/reading/<code>.md` — Markdown 阅读报告
-- `report/reading/<code>.html` — HTML 阅读报告
+- `report/<公司名>/reading.html` — HTML 阅读报告（唯一落盘产物）
+
+Markdown 文本仅在内存中作为 HTML 渲染输入，不落盘（原 `report/reading/<code>.md` 属过程产物，已废弃）。
 
 ## 8 模块内容
 

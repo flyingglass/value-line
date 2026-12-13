@@ -7,7 +7,7 @@ updated: 2026-09-10
 
 # 建滔集团 (00148) — 数据目录
 
-> 最后更新：2026-08-06 | VL 报告：[report/建滔集团.html](../../../../report/建滔集团.html)
+> 最后更新：2026-08-06 | VL 报告：[report/建滔集团/建滔集团.html](../../../../report/建滔集团/建滔集团.html)
 
 ## 基本信息
 
@@ -55,8 +55,8 @@ updated: 2026-09-10
 
 - 财务数据库：`data/db/00148.db`
 - 年报 PDF：`data/pdfs/建滔集团/` (13份)
-- VL 报告：`report/建滔集团.html`
-- 阅读报告：`report/reading/00148.md`
+- VL 报告：`report/建滔集团/建滔集团.html`
+- 阅读报告：`report/建滔集团/00148.html`
 
 ## 相关页面
 

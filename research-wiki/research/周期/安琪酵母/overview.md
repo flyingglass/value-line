@@ -4,7 +4,7 @@ category: 投研-数据目录
 created: 2026-06-23
 updated: 2026-06-23
 sources:
-  - report/reading/600298.md
+  - report/安琪酵母/600298.html
   - scripts/600298/insert_revenue.py
   - scripts/600298/business_commentary.py
   - report_data.json
@@ -103,7 +103,7 @@ WHERE code = '600298' AND year = '2025' AND dim_type = 'by_region';
 
 ## 估值
 
-VL 报告采用 **CF=15.0x**（必需消费股），PB 备用 1.0x。见 `report/安琪酵母.html`。
+VL 报告采用 **CF=15.0x**（必需消费股），PB 备用 1.0x。见 `report/安琪酵母/安琪酵母.html`。
 
 ## 数据来源汇总
 

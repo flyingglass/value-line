@@ -7,7 +7,7 @@ sources:
   - raw/research/安琪酵母/2025-mda-text.md
   - scripts/600298/business_commentary.py
   - scripts/config.py (600298 business_desc)
-  - report/reading/600298.md
+  - report/安琪酵母/600298.html
 ---
 
 # 安琪酵母 (600298) — 产业链全景
@@ -141,7 +141,7 @@ sources:
 3. 海外地缘政治风险（俄罗斯工厂）
 4. 制糖业务持续亏损拖累利润（毛利率 -4.9%）
 
-（来源：`scripts/600298/business_commentary.py` P5；`report/reading/600298.md` 转折点检测）
+（来源：`scripts/600298/business_commentary.py` P5；`report/安琪酵母/600298.html` 转折点检测）
 
 ---
 
@@ -149,8 +149,8 @@ sources:
 
 - [[周期/安琪酵母/overview]] — 数据目录
 - [[周期/安琪酵母/thesis]] — 投资 Thesis（赚钱逻辑 + 护城河 + 风险 + 催化剂）
-- [report/安琪酵母.html](../../../../report/安琪酵母.html) — VL 报告
-- [report/reading/600298.md](../../../../report/reading/600298.md) — VL 阅读报告
+- [report/安琪酵母/安琪酵母.html](../../../../report/安琪酵母/安琪酵母.html) — VL 报告
+- [report/安琪酵母/600298.html](../../../../report/安琪酵母/600298.html) — VL 阅读报告
 [[research/周期/安琪酵母/operating-metrics.md]] · [[research/index.md]]
 [[research/周期/安琪酵母/research-reports.md]] · [[research/周期/安琪酵母/operating-metrics.md]]
 [[research/周期/安琪酵母/operating-metrics.md]] · [[research/周期/安琪酵母/research-reports.md]]
