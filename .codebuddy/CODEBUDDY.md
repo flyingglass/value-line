@@ -74,7 +74,7 @@ research-wiki/
 
 | | 渠道 A：github.io 网站 | 渠道 B：公众号 |
 |---|---|---|
-| 输入 | `research-wiki/` 与 `report/` 的 md 源层 | `publishing/wechat/<文章名>/` 的源稿 md（frontmatter `title` + `cover` **必填**） |
+| 输入 | `research-wiki/` 与 `report/` 的 md 源层 | `publishing/wechat/<文章名>/` 的源稿 md（frontmatter `title` **必填**；`cover` 可选，不配封面图时不写该字段） |
 | 工具 | `generate_reading.py`、`generate_wiki_index.py` 服务端预渲染 | `wenyan-cli`（wechat-publisher skill）：`wenyan publish -f article.md` |
 | 产物 | `report/**/*.html`、`research-wiki/index.html` + `view/**` → 进 `_deploy/` | 微信草稿箱（不在本仓库、不走 Pages） |
 | html 的角色 | **真正的发布物** | `*-preview.html` 是 wenyan 渲染的**预览副产物**，本地查看用 |
@@ -95,7 +95,11 @@ report/<公司名>/
 - 🔴 **流水线的 Markdown 中间产物不落盘**：`generate_reading.py` 的 `build_reading_report()` 产出仅在内存中作 `build_reading_html()` 输入，只写 `reading.html`。原 `report/reading/<code>.md` 属总结性过程产物、无投研出处价值，已删；wiki 的数据出处一律指向 `data/db/<code>.db` / 年报 PDF 原文 / raw 原始资料，不得引用自动生成的评论段落当来源。
 
 - 🔴 **内部 md 不上站**：`.github/workflows/deploy.yml` 用 `rsync --exclude='*.md' --exclude='*.miora'` 且只拷 `research-wiki/index.html` + `view/`；`publishing/` 整个不参与 Pages 部署。新增顶层产物必须同步 `paths` 与站点导航（`report/index.html` 由 `scripts/generate_index.py` 生成，须改脚本后重建，不手改）。
-- 🔴 公众号物料一律建在 `publishing/wechat/<文章名>/`，源稿、封面、`.miora`、预览同放一处，不得分家；渠道 A 的页面**不得链接到** `publishing/` 下的 preview，应链到 `research-wiki/view/` 中的对应站点页。
+- 🔴 公众号物料一律建在 `publishing/wechat/<文章名>/`，源稿、封面（如有）、`.miora`、预览同放一处，不得分家；渠道 A 的页面**不得链接到** `publishing/` 下的 preview，应链到 `research-wiki/view/` 中的对应站点页。
+- 🔴 **渠道 B（公众号）不带内部标注**：wiki 溯源用的 🟢/🟡/🔴 证据强度标记、`（🟢 2019 演讲）` 一类出处括注，以及「标注：🟢 原文/披露值可直引…」「证据强度标注」「以下为 🟡 我的推断」这类说明段，只属于 md 源层（内部核查用）；生成公众号源稿与 `*-preview.html` 时一律剥离，不对外露出标记。数字仍须准确、出处仍在内部 md 保留，只是不在渠道 B 的正文里出现。
+- 🔴 **内部修订史不进渠道 B**：「被推翻的旧观点（存证，不删）」「理解偏离的存证」「本篇的边界」「待补资料」「参见」等内部存证与注记段同样不进公众号源稿与 `*-preview.html`——读者不共享 wiki 的修订过程，出现即无意义。宪法「被覆盖/推翻的旧版页不删、留原处加横幅」约束的是**页面文件**，不要求把存证文字带进发布物。
+- 🔴 **跨稿/站内导航指针不进渠道 B**：`[[wiki 链接]]`、`展开见 X`、`见 X 与主篇 §六`、表格里的「披露值，见 X」等，微信正文不支持站内链接，剥成纯文字后读者点不到也搜不到，一律删页面名指针（保留论证）；**篇内 § 编号可留**，因本文有对应 H2/H3 可定位。
+- 渠道 B 工具落在 `.codebuddy/skills/wechat-publisher/`（2026-12-13 从 WorkBuddy skills-marketplace 装回，已清除第三方硬编码路径、凭证源改为项目 `.env`）。`wenyan` 需 `npm install -g @wenyan-md/cli`，不随仓库分发；`WECHAT_APP_ID`/`WECHAT_APP_SECRET` 一律放 `.env`（.gitignore），并把公网 IP 加入公众号白名单。
 - 🔴 被覆盖/推翻的旧版页不删，留在原处，但**页首必须加横幅**写明被哪版取代、链接到新版；索引页标「历史版本」。wiki 沉淀页的 sources 引用路径随之更新。
 - 例外：非标的的**主题型报告**按主题建目录（如 `report/可转债/`），不按公司名。其中 `report/可转债/转债-三券收益率汇总.md/.html` 是 `scripts/generate_wiki_index.py` 的 `TRACK_REPORTS` 硬编码的 wiki「跟踪」tab 数据源，属活文件；移动时须同步脚本路径与 `.workbuddy/md2html_report.py` 的 SRC/DST。
 - 过渡期：`scripts/generate_index.py` 的卡片链接做兼容探测（`VL.html`/`reading.html` 优先、回退旧名）；106 个标的改名完成后删该分支。
