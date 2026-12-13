@@ -136,7 +136,10 @@ def _card_html(code, stock):
     else:
         mkt_label = MARKET_LABEL.get(market, market)
         mkt_class = MARKET_CLASS.get(market, "hk")
-    rpt_file = f"{name}.html"
+    # 命名过渡期：新规范 VL.html / reading.html 优先，未迁移的标的回退旧名
+    stock_dir = os.path.join(BASE_DIR, "report", name)
+    vl_file = "VL.html" if os.path.exists(os.path.join(stock_dir, "VL.html")) else f"{name}.html"
+    rd_file = "reading.html" if os.path.exists(os.path.join(stock_dir, "reading.html")) else f"{code}.html"
 
     return f'''      <div class="card">
         <div class="card-title">{name}</div>
@@ -145,8 +148,8 @@ def _card_html(code, stock):
           <span class="badge badge-{mkt_class}">{mkt_label}</span>
         </div>
         <div class="card-links">
-          <a href="{rpt_file}" class="pill pill-blue">价值线</a>
-          <a href="reading/{code}.html" class="pill pill-green">阅读报告</a>
+          <a href="{name}/{vl_file}" class="pill pill-blue">价值线</a>
+          <a href="{name}/{rd_file}" class="pill pill-green">阅读报告</a>
         </div>
       </div>'''
 
@@ -331,6 +334,7 @@ def build_index_html():
       <span>·</span>
       <span>更新: {now}</span>
     </div>
+    <a href="泡泡玛特/analysis/index.html" style="color:#ccc;text-decoration:none;font-size:13px;padding:6px 14px;border:1px solid #555;border-radius:6px;transition:all .2s" onmouseover="this.style.color='#fff';this.style.borderColor='#888';this.style.background='#333'" onmouseout="this.style.color='#ccc';this.style.borderColor='#555';this.style.background='transparent'">📄 专题分析</a>
     <a href="../research-wiki/index.html" style="color:#ccc;text-decoration:none;font-size:13px;padding:6px 14px;border:1px solid #555;border-radius:6px;transition:all .2s" onmouseover="this.style.color='#fff';this.style.borderColor='#888';this.style.background='#333'" onmouseout="this.style.color='#ccc';this.style.borderColor='#555';this.style.background='transparent'">📚 投研 Wiki</a>
   </div>
 </header>

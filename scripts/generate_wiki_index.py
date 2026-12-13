@@ -1307,8 +1307,8 @@ def generate_general(general):
 def track_article_page(art, out):
     """跟踪报告阅读页：正文服务端预渲染，离线 / GitHub Pages 均可直接打开。
 
-    源文件在 report/（不在 Pages 部署范围内），因此不生成「原文文件」外链，
-    只在元信息里标注来源路径；正文已完整内嵌，无需联网或跨目录取文件。
+    源文件在 report/（md 源层，deploy.yml 以 --exclude='*.md' 排除、不进 Pages），
+    因此不生成「原文文件」外链，只在元信息里标注来源路径；正文已完整内嵌。
     """
     body_html = render_md(art['body'], os.path.dirname(art['src_md']), out)
     frag = 'dir=' + quote(TRACK_TAB_NAME)

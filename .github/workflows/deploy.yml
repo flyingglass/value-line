@@ -4,8 +4,8 @@ on:
   push:
     paths:
       - 'report/**'
-      - 'reading/**'
-      - 'research-wiki/**'
+      - 'research-wiki/index.html'
+      - 'research-wiki/view/**'
       - 'index.html'
       - '.github/workflows/deploy.yml'
   workflow_dispatch:
@@ -24,11 +24,15 @@ jobs:
       - name: Prepare deploy directory
         run: |
           mkdir -p _deploy
-          cp -r report _deploy/
-          cp -r research-wiki _deploy/
-          cp -r reading _deploy/ 2>/dev/null || true
+          # 渠道 A（github.io）：只发布站点产物，内部 md 源层不进部署
+          # report/ 排除 *.md；research-wiki/ 只取首页面与 view/ 预渲染产物
+          rsync -a --exclude='*.md' --exclude='*.miora' report/ _deploy/report/
+          mkdir -p _deploy/research-wiki
+          cp research-wiki/index.html _deploy/research-wiki/
+          rsync -a --exclude='*.md' --exclude='*.miora' research-wiki/view/ _deploy/research-wiki/view/
           cp index.html _deploy/
           touch _deploy/.nojekyll
+          # 渠道 B（公众号）：publishing/ 不参与 Pages 部署，由 wenyan-cli 推微信草稿箱
       - name: Setup Pages
         uses: actions/configure-pages@v4
       - name: Upload artifact

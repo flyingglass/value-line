@@ -20,8 +20,16 @@ generate_reading.py — 从 report_data.json 生成 VL 标准阅读报告 (Markd
 import json, os, sys
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # project root
-READING_DIR = os.path.join(BASE_DIR, "report", "reading")
-os.makedirs(READING_DIR, exist_ok=True)
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import config as _config
+
+def _stock_dir(code):
+    """阅读报告落到 report/<公司名>/<code>.{md,html}；公司名以 config 为准。"""
+    name = _config.STOCKS.get(str(code), {}).get("name", str(code))
+    d = os.path.join(BASE_DIR, "report", name)
+    os.makedirs(d, exist_ok=True)
+    return d
 
 # ---- helpers ----
 
@@ -1607,12 +1615,13 @@ def generate_one(code, data_path=None):
             f"请先对该标的运行 build.py 再生成阅读报告")
     report = build_reading_report(data)
 
-    md_path = os.path.join(READING_DIR, f"{code}.md")
+    stock_dir = _stock_dir(code)
+    md_path = os.path.join(stock_dir, "reading.md")
     with open(md_path, "w", encoding="utf-8") as f:
         f.write(report)
 
     html_content = build_reading_html(report, data)
-    html_path = os.path.join(READING_DIR, f"{code}.html")
+    html_path = os.path.join(stock_dir, "reading.html")
     with open(html_path, "w", encoding="utf-8") as f:
         f.write(html_content)
 

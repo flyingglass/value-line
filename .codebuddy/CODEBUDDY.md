@@ -68,6 +68,40 @@ research-wiki/
 
 两个 wiki 通过交叉链接互通，共享 `data/` 数据层。
 
+### 🔴 md 源层与两条发布链路（不可违背）
+
+**核心分层：内部收录与电脑查看以 md 为主；对外发布有两条独立渠道，各自渲染。** 分层靠部署边界落地，不靠继续加目录层级。
+
+| | 渠道 A：github.io 网站 | 渠道 B：公众号 |
+|---|---|---|
+| 输入 | `research-wiki/` 与 `report/` 的 md 源层 | `publishing/wechat/<文章名>/` 的源稿 md（frontmatter `title` + `cover` **必填**） |
+| 工具 | `generate_reading.py`、`generate_wiki_index.py` 服务端预渲染 | `wenyan-cli`（wechat-publisher skill）：`wenyan publish -f article.md` |
+| 产物 | `report/**/*.html`、`research-wiki/index.html` + `view/**` → 进 `_deploy/` | 微信草稿箱（不在本仓库、不走 Pages） |
+| html 的角色 | **真正的发布物** | `*-preview.html` 是 wenyan 渲染的**预览副产物**，本地查看用 |
+
+**md 源层（内部，收录 / 查看 / wiki 溯源，不对外发布 html 之外的原始稿）**：
+- `research-wiki/raw/`（原始资料，只进不改）、`research-wiki/research/`、`research-wiki/vl/`
+- `report/<公司名>/reading.md`（VL 阅读报告母本，`reading.html` 由它渲染）
+- `report/转债-三券收益率汇总.md`（wiki「跟踪」tab 数据源）
+- `publishing/wechat/<文章名>/*.md`（渠道 B 的发布输入）
+
+**`report/` 按公司名组织**（目录名取 `config.STOCKS[code]['name']`，110 个无重名；不可用 `pdf_name()`，B 股会撞车）：
+```
+report/<公司名>/
+├── VL.html          value-line 单页
+├── reading.html     阅读报告（站点版）
+├── reading.md       阅读报告母本（内部源）
+└── analysis/        专题分析页，数量多才建；平铺、文件名不带公司名前缀
+```
+
+- 🔴 **内部 md 不上站**：`.github/workflows/deploy.yml` 用 `rsync --exclude='*.md' --exclude='*.miora'` 且只拷 `research-wiki/index.html` + `view/`；`publishing/` 整个不参与 Pages 部署。新增顶层产物必须同步 `paths` 与站点导航（`report/index.html` 由 `scripts/generate_index.py` 生成，须改脚本后重建，不手改）。
+- 🔴 公众号物料一律建在 `publishing/wechat/<文章名>/`，源稿、封面、`.miora`、预览同放一处，不得分家；渠道 A 的页面**不得链接到** `publishing/` 下的 preview，应链到 `research-wiki/view/` 中的对应站点页。
+- 🔴 被覆盖/推翻的旧版页不删，留在原处，但**页首必须加横幅**写明被哪版取代、链接到新版；索引页标「历史版本」。wiki 沉淀页的 sources 引用路径随之更新。
+- 例外：`report/转债-三券收益率汇总.md/.html` 是 `scripts/generate_wiki_index.py:140` 硬编码的 wiki「跟踪」tab 数据源，属活文件，不迁移。
+- 过渡期：`scripts/generate_index.py` 的卡片链接做兼容探测（`VL.html`/`reading.html` 优先、回退旧名）；106 个标的改名完成后删该分支。
+
+> 2026-12-13：泡泡玛特 4 个专题页与公众号物料原先散在 `report/`，线上是孤儿页（HTTP 200 但无导航入口）；先归位到 `analysis/` 与 `publishing/`，再按公司名重组 `report/`、以部署边界落地 md/html 分层。不可再犯。
+
 ### 共享数据（AI 可在 ingest/query 中读取）
 | 资产 | 位置 | 内容 |
 |------|------|------|

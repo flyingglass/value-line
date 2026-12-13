@@ -722,7 +722,9 @@ var DATA = {DATA_JS};
 </body>
 </html>'''
 
-out_path = os.path.join(BASE, 'report', DATA['meta']['name']+'.html')
+_stock_dir = os.path.join(BASE, 'report', DATA['meta']['name'])
+os.makedirs(_stock_dir, exist_ok=True)
+out_path = os.path.join(_stock_dir, 'VL.html')
 out_alt = os.path.join(os.environ.get("TEMP", os.environ.get("TMP", "/tmp")), "vl_report.html")
 try:
     with open(out_path, "w", encoding="utf-8") as f:
