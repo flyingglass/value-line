@@ -81,7 +81,7 @@ research-wiki/
 
 **md 源层（内部，收录 / 查看 / wiki 溯源，不对外发布 html 之外的原始稿）**：
 - `research-wiki/raw/`（原始资料，只进不改）、`research-wiki/research/`、`research-wiki/vl/`
-- `report/转债-三券收益率汇总.md`（wiki「跟踪」tab 数据源）、`report/名创优品/09896-结构画像.md`（手工结构化分析）
+- `report/可转债/转债-三券收益率汇总.md`（wiki「跟踪」tab 数据源）、`report/名创优品/09896-结构画像.md`（手工结构化分析）
 - `publishing/wechat/<文章名>/*.md`（渠道 B 的发布输入）
 
 **`report/` 按公司名组织**（目录名取 `config.STOCKS[code]['name']`，110 个无重名；不可用 `pdf_name()`，B 股会撞车）：
@@ -97,7 +97,7 @@ report/<公司名>/
 - 🔴 **内部 md 不上站**：`.github/workflows/deploy.yml` 用 `rsync --exclude='*.md' --exclude='*.miora'` 且只拷 `research-wiki/index.html` + `view/`；`publishing/` 整个不参与 Pages 部署。新增顶层产物必须同步 `paths` 与站点导航（`report/index.html` 由 `scripts/generate_index.py` 生成，须改脚本后重建，不手改）。
 - 🔴 公众号物料一律建在 `publishing/wechat/<文章名>/`，源稿、封面、`.miora`、预览同放一处，不得分家；渠道 A 的页面**不得链接到** `publishing/` 下的 preview，应链到 `research-wiki/view/` 中的对应站点页。
 - 🔴 被覆盖/推翻的旧版页不删，留在原处，但**页首必须加横幅**写明被哪版取代、链接到新版；索引页标「历史版本」。wiki 沉淀页的 sources 引用路径随之更新。
-- 例外：`report/转债-三券收益率汇总.md/.html` 是 `scripts/generate_wiki_index.py:140` 硬编码的 wiki「跟踪」tab 数据源，属活文件，不迁移。
+- 例外：非标的的**主题型报告**按主题建目录（如 `report/可转债/`），不按公司名。其中 `report/可转债/转债-三券收益率汇总.md/.html` 是 `scripts/generate_wiki_index.py` 的 `TRACK_REPORTS` 硬编码的 wiki「跟踪」tab 数据源，属活文件；移动时须同步脚本路径与 `.workbuddy/md2html_report.py` 的 SRC/DST。
 - 过渡期：`scripts/generate_index.py` 的卡片链接做兼容探测（`VL.html`/`reading.html` 优先、回退旧名）；106 个标的改名完成后删该分支。
 
 > 2026-12-13：泡泡玛特 4 个专题页与公众号物料原先散在 `report/`，线上是孤儿页（HTTP 200 但无导航入口）；先归位到 `analysis/` 与 `publishing/`，再按公司名重组 `report/`、以部署边界落地 md/html 分层。不可再犯。

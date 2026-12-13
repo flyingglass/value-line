@@ -5,7 +5,7 @@ created: 2026-06-23
 updated: 2026-06-23
 sources:
   - scripts/600298/business_commentary.py
-  - report/安琪酵母/600298.html
+  - report/安琪酵母/reading.html
   - raw/research/安琪酵母/2026-06-23-vl-report.md
   - data/db/600298.db
 ---
@@ -16,7 +16,7 @@ sources:
 
 安琪酵母是亚洲第一、全球第二的酵母公司，核心赚钱模式是**规模发酵制造 + 全球化渠道分销**。国内市占率 55% 绝对领先，海外毛利率 32.1% 远高于国内 19.7%，海外收入占比从 41% 向 50% 提升是核心利润驱动力。当前 PE 19.6x（低于历史中位数 26.9x），VL Timeliness 评级 1（最高），处于历史估值低区（百分位 -15%）。
 
-（来源：`report/安琪酵母/600298.html`、`scripts/600298/business_commentary.py`）
+（来源：`report/安琪酵母/reading.html`、`scripts/600298/business_commentary.py`）
 
 ---
 
@@ -85,7 +85,7 @@ sources:
 | 产能扩张节奏 | 🟡 中 | CAPEX/折旧 = 229x，海外建厂高峰期现金流偏紧 |
 | 竞争加剧 | 🟢 低 | 国内格局稳定（一超格局），但乐斯福可能加码中国 |
 
-（来源：`report/安琪酵母/600298.html` 资本结构、`scripts/600298/business_commentary.py` P3/P5）
+（来源：`report/安琪酵母/reading.html` 资本结构、`scripts/600298/business_commentary.py` P3/P5）
 
 ---
 
@@ -108,7 +108,7 @@ sources:
 - **PB 视角**：PB 2.4x，每股净资产 14.86 元 → 资产略溢价，但 ROE 10.5% 支撑
 - **核心信号**：毛利率企稳回升已验证（24.7%，+1.2pp），下一关键信号为海外收入占比突破 45%
 
-（来源：`report/安琪酵母/600298.html` 段4、`report/安琪酵母/安琪酵母.html`）
+（来源：`report/安琪酵母/reading.html` 段4、`report/安琪酵母/VL.html`）
 
 ---
 
@@ -124,7 +124,7 @@ sources:
 - 利润率反转：✅ 触发（毛利率 24.7% vs 去年 23.5%）
 - 其余三项：未触发
 
-（来源：`report/安琪酵母/600298.html` 二、八）
+（来源：`report/安琪酵母/reading.html` 二、八）
 
 ---
 
@@ -141,8 +141,8 @@ sources:
 
 - [[周期/安琪酵母/overview]] — 数据目录（产品结构、DB 表结构）
 - [[周期/安琪酵母/industry-chain]] — 产业链全景
-- [report/安琪酵母/安琪酵母.html](../../../../report/安琪酵母/安琪酵母.html) — VL 完整报告
-- [report/安琪酵母/600298.html](../../../../report/安琪酵母/600298.html) — VL 阅读报告
+- [report/安琪酵母/VL.html](../../../../report/安琪酵母/VL.html) — VL 完整报告
+- [report/安琪酵母/reading.html](../../../../report/安琪酵母/reading.html) — VL 阅读报告
 [[research/周期/安琪酵母/operating-metrics.md]] · [[research/index.md]]
 [[research/周期/安琪酵母/research-reports.md]] · [[research/周期/安琪酵母/operating-metrics.md]]
 [[research/周期/安琪酵母/operating-metrics.md]] · [[research/周期/安琪酵母/research-reports.md]]

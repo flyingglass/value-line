@@ -136,11 +136,6 @@ def _card_html(code, stock):
     else:
         mkt_label = MARKET_LABEL.get(market, market)
         mkt_class = MARKET_CLASS.get(market, "hk")
-    # 命名过渡期：新规范 VL.html / reading.html 优先，未迁移的标的回退旧名
-    stock_dir = os.path.join(BASE_DIR, "report", name)
-    vl_file = "VL.html" if os.path.exists(os.path.join(stock_dir, "VL.html")) else f"{name}.html"
-    rd_file = "reading.html" if os.path.exists(os.path.join(stock_dir, "reading.html")) else f"{code}.html"
-
     return f'''      <div class="card">
         <div class="card-title">{name}</div>
         <div class="card-meta">
@@ -148,8 +143,8 @@ def _card_html(code, stock):
           <span class="badge badge-{mkt_class}">{mkt_label}</span>
         </div>
         <div class="card-links">
-          <a href="{name}/{vl_file}" class="pill pill-blue">价值线</a>
-          <a href="{name}/{rd_file}" class="pill pill-green">阅读报告</a>
+          <a href="{name}/VL.html" class="pill pill-blue">价值线</a>
+          <a href="{name}/reading.html" class="pill pill-green">阅读报告</a>
         </div>
       </div>'''
 

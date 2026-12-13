@@ -6,7 +6,7 @@ sources:
   - research/周期/安琪酵母/overview.md (毛利率趋势)
   - research/周期/安琪酵母/thesis.md (海外毛利率)
   - data/db/600298.db
-  - report/安琪酵母/600298.html
+  - report/安琪酵母/reading.html
 ---
 
 # 安琪酵母 (600298) — 运营指标跟踪

@@ -131,13 +131,13 @@ GENERAL_TAB_NAME = '知识库'
 GENERAL_CATEGORY_ORDER = ['书籍', '巴芒', '基金经理', '文章']
 
 # 跟踪 tab（2026-11-22）：挂「非标的、需要持续盯证伪点」的跟踪型报告。
-# 源文件在 report/ 下，不属于 wiki 的 md 命名空间；生成时把正文预渲染进
+# 源文件在 report/<主题目录>/ 下，不属于 wiki 的 md 命名空间；生成时把正文预渲染进
 # research-wiki/view/tracking/，保证 GitHub Pages 只部署 research-wiki/ 也能打开。
-# 新增跟踪报告：往 TRACK_REPORTS 加一行（md 文件名, 显示名, 卡片标签）即可。
+# 新增跟踪报告：往 TRACK_REPORTS 加一行（相对 report/ 的 md 路径, 显示名, 卡片标签）即可。
 TRACK_TAB_NAME = '跟踪'
 TRACK_VIEW_DIR = os.path.join(VIEW_DIR, 'tracking')
 TRACK_REPORTS = [
-    ('转债-三券收益率汇总.md', '可转债 · 三券收益率汇总', '可转债'),
+    ('可转债/转债-三券收益率汇总.md', '可转债 · 三券收益率汇总', '可转债'),
 ]
 
 # 标的容器根下散落的 md（名单池）→ 归入「<容器>·名单池」组
@@ -517,7 +517,7 @@ def scan_track_reports():
             'body': body,
             'src_md': src,
             '_out': os.path.join(TRACK_VIEW_DIR,
-                                 safe_stem(os.path.splitext(fname)[0]) + '.html'),
+                                 safe_stem(os.path.splitext(os.path.basename(fname))[0]) + '.html'),
         })
     return arts
 

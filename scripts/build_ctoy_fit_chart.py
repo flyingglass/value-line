@@ -6,12 +6,12 @@
 图3 销量×单价反推（2026-04 起，🟡推算，显式标注误差）
 财报数据改用表格呈现，不再画成"月均插值"假折线。
 
-输出：raw/research/ctoy-douyin-top10/泡泡玛特抖音榜单拟合.html
+输出：report/泡泡玛特/analysis/泡泡玛特抖音榜单拟合.html
 """
 import os, re, json, difflib
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                    'raw', 'research', 'ctoy-douyin-top10')
+                    'data', '潮玩', 'ctoy-douyin-top10')
 
 
 def norm(s):
@@ -142,7 +142,8 @@ def main():
         return
     rows = build_rows(data)
     payload = json.dumps(rows, ensure_ascii=False)
-    out = os.path.join(ROOT, '泡泡玛特抖音榜单拟合.html')
+    out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                       'report', '泡泡玛特', 'analysis', '泡泡玛特抖音榜单拟合.html')
     with open(out, 'w', encoding='utf-8') as f:
         f.write(HTML_TEMPLATE.replace('__PAYLOAD__', payload))
     print('WROTE', out)

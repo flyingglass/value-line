@@ -1,0 +1,987 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>泡泡玛特 (09992) — 抖音榜单 × 财报拟合校验</title><style>:root{--bg:#f6f7f9;--text:#1a1a1a;--blue:#2563eb;--border:#e0e0e0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+.topbar{background:#16181d;color:#fff;padding:9px 20px;position:sticky;top:0;z-index:200;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.topbar .logo{color:#fff;text-decoration:none;font-size:16px;font-weight:600;white-space:nowrap}
+.topbar .logo b{color:#3b82f6}
+.topbar .crumb{color:#9aa0a6;font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar .crumb a{color:#c0c4cc;text-decoration:none;margin:0 2px}
+.topbar .crumb a:hover{color:#fff;text-decoration:underline}
+.topbar .topnav a{color:#c0c4cc;text-decoration:none;font-size:12px;padding:5px 12px;border:1px solid #4a4f5a;border-radius:6px;margin-left:8px;white-space:nowrap}
+.topbar .topnav a:hover{color:#fff;border-color:#8a8f9a;background:#262a33}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 20px 70px}
+.filters{display:flex;gap:8px;padding:2px 0 12px;flex-wrap:wrap}
+.filters input{flex:1;min-width:200px;padding:8px 12px;border:1px solid #d6d9e0;border-radius:8px;font-size:14px;outline:none}
+.filters input:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+.section-title{font-size:15px;font-weight:700;color:#333;margin:24px 0 12px;padding-bottom:8px;border-bottom:2px solid #3b82f6;display:flex;align-items:center;gap:8px}
+.section-title .count{font-size:12px;color:#9aa0a6;font-weight:400}
+/* 白马 / 消费（能力圈）：五个具体组名分节，搜索时整块隐藏空组 */
+.circlegroup .section-title{margin:18px 0 10px}
+.circlegroup:first-child .section-title{margin-top:2px}
+.pillrow{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;align-self:center}
+.pill.sw2{background:#eef2f7;color:#475569;font-size:10px}
+.grp{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+/* 首页标的区：网格排布，一行 4-5 个（无文件夹 chip）；案例/多学科整宽条 */
+.secstocks{display:flex;flex-direction:column;gap:18px}
+.secstocks .secgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+.secstocks .grp{margin-bottom:0;min-width:0;background:#f2f7ff;border:1px solid #b7cdea;box-shadow:0 1px 2px rgba(30,60,120,.06)}
+.secstocks .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+.secstocks .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+.secstocks .grp-hd .pill{align-self:center}
+#sec-general{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+#sec-general .grp{margin-bottom:0;min-width:0;background:#f2f7ff;border:1px solid #b7cdea;box-shadow:0 1px 2px rgba(30,60,120,.06)}
+#sec-general .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+#sec-general .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+#sec-general .grp-hd .pill{align-self:center}
+.pill.topic{background:#ede9fe;color:#6d28d9}
+#sec-cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+#sec-cases .grp{margin-bottom:0;min-width:0;background:#fbf6fe;border:1px solid #e2c9f0;box-shadow:0 1px 2px rgba(120,40,160,.06)}
+#sec-cases .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+#sec-cases .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+#sec-cases .grp-hd .pill{align-self:center}
+.grp-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.grp-hd h2{font-size:16px;font-weight:700}
+.grp-hd a.name{font-size:16px;font-weight:700;color:inherit;text-decoration:none}
+.grp-hd a.name:hover{color:var(--blue)}
+.grp-hd .go{margin-left:auto;font-size:12px;color:var(--blue);text-decoration:none;font-weight:500}
+.grp-hd .go:hover{text-decoration:underline}
+.pill{font-size:11px;padding:2px 9px;border-radius:10px;background:#eef2ff;color:#4338ca;font-weight:500;white-space:nowrap}
+.pill.industry{background:#eef0f3;color:#555}
+.pill.case{background:#f6ecf9;color:#8e24aa}
+.dirchips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:1px solid #e0e2e8;background:#fafbfc;border-radius:9px;padding:6px 13px;font-size:13px;color:#333;transition:all .15s}
+.chip:hover{border-color:#3b82f6;color:var(--blue);background:#f3f7ff}
+.chip b{color:var(--blue);font-weight:600;font-size:12px}
+.chip.raw{border-style:dashed}
+.page-hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 4px}
+.page-hd h1{font-size:24px;font-weight:800;letter-spacing:.3px}
+.meta-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 12px;color:#888;font-size:13px;border-bottom:1px solid #eee;padding-bottom:10px}
+.tabbar{display:flex;gap:2px;flex-wrap:wrap;margin:0 0 16px}
+.tabbtn{border:1px solid transparent;background:transparent;padding:8px 16px;font-size:14px;color:#555;cursor:pointer;border-radius:8px 8px 0 0;white-space:nowrap;transition:all .12s;font-weight:500}
+.tabbtn:hover{color:var(--blue);background:#eef4ff}
+.tabbtn.active{color:var(--blue);background:#fff;border-color:#d0d5e0;border-bottom-color:#fff;font-weight:700;box-shadow:0 -1px 4px rgba(0,0,0,.04)}
+.tabbtn .n{opacity:.6;font-size:11px;margin-left:5px;font-weight:600}
+.panel{display:none}
+.panel.active{display:block;background:#fff;border:1px solid #e6e8ee;border-radius:0 12px 12px 12px;padding:16px}
+.panel .subhead{font-size:13px;font-weight:700;color:#555;margin:6px 0 10px;display:flex;align-items:center;gap:8px}
+.panel .subhead:first-child{margin-top:0}
+.panel .subhead .count{font-size:12px;color:#9aa0a6;font-weight:400}
+.subhead{border-bottom:1px dashed #eceff4;padding-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:9px}
+.card{display:block;background:#fbfcfe;border:1px solid #e7eaf0;border-radius:10px;padding:11px 13px;text-decoration:none;color:var(--text);transition:box-shadow .15s,border-color .15s,transform .1s}
+.card:hover{box-shadow:0 3px 12px rgba(30,60,120,.1);border-color:#b9cdf5;transform:translateY(-1px)}
+.card .t{font-size:13.5px;font-weight:600;line-height:1.4;color:#1f2937}
+.card:hover .t{color:var(--blue)}
+.card .meta{display:flex;gap:6px;align-items:center;margin-top:7px;flex-wrap:wrap}
+.card .sum{font-size:12px;color:#8a909a;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{font-size:10px;padding:1px 7px;border-radius:4px;font-weight:600;white-space:nowrap}
+.tag-wiki{background:#e7f6ec;color:#1f8a4c}
+.tag-raw{background:#fdf0e2;color:#d97706}
+.tag-concept{background:#e3f0fd;color:#1d6fd0}
+.tag-entity{background:#fde8ee;color:#d6336c}
+.tag-synthesis{background:#f4e9fb;color:#9333ea}
+.tag-paper{background:#e1f4f3;color:#0f766e}
+.date{font-size:11px;color:#a4a9b1}
+.page-title{font-size:24px;margin:4px 0 8px;font-weight:800;line-height:1.35}
+.md{font-size:15px;color:#20242c}
+.md h1{font-size:21px;margin:24px 0 10px;line-height:1.4}
+.md h2{font-size:17px;margin:22px 0 10px;padding-bottom:4px;border-bottom:1px solid #eef0f4;line-height:1.4}
+.md h3{font-size:15px;margin:18px 0 8px}
+.md h4,.md h5{font-size:14px;margin:14px 0 6px}
+.md p{margin:10px 0}
+.md blockquote{border-left:3px solid #3b82f6;padding:6px 14px;margin:12px 0;background:#f6f8fc;color:#4b5563;border-radius:0 6px 6px 0}
+.md ul,.md ol{padding-left:26px;margin:10px 0}
+.md li{margin:4px 0}
+.md table{border-collapse:collapse;width:100%;margin:14px 0;font-size:13px;display:block;overflow-x:auto}
+.md th,.md td{border:1px solid #dde0e6;padding:6px 10px;text-align:left}
+.md th{background:#f4f5f7;font-weight:600}
+.md code{background:#f0f1f4;padding:1px 5px;border-radius:3px;font-size:13px}
+.md pre{background:#f4f5f8;padding:14px;border-radius:8px;overflow-x:auto;font-size:13px;margin:14px 0}
+.md pre code{background:none;padding:0}
+.md a{color:#1d6fd0}
+.md .wl-miss{color:#9aa0a6;border-bottom:1px dashed #c7ccd4;cursor:help}
+.md img{max-width:100%;border-radius:6px;cursor:zoom-in}
+#lb{position:fixed;inset:0;background:rgba(15,18,24,.93);z-index:9999;display:none;overflow:auto;cursor:zoom-out;text-align:center;padding:26px 18px}
+#lb.on{display:block}
+#lb img{max-width:none;width:auto;height:auto;background:#fff;box-shadow:0 10px 44px rgba(0,0,0,.55)}
+#lb em{position:fixed;top:14px;right:18px;font-style:normal;font-size:12.5px;color:#cbd3e0;background:rgba(0,0,0,.45);padding:4px 11px;border-radius:14px}
+.md hr{border:none;border-top:1px solid #e8eaef;margin:18px 0}
+.backrow{display:flex;gap:16px;flex-wrap:wrap;margin-top:30px;padding-top:14px;border-top:1px solid #e6e8ee}
+.backrow a{color:#555;text-decoration:none;font-size:13px}
+.backrow a:hover{color:var(--blue)}
+.no-results{display:none;text-align:center;padding:50px 20px;color:#9aa0a6}
+.empty{color:#9aa0a6;font-size:13px;padding:24px 8px}
+/* 首页一级分类 tab（白马 / 学股 / 疯狂的里海 / 多学科） */
+.casegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+.casegrid .grp{margin-bottom:0;min-width:0;background:#fbf6fe;border:1px solid #e2c9f0;box-shadow:0 1px 2px rgba(120,40,160,.06)}
+.casegrid .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+.casegrid .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+.casegrid .grp-hd .pill{align-self:center}
+@media (max-width:768px){.wrap{padding:12px}.grid{grid-template-columns:1fr}.secstocks{gap:14px}.secgrid,#sec-general,#sec-cases,.casegrid{grid-template-columns:1fr}.md table{display:block}.topbar .crumb{display:none}.tabbar{overflow-x:auto;flex-wrap:nowrap}.tabbtn{padding:7px 12px;font-size:13px}}
+</style></head><body><div class="topbar"><a class="logo" href="../../../../index.html">投研<b>Wiki</b></a><div class="crumb"><a href="../../../../index.html">投研 Wiki</a> › <a href="../index.html">泡泡玛特</a> › <a href="抖音榜单拟合校验.html">泡泡玛特 (09992) — 抖音榜单 × 财报拟合校验</a></div><div class="topnav"><a href="../../../../../report/index.html">📊 Value Line</a></div></div><div class="wrap"><h1 class="page-title">泡泡玛特 (09992) — 抖音榜单 × 财报拟合校验</h1><div class="meta-line"><span class="tag tag-wiki">Wiki</span><span class="date">2026-12-09</span><span style="margin-left:auto;color:#b0b5bd">research/泡泡玛特/业绩</span></div><div class="md" id="md"><h1>中外玩具网抖音榜单 × 泡泡玛特财报 —— 数据拟合校验报告</h1>
+<blockquote>
+<p>结论先行：<strong>这批榜单数据「方向可信、量级不可用」</strong>。作为泡泡玛特抖音渠道的<strong>趋势/竞争地位代理指标合格</strong>，作为<strong>收入量级或增速的量化依据不合格</strong>。
+修订说明：早先称 2026-04 起「上限消失、无法加总」<strong>表述过强</strong>——销售额榜那一列确为「100W+」开口档，但同期销量榜仍有单价与销量档位可反推区间（见第四节），只是四重误差使其仍不能用于精确拟合。
+证据等级：🟢 观测（原文/财报/表格） · 🟡 推算（区间/插值/反推） · 🔴 不可识别</p>
+</blockquote>
+<hr />
+<h2>一、财报侧：中国区抖音渠道收入（🟢 四重确认）</h2>
+<table>
+<thead>
+<tr>
+<th>期间</th>
+<th style="text-align:right">抖音收入（百万元）</th>
+<th style="text-align:right">折亿元</th>
+<th>同比</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2023A</td>
+<td style="text-align:right">283.0</td>
+<td style="text-align:right">2.83</td>
+<td>—</td>
+<td>DB <code>09992.db</code> / 2023 年报</td>
+</tr>
+<tr>
+<td>2024A</td>
+<td style="text-align:right">601.0</td>
+<td style="text-align:right">6.01</td>
+<td>+112%</td>
+<td>DB + 2025 年报重述口径</td>
+</tr>
+<tr>
+<td>2024H1</td>
+<td style="text-align:right">209.0 🟡</td>
+<td style="text-align:right">2.09</td>
+<td>—</td>
+<td>由 25H1 5.611 亿 ÷(1+168.6%) 反推</td>
+</tr>
+<tr>
+<td>2024H2</td>
+<td style="text-align:right">392.0 🟡</td>
+<td style="text-align:right">3.92</td>
+<td>—</td>
+<td>2024A − 2024H1</td>
+</tr>
+<tr>
+<td><strong>2025H1</strong></td>
+<td style="text-align:right"><strong>561.1</strong></td>
+<td style="text-align:right"><strong>5.61</strong></td>
+<td><strong>+168.6%</strong></td>
+<td>2026 中报比较列；中外玩具网 2025-08-19 自家报道「抖音 5.6 亿」</td>
+</tr>
+<tr>
+<td>2025A</td>
+<td style="text-align:right">1590.0</td>
+<td style="text-align:right">15.90</td>
+<td>+164.4%</td>
+<td>2025 年报；光大证券/富途点评「抖音 15.9 亿」</td>
+</tr>
+<tr>
+<td>2025H2</td>
+<td style="text-align:right">1028.9 🟡</td>
+<td style="text-align:right">10.29</td>
+<td>—</td>
+<td>2025A − 2025H1</td>
+</tr>
+<tr>
+<td><strong>2026H1</strong></td>
+<td style="text-align:right"><strong>976.4</strong></td>
+<td style="text-align:right"><strong>9.76</strong></td>
+<td><strong>+74.0%</strong></td>
+<td>2026 中报；wiki <code>运营指标.md</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>四重校验一致</strong>：wiki 页面 = DB <code>revenue_structure.china_online_channel</code> = 光大证券/富途研报 = 中外玩具网自家财报报道，四处数字与同比完全吻合，财报侧无口径争议。</p>
+<p><strong>中国线上渠道时间线</strong>（详见 HTML 图5，按真实披露粒度而非月度插值）：</p>
+<table>
+<thead>
+<tr>
+<th>披露期</th>
+<th style="text-align:right">抽盒机</th>
+<th style="text-align:right">抖音</th>
+<th style="text-align:right">天猫</th>
+<th style="text-align:right">其他线上</th>
+<th style="text-align:right">线上合计</th>
+<th>口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2021A</td>
+<td style="text-align:right">921</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">599</td>
+<td style="text-align:right">341</td>
+<td style="text-align:right">1,861</td>
+<td>年度，抖音未独立披露</td>
+</tr>
+<tr>
+<td>2022A</td>
+<td style="text-align:right">955</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">462</td>
+<td style="text-align:right">413</td>
+<td style="text-align:right">1,830</td>
+<td>年度，抖音未独立披露</td>
+</tr>
+<tr>
+<td>2023A</td>
+<td style="text-align:right">729</td>
+<td style="text-align:right">283</td>
+<td style="text-align:right">322</td>
+<td style="text-align:right">190</td>
+<td style="text-align:right">1,525</td>
+<td>年度，抖音首次独立披露</td>
+</tr>
+<tr>
+<td>2024A</td>
+<td style="text-align:right">1,114</td>
+<td style="text-align:right">601</td>
+<td style="text-align:right">628</td>
+<td style="text-align:right">429</td>
+<td style="text-align:right">2,772</td>
+<td>年度</td>
+</tr>
+<tr>
+<td>2025A</td>
+<td style="text-align:right">3,423</td>
+<td style="text-align:right"><strong>1,590</strong></td>
+<td style="text-align:right">1,785</td>
+<td style="text-align:right">1,724</td>
+<td style="text-align:right">8,522</td>
+<td>年度</td>
+</tr>
+<tr>
+<td>2025H1</td>
+<td style="text-align:right">1,125</td>
+<td style="text-align:right">561</td>
+<td style="text-align:right">658</td>
+<td style="text-align:right">593</td>
+<td style="text-align:right">2,937</td>
+<td>⚠️ 半年，不可与年度柱比高低</td>
+</tr>
+<tr>
+<td>2026H1</td>
+<td style="text-align:right">2,063</td>
+<td style="text-align:right"><strong>976</strong></td>
+<td style="text-align:right">901</td>
+<td style="text-align:right">838</td>
+<td style="text-align:right">4,779</td>
+<td>⚠️ 半年</td>
+</tr>
+<tr>
+<td>2025Q1</td>
+<td style="text-align:right">🔴</td>
+<td style="text-align:right">🔴</td>
+<td style="text-align:right">🔴</td>
+<td style="text-align:right">🔴</td>
+<td style="text-align:right">中国线上同比 <strong>+140%~145%</strong></td>
+<td>2025-04-22 港交所公告🟢，已核原文</td>
+</tr>
+<tr>
+<td>2025Q2</td>
+<td style="text-align:right">29.37 亿(H1合计)</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">H1 线上 +212.2%</td>
+<td>无独立季度公告，中报覆盖 🟢</td>
+</tr>
+<tr>
+<td>2025Q3</td>
+<td style="text-align:right">🔴</td>
+<td style="text-align:right">🔴</td>
+<td style="text-align:right">🔴</td>
+<td style="text-align:right">🔴</td>
+<td style="text-align:right">中国线上同比 <strong>+300%~305%</strong></td>
+<td>2025-10-21 公司公告🟢，历史峰值</td>
+</tr>
+<tr>
+<td>2025Q4</td>
+<td style="text-align:right">55.85 亿(H2倒算)</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">全年 +207.4%</td>
+<td>无独立季度公告；H2=全年−H1 🟡</td>
+</tr>
+<tr>
+<td>2026Q3</td>
+<td style="text-align:right">🔴</td>
+<td style="text-align:right">🔴</td>
+<td style="text-align:right">🔴</td>
+<td style="text-align:right">🔴</td>
+<td style="text-align:right">中国线上同比 <strong>-45%~-50%</strong></td>
+<td>2026-10-27 公司公告🟢，无绝对额</td>
+</tr>
+</tbody>
+</table>
+<p>单位：百万元。年度与半年混排时柱高不可直接比较——2025A 是全年 85.22 亿，2026H1 只是半年 47.79 亿。
+<strong>季度披露节奏</strong>：泡泡玛特只在 4 月、10 月发季度业务状况公告，Q2/Q4 分别由中报/年报替代，故有线上渠道增速的是 <strong>2025Q1 +140%~145%、2025Q3 +300%~305%、2026Q3 -45%~-50%</strong> 三个点（均🟢 港交所公告，已核原文）。2025Q2/Q4 无独立公告，但可从 H1/H2 绝对额倒算渠道规模（H2 = 8,522 − 2,937 = 5,585 百万元 🟡）。所有季度增速都是<strong>中国全部线上渠道合计、非抖音单独</strong>，无子渠道拆分。从 +140→+300→-45 的轨迹，与榜单席位从 2025 年高点回落同步。</p>
+<p><strong>季报补充（🟢，按区域/渠道拆细）</strong>：2026Q3 未经审计业务状况，全部为同比区间、无绝对额：</p>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th style="text-align:right">2026Q3 同比</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>集团整体</td>
+<td style="text-align:right"><strong>-45%~-50%</strong></td>
+<td>对比 2025Q3 历史最高单季</td>
+</tr>
+<tr>
+<td>└ 中国</td>
+<td style="text-align:right">-25%~-30%</td>
+<td>跌幅最小区域</td>
+</tr>
+<tr>
+<td>├ 中国·线下</td>
+<td style="text-align:right">-5%~-10%</td>
+<td>相对韧性</td>
+</tr>
+<tr>
+<td>└ 中国·线上</td>
+<td style="text-align:right"><strong>-45%~-50%</strong></td>
+<td>跌幅是线下的 5~10 倍；<strong>全部线上渠道合计，非抖音单独</strong></td>
+</tr>
+<tr>
+<td>└ 亚太</td>
+<td style="text-align:right">-65%~-70%</td>
+<td></td>
+</tr>
+<tr>
+<td>└ 美洲</td>
+<td style="text-align:right">-70%~-75%</td>
+<td>跌幅最深</td>
+</tr>
+<tr>
+<td>└ 欧洲及其他</td>
+<td style="text-align:right">-50%~-55%</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>管理层原话「平台电商流量侧部分承压」「抖音在线拆盒逆势双位数增长」。对比 2025Q3 中国线上 <strong>+300%~305%</strong>（超高基数）。🔴 <strong>季报不披露抖音单渠道数、收入绝对额、7/8/9 月度拆分</strong>；高盛「2026-09 天猫+抖音合计 -44%」只能作旁证，不能等同中国线上 -45%~-50%。</p>
+<hr />
+<h2>二、榜单侧：泡泡玛特逐月 TOP10（🟢 读图 + 正文交叉校验）</h2>
+<table>
+<thead>
+<tr>
+<th>期号</th>
+<th style="text-align:right">读图席位(销售额/销量)</th>
+<th>正文自述席位</th>
+<th style="text-align:right">档位下限合计(万元)</th>
+<th style="text-align:right">上限合计</th>
+<th style="text-align:right">中值</th>
+<th style="text-align:right">开口档</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2024-10</td>
+<td style="text-align:right">12 / 12</td>
+<td>12</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>2024-11</td>
+<td style="text-align:right">14 / 14</td>
+<td>14</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>2024-12</td>
+<td style="text-align:right">12 / 8</td>
+<td>12</td>
+<td style="text-align:right">10895</td>
+<td style="text-align:right">10895</td>
+<td style="text-align:right">10895</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>2025-01</td>
+<td style="text-align:right">8 / 3</td>
+<td>—</td>
+<td style="text-align:right">6167</td>
+<td style="text-align:right">6167</td>
+<td style="text-align:right">6167</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>2025-03</td>
+<td style="text-align:right">9 / 0</td>
+<td>9</td>
+<td style="text-align:right">5250</td>
+<td style="text-align:right">8750</td>
+<td style="text-align:right">7000</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>2025-04</td>
+<td style="text-align:right">9 / 6</td>
+<td>9</td>
+<td style="text-align:right">5000</td>
+<td style="text-align:right">11001</td>
+<td style="text-align:right">8000</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>2025-05</td>
+<td style="text-align:right">6 / 4</td>
+<td>6</td>
+<td style="text-align:right">5000</td>
+<td style="text-align:right">8750</td>
+<td style="text-align:right">6875</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>2025-06</td>
+<td style="text-align:right">8 / 7</td>
+<td>—</td>
+<td style="text-align:right">10250</td>
+<td style="text-align:right">24250</td>
+<td style="text-align:right">17250</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>2025-07</td>
+<td style="text-align:right">5 / 3</td>
+<td>5</td>
+<td style="text-align:right">4500</td>
+<td style="text-align:right">14250</td>
+<td style="text-align:right">9375</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>2025-08</td>
+<td style="text-align:right">8 / 6</td>
+<td>—</td>
+<td style="text-align:right">6500</td>
+<td style="text-align:right">14750</td>
+<td style="text-align:right">10625</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>2025-09</td>
+<td style="text-align:right">9 / 6</td>
+<td>—</td>
+<td style="text-align:right">13500</td>
+<td style="text-align:right">32000</td>
+<td style="text-align:right">22750</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>2025-11</td>
+<td style="text-align:right">4 / 6</td>
+<td>—</td>
+<td style="text-align:right">3000</td>
+<td style="text-align:right">6500</td>
+<td style="text-align:right">4750</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>2025-12</td>
+<td style="text-align:right">4 / 2</td>
+<td>—</td>
+<td style="text-align:right">2000</td>
+<td style="text-align:right">3000</td>
+<td style="text-align:right">2500</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>2026-01</td>
+<td style="text-align:right">8 / 6</td>
+<td>—</td>
+<td style="text-align:right">8500</td>
+<td style="text-align:right">17750</td>
+<td style="text-align:right">13125</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>2026-02</td>
+<td style="text-align:right">8 / 8</td>
+<td>—</td>
+<td style="text-align:right">5250</td>
+<td style="text-align:right">11000</td>
+<td style="text-align:right">8125</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>2026-03</td>
+<td style="text-align:right">8 / 7</td>
+<td>15</td>
+<td style="text-align:right">4500</td>
+<td style="text-align:right">6500</td>
+<td style="text-align:right">5500</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>2026-04</td>
+<td style="text-align:right">8 / 7</td>
+<td>—</td>
+<td style="text-align:right">800</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>2026-05</td>
+<td style="text-align:right">7 / 5</td>
+<td>—</td>
+<td style="text-align:right">700</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">7</td>
+</tr>
+<tr>
+<td>2026-06</td>
+<td style="text-align:right">5 / 5</td>
+<td>—</td>
+<td style="text-align:right">500</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>2026-07</td>
+<td style="text-align:right">5 / 4</td>
+<td>—</td>
+<td style="text-align:right">500</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>2026-08</td>
+<td style="text-align:right">4 / 6</td>
+<td>4</td>
+<td style="text-align:right">400</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>2026-09</td>
+<td style="text-align:right">5 / 3</td>
+<td>—</td>
+<td style="text-align:right">500</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>2026-10</td>
+<td style="text-align:right">6 / 5</td>
+<td>—</td>
+<td style="text-align:right">600</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读图与正文互相印证（🟢）</strong>：</p>
+<ul>
+<li>2025-07 读图 5 席 ↔ 正文「共占据5个席位」；销量榜 3 席 ↔ 正文「泡泡玛特、宝可梦分别占据3个席位」</li>
+<li>2025-04 读图 9 席 ↔ 正文「泡泡玛特独占9个席位」（表内 9 行 POP MART + 1 行宝可梦）</li>
+<li>2026-08 读图 4 席 ↔ 正文「泡泡玛特上榜产品跌至4款」</li>
+<li>2024-10 正文「独占12个席位」（TOP20 榜）、2024-12「共有12款」、2025-03「9款」、2025-05「下降至6个」</li>
+</ul>
+<p>→ <strong>榜单内部自洽，读图数据可靠，不存在抽取错误。</strong></p>
+<h3>🔴 四处口径变化 + 一处同名异表陷阱（必须分段，跨期直接比较会得出错误结论）</h3>
+<ol>
+<li><strong>2024-10/11/12 是 TOP20 榜</strong>（含传统玩具），2025-01 起改 TOP10。官方原话：
+<blockquote>
+<p>（自2025年1月榜单起，中外玩具网调整统计标准，每月以销售额、销量分别统计传统玩具、潮流玩具热销榜前10名；会剔除信息不明确的产品，同时将相同或相关联店铺不同链接销售的同一个产品的销售数据叠加统计。）</p>
+</blockquote>
+</li>
+<li><strong>2025-11 起榜单只统计潮玩</strong>，不再并列传统玩具/童车，头部集中度不可与前期直接比。</li>
+<li><strong>2026-04 起销售额档位从闭区间（1000w~2500w）退化为开口档「100W+」</strong>，且是<strong>整张表 10 行全部标 100W+</strong>（已核 2026-08 <code>01.webp</code> 原图），非泡泡玛特单独变化。此后销售额列只剩「≥100 万元」的门槛信息，<strong>单看这一列上限消失、无法加总</strong>。⚠️ <strong>但这不等于「没有销售额」</strong>：同期销量榜（<code>02.webp</code>）仍完整给出零售价与销量档位，可反推区间（见第四节）——早先「上限消失、无法加总」的表述过强，已修正。</li>
+</ol>
+<p><strong>另外两处易被忽略的差异</strong>：</p>
+<ol start="4">
+<li><strong>2024 年的表是精确数值，不是档位</strong>：2024-10/11 只有销量 TOP20（券后价 + 销量件数 + 首要销售渠道，<strong>根本没有销售额列</strong>）；2024-12 起销售额列给的是<strong>精确到 0.1 万元的数值</strong>（如 MEGA SPACE MOLLY 1000% 史迪奇 1833.7 万元）并带「同比变化」列；2025-01 沿用精确值（如心悦大号手办 985.4 万元）。<strong>2025-03 之后才全面改成区间档位</strong>。</li>
+<li><strong>2025-03 同期并存两张潮玩销售额榜</strong>：<code>03.jpg</code> 是<strong>当月榜（25.03）</strong>、区间档位、泡泡玛特 9 席；<code>09.jpg</code> 是<strong>一季度累计总榜（25.01-03）</strong>、混用「1亿+」开口档。正文「泡泡玛特共有9款产品上榜」对应的是当月榜。<strong>若误取累计总榜，金额会被高估约 6 倍</strong>。本报告统一采用当月榜 <code>03.jpg</code>。</li>
+</ol>
+<p>→ 合计 <strong>4 处口径变化 + 1 处同名异表陷阱</strong>。若把 2024-12 的 1.09 亿、2025-09 的 2.28 亿中值、2026-08 的「≥400 万」直接连成一条曲线，会得出完全错误的结论。</p>
+<hr />
+<h2>三、量级对照（🟡 证伪检验，不是拟合）</h2>
+<p><strong>这一节只做一件事：排除硬矛盾。</strong> 口径关系：
+<strong>榜单 = TOP10 单品销售额档位（第三方监测、按链接叠加）</strong>；<strong>财报 = 抖音全渠道全部商品确认收入</strong>（含退货/预售尾款/未进 TOP10 的长尾）。前者是后者的真子集，因此「榜单加总 / 财报收入」必然 &lt;100%；若 &gt;100% 即为数据硬矛盾。</p>
+<p>⚠️ <strong>不要把下面的比值叫「拟合度」</strong>：财报只披露半年/全年数，<strong>没有月度抖音收入</strong>，表中「按月折算」是把半年收入均匀摊到月份数的 🟡 插值，不是观测值；两条序列分子也不同（TOP10 单品 GMV vs 全渠道确认收入）。所以这个比值<strong>只能证伪（有没有荒谬到超过 100%），不能证实（不能说明拟合得多好）</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>期间</th>
+<th style="text-align:right">有效月数(有闭区间)</th>
+<th style="text-align:right">财报抖音按月折算(万元) 🟡</th>
+<th style="text-align:right">榜单下限合计</th>
+<th style="text-align:right">榜单上限合计</th>
+<th style="text-align:right">比值区间</th>
+<th>证伪结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025H2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">34297</td>
+<td style="text-align:right">5000</td>
+<td style="text-align:right">9500</td>
+<td style="text-align:right">15%~28%</td>
+<td>✅ 未超 100%，无硬矛盾</td>
+</tr>
+<tr>
+<td>2026H1</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">48820</td>
+<td style="text-align:right">18250</td>
+<td style="text-align:right">35250</td>
+<td style="text-align:right">37%~72%</td>
+<td>✅ 未超 100%，无硬矛盾</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：</p>
+<ul>
+<li>2025H2（11、12 月）榜单泡泡玛特 TOP10 加总 5,000~9,500 万元，财报按月折算 34,297 万元 → 15%~28%。</li>
+<li>2026H1（1、2、3 月）加总 18,250~35,250 万元，财报按月折算 48,820 万元 → 37%~72%。</li>
+<li>两期都未超过 100%，<strong>只能说明数据不荒谬</strong>；比值区间宽达 2 倍以上，既不能反推收入，也不能当作「拟合得好」的证据。</li>
+</ul>
+<p><strong>财报月度线为何不画</strong>：泡泡玛特只披露半年/全年渠道收入与季度增速区间，不存在月度抖音数据。把半年收入均匀摊成月度折线会制造一条看似基准、实为插值的假线——图表已改为把财报用表格对照，并只标事件时点。</p>
+<hr />
+<h2>四、2025-04 起：用销量榜反推销售额（🟡 推算）</h2>
+<p>销售额榜在 2026-04 后全是「100W+」，但<strong>同期销量榜始终保留了「零售价(元) + 销量(件/套)档位」</strong>，两者相乘即可重建销售额区间。时间线从 <strong>2025-04</strong> 起共 18 期——此期销量列才统一为「10w~25w」档位，<strong>2025 年 1-3 月数据本身是有的</strong>（见第二节），只是不进反推图：2025-01 销量列是「万件/套」精确数值（表头明确，如 9.3 万件）且该期已有精确销售额、无需反推；2025-02 中外玩具网未发布榜单；2025-03 只发销售额榜、未发销量榜；2024 年销量单位是「件」（如 15540 件）而非万件。以 2026-08 人工核对的 4 款为例：</p>
+<table>
+<thead>
+<tr>
+<th>销售额榜</th>
+<th>商品</th>
+<th style="text-align:right">零售价</th>
+<th>销量档位</th>
+<th style="text-align:right">反推销售额</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#1</td>
+<td>CRYBABY Vacation Mode On 挂件</td>
+<td style="text-align:right">129 元</td>
+<td>5W~10W</td>
+<td style="text-align:right">645~1,290 万元</td>
+</tr>
+<tr>
+<td>#3</td>
+<td>DIMOO WORLD×PIXAR 挂件盲盒</td>
+<td style="text-align:right">129 元</td>
+<td>2.5W~5W</td>
+<td style="text-align:right">322~645 万元</td>
+</tr>
+<tr>
+<td>#5</td>
+<td>POP欧气赏 1+1盲盒组合</td>
+<td style="text-align:right">99 元</td>
+<td>2.5W~5W</td>
+<td style="text-align:right">248~495 万元</td>
+</tr>
+<tr>
+<td>#8</td>
+<td>星星人怦然星动挂件盲盒</td>
+<td style="text-align:right">89 元</td>
+<td>2.5W~5W</td>
+<td style="text-align:right">222~445 万元</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td></td>
+<td style="text-align:right"></td>
+<td></td>
+<td style="text-align:right"><strong>1,438~2,875 万元</strong></td>
+</tr>
+</tbody>
+</table>
+<p>对照：销售额榜 4 行「100W+」只能告诉我们 <strong>≥400 万元</strong>。反推把信息量提升了一个量级。</p>
+<p><strong>全期结果</strong>（仅保留「零售价一致 + 商品名相似度 ≥0.62」的高置信同款）：</p>
+<table>
+<thead>
+<tr>
+<th>期号</th>
+<th style="text-align:right">销售额榜行数</th>
+<th style="text-align:right">高置信匹配</th>
+<th style="text-align:right">闭区间部分(万元)</th>
+<th style="text-align:right">开口档部分(万元，仅知≥)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-04</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">4,530~11,040</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>2025-05</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2,235~4,942</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>2025-06</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">7,530~16,350</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>2025-07</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2,280~11,400</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>2025-08</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">3,312~7,765</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>2025-09</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">8,515~22,525</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>2025-11</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2,378~4,158</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>2025-12</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">645~968</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>2026-01</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6,640~16,600</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>2026-02</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">6,500~14,320</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>2026-03</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">3,075~4,612</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>2026-04</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">1,880~3,760</td>
+<td style="text-align:right">1,290（1 行 10W+）</td>
+</tr>
+<tr>
+<td>2026-05</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">642~1,285</td>
+<td style="text-align:right">2,080（2 行 10W+）</td>
+</tr>
+<tr>
+<td>2026-06</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">1,882~3,765</td>
+<td style="text-align:right">1,290（1 行 10W+）</td>
+</tr>
+<tr>
+<td>2026-07</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1,685~3,370</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>2026-08</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">1,438~2,875</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>2026-09</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1,312~2,625</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>2026-10</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">🔴 无闭区间</td>
+<td style="text-align:right">3,270（3 行均 10W+）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>三期异常值复核（🟢 回原图逐行核对，抽取无误）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>期号</th>
+<th>复核结果</th>
+<th>为什么反推柱短/全橙</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-11</td>
+<td>销售额榜 4 款、销量榜 6 款，与原图逐行一致</td>
+<td>销售额榜的「前方高能」未进销量榜，仅 3 款同款可匹配 → 反推 2,378~4,158 万</td>
+</tr>
+<tr>
+<td>2025-12</td>
+<td>销售额榜 4 款、销量榜 2 款，与原图逐行一致</td>
+<td>两榜只有 Hirnon 公路日志 1 款重合 → 反推仅 645~968 万</td>
+</tr>
+<tr>
+<td>2026-10</td>
+<td>销量榜第 1/2 名（好好生活 69 元、喵变喵 129 元）原图确为「10W+」</td>
+<td>匹配的 3 款销量全是 10W+ 开口档 → 闭区间为 0，只能给 ≥3,270 万保底，<strong>整柱橙色</strong></td>
+</tr>
+</tbody>
+</table>
+<p>→ <strong>「柱短」和「全橙」都不代表销售差</strong>：前者是两榜商品不重合导致可匹配样本少，后者是销量档位只有下限没有上限。图上已加说明，明细表增加「同款匹配数」列。</p>
+<p><strong>四重误差，决定了它只能判量级、不能做拟合</strong>：</p>
+<ol>
+<li>零售价是<strong>标价</strong>（含「XX起」、券后价、整盒/单盒规格差），不等于成交均价；</li>
+<li>销量档位本身是宽区间（2.5W~5W 跨 2 倍），还有 <code>10W+</code> 开口档（2026-10 三行全是，故只能给下限）；</li>
+<li>两张榜商品<strong>不一一对应</strong>——高价大娃（499/599/1299 元）通常进不了销量 TOP10，只能反推「同时在两榜出现」的商品，会系统性低估；</li>
+<li>反推仍是 GMV 监测口径，与财报确认收入（含退款、预售尾款）不同。</li>
+</ol>
+<p>→ <strong>结论修正</strong>：第 3 条口径断点应读作「销售额榜那一列上限消失，但可用同期销量榜重建区间」；早先写的「上限消失、无法加总」下得过重。总结论「量级不可用」不变，但理由从「没有数」改为「数是 🟡 推算且误差大」。</p>
+<hr />
+<h2>五、趋势拟合（🟢 方向一致，三重佐证）</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>财报/季报</th>
+<th>榜单</th>
+<th>是否一致</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2024→2025 抖音放量</td>
+<td>6.01 亿 → 15.90 亿（+164.4%）</td>
+<td>泡泡玛特 2024 年霸榜（10/12 月 12 席），2025 上半年仍 9 席但开始回落</td>
+<td>✅ 高热度期一致</td>
+</tr>
+<tr>
+<td>2025H1 高增长</td>
+<td>+168.6%</td>
+<td>1–5 月席位 8/9/9/9→6，头部档位多在 1000w~2500w</td>
+<td>✅ 方向一致（榜单已先行走弱）</td>
+</tr>
+<tr>
+<td>2025H2 见顶</td>
+<td>2025Q3 中国线上 +300%~305%（历史峰值）</td>
+<td>7 月 5 席、8 月转为「上榜最多但多为旧款」</td>
+<td>✅ 峰值后动能衰减一致</td>
+</tr>
+<tr>
+<td>2026H1 仍正增长</td>
+<td>抖音 +74.0%</td>
+<td>1–3 月 8/8/8 席、档位 2500w~5000w 逐月下移</td>
+<td>✅ 绝对值仍高、边际走弱一致</td>
+</tr>
+<tr>
+<td><strong>2026Q3 断崖</strong></td>
+<td>中国线上 <strong>-45%~-50%</strong></td>
+<td>7/8/9 月席位 5/4/5，8 月正文「上榜产品跌至4款，无新品」</td>
+<td>✅ <strong>同步下行</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>外部第三方佐证（🟢）</strong>：高盛渠道跟踪 2026-09 天猫+抖音合计同比 <strong>-44%</strong>、Q3 整体线上约 -30%；财经媒体（中国经济新闻网/钛媒体/中国企业家/南方+）均复述「线上 -45%~-50%、线下 -5%~-10%」的剪刀差，并归因于 2025Q3 投机性需求（LABUBU 二手溢价、抽盒机、黄牛囤货）退潮。这与榜单显示的「泡泡玛特头部单品席位与档位同步收缩」在同一个时间点、同一个方向上吻合。</p>
+<hr />
+<h2>六、准确性判定</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>判定</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>泡泡玛特在抖音潮玩赛道的<strong>相对地位/席位趋势</strong></td>
+<td>✅ <strong>可用</strong></td>
+<td>读图与正文自述逐期互证；榜单为全品类同口径监测，席位是可比计数</td>
+</tr>
+<tr>
+<td><strong>方向/拐点</strong>判断（何时转弱）</td>
+<td>✅ <strong>可用</strong></td>
+<td>2026Q3 与财报/季报/高盛三方可交叉验证，拐点同步</td>
+</tr>
+<tr>
+<td><strong>收入量级/增速</strong>的量化依据</td>
+<td>❌ <strong>不可用</strong></td>
+<td>档位是宽区间（1000w~2500w 跨 2.5 倍）；2025-04 起可用销量×单价反推（🟡，四重误差）；且口径为 TOP10 单品 ≠ 渠道总收入</td>
+</tr>
+<tr>
+<td><strong>跨期直接比较</strong>（尤其跨 2025-01 / 2025-11 / 2026-04）</td>
+<td>❌ <strong>不可用</strong></td>
+<td>4 处口径变化：无销售额列→精确值→区间档→开口档、TOP20→TOP10、含传统玩具→只含潮玩；另有同期两表陷阱</td>
+</tr>
+<tr>
+<td>单品<strong>绝对销售额</strong></td>
+<td>🔴 <strong>不可识别</strong></td>
+<td>只有档位，无点估计；且「关联店铺叠加」与财报确认口径不同</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话</strong>：这批榜单适合回答「泡泡玛特在抖音潮玩榜还有没有统治力、什么时候开始松动」，不适合回答「泡泡玛特抖音这个月卖了多少钱」。后者只能用中报/年报的渠道收入。</p>
+<hr />
+<h2>七、数据源清单</h2>
+<ul>
+<li>财报：<code>research-wiki/research/消费/泡泡玛特/运营指标.md</code>、<code>data/db/09992.db</code>、<code>research-wiki/raw/research/消费/泡泡玛特/2026-10-27-第三季度业绩说明会完整逐字稿.md</code></li>
+<li>外部：光大证券《泡泡玛特2025年业绩点评》(2026-03-26)、富途/新浪财经转载、中外玩具网《泡泡玛特上半年营收139亿，净赚47亿！》(2025-08-19)、高盛渠道跟踪(2026-10)、中国经济新闻网/钛媒体/中国企业家/南方+ 2026Q3 报道</li>
+<li>榜单：<code>data/潮玩/ctoy-douyin-top10/</code>（23 期正文 + 209 张图片）、<code>extracted_2024_2025.json</code>（2024-10~2025-09 共 11 期读图）、<code>extracted_2025_2026.json</code>（2025-11~2026-10 共 12 期读图）</li>
+<li><strong>两轮独立读图交叉校验</strong>：主代理与子代理分别读图，席位数与档位逐期比对；分歧处回原图放大复核（如 2024-12 第2名销售额确认为 <strong>1246.4 万元</strong>，2024-11 席位确认为 <strong>14</strong>，2025-03 采用当月榜 <code>03.jpg</code> 而非一季度累计榜 <code>09.jpg</code>）。</li>
+<li>计算底稿：<code>scripts/analyze_ctoy_fit_final.py</code>、<code>scripts/build_ctoy_fit_chart.py</code>；可视化 <code>泡泡玛特抖音榜单拟合.html</code>（ECharts 已内联，离线可看）</li>
+</ul>
+</div><div class="backrow"><a href="../index.html#dir=%E4%B8%9A%E7%BB%A9">← 返回 业绩</a><a href="../index.html">目录</a><a href="../../../../index.html">首页</a><a href="../../../../research/消费/泡泡玛特/业绩/抖音榜单拟合校验.md" style="margin-left:auto">原文文件 ↗</a></div></div></body></html>

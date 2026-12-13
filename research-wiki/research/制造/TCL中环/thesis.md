@@ -8,7 +8,7 @@ sources:
   - raw/research/TCL中环/2025-10-29-国金证券-亏损显著收窄反内卷带动盈利能力修复.md
   - raw/research/TCL中环/2025-08-26-民生证券-成本与运营持续优化组件业务亏损收窄.md
   - data/db/002129.db
-  - report/TCL中环/002129.html
+  - report/TCL中环/reading.html
 ---
 
 # TCL中环 (002129) — 投资 Thesis
@@ -17,7 +17,7 @@ sources:
 
 TCL中环是全球光伏硅片龙头 + 国内最大半导体硅片供应商，正从纯光伏周期股向"光伏+半导体"双轮驱动转型。当前处于光伏周期底部，PB=1x 附近提供安全边际，半导体业务（+21.8% 增长）是核心催化剂。
 
-（来源：`report/TCL中环/002129.html`、`scripts/002129/business_commentary.py`）
+（来源：`report/TCL中环/reading.html`、`scripts/002129/business_commentary.py`）
 
 ---
 
@@ -44,7 +44,7 @@ TCL中环是全球光伏硅片龙头 + 国内最大半导体硅片供应商，�
 ## 二、护城河（Moat）
 
 ### 护城河 1：光伏硅片全球市占率第一
-- 市占率 23.5%（来源：`report/TCL中环/002129.html` 段3）
+- 市占率 23.5%（来源：`report/TCL中环/reading.html` 段3）
 - 210mm G12 大尺寸硅片出货同比 +40.8%，技术代差领先
 - 即使行业深度亏损，市占率未被侵蚀，说明成本优势难以复制
 
@@ -81,7 +81,7 @@ TCL中环是全球光伏硅片龙头 + 国内最大半导体硅片供应商，�
 | 海外政策风险 | 🟡 中 | 沙特 10GW 项目、美国光伏关税、贸易摩擦 |
 | 下游需求不及预期 | 🟡 中 | 光伏装机增速放缓、电网消纳瓶颈 |
 
-（来源：`report/TCL中环/002129.html` 段3、资本结构部分；`raw/research/TCL中环/2026-04-02-国联民生证券-2025年报点评.md` 第五节）
+（来源：`report/TCL中环/reading.html` 段3、资本结构部分；`raw/research/TCL中环/2026-04-02-国联民生证券-2025年报点评.md` 第五节）
 
 ---
 
@@ -93,7 +93,7 @@ TCL中环是全球光伏硅片龙头 + 国内最大半导体硅片供应商，�
 4. **BC 技术变现** → Maxeon 专利授权费 + 一道新能源整合
 5. **2027 年扭亏预期** → 券商预计 2027 年归母净利 24.57 亿，PE=15x
 
-（来源：`report/TCL中环/002129.html` 段5、`raw/research/TCL中环/2026-04-02-国联民生证券-2025年报点评.md` 第四节）
+（来源：`report/TCL中环/reading.html` 段5、`raw/research/TCL中环/2026-04-02-国联民生证券-2025年报点评.md` 第四节）
 
 ---
 
@@ -103,7 +103,7 @@ TCL中环是全球光伏硅片龙头 + 国内最大半导体硅片供应商，�
 - **分部估值**：半导体业务 300-400 亿 + 光伏业务按净资产 → 当前市值 415 亿或已反映悲观预期
 - **核心信号**：光伏硅片毛利率修复进度 + 半导体营收增速
 
-（来源：`report/TCL中环/002129.html` 段4、`report/TCL中环/TCL中环.html`）
+（来源：`report/TCL中环/reading.html` 段4、`report/TCL中环/VL.html`）
 
 ---
 
@@ -173,7 +173,7 @@ TCL中环是全球光伏硅片龙头 + 国内最大半导体硅片供应商，�
 
 - [[制造/TCL中环/overview]] — 数据目录（产品结构速查、DB 表结构）
 - [[制造/TCL中环/industry-chain]] — 产业链全景
-- [[../report/TCL中环/002129.html]] — VL 阅读报告
+- [[../report/TCL中环/reading.html]] — VL 阅读报告
 [[research/log.md]] · [[research/index.md]]
 [[research/周期/安琪酵母/industry-chain.md]] · [[research/articles/synthesis/popmart-historical-cycle-defense.md]]
 [[research/制造/TCL中环/operating-metrics.md]] · [[research/articles/synthesis/京东方激励机制-置身事内框架分析.md]]

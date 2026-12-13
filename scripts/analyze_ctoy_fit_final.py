@@ -6,12 +6,14 @@
   B 榜单表格读图（extracted_2025_2026.json，12 期精确档位）
   C 榜单正文自述席位数（23 期全覆盖，独立校验 B）
   D 外部第三方（高盛渠道跟踪 / 财经媒体 / 中外玩具网自家财报报道）
-输出：raw/research/ctoy-douyin-top10/拟合校验报告.md
+输出：research-wiki/research/消费/泡泡玛特/业绩/抖音榜单拟合校验.md
 """
 import os, re, json
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                    'raw', 'research', 'ctoy-douyin-top10')
+                    'data', '潮玩', 'ctoy-douyin-top10')
+REPORT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                      'research-wiki', 'research', '消费', '泡泡玛特', '业绩', '抖音榜单拟合校验.md')
 
 # A. 财报侧（百万元）
 FIN = {
@@ -99,6 +101,17 @@ def main():
 
     O = []
     W = O.append
+    W('---')
+    W('topic: 泡泡玛特 (09992) — 抖音榜单 × 财报拟合校验')
+    W('category: 投研-数据分析')
+    W('created: 2026-12-09')
+    W('updated: 2026-12-13')
+    W('sources:')
+    W('  - https://www.ctoy.com.cn/n/d47077.html (中外玩具网 2026-10 抖音潮玩热销榜 TOP10)')
+    W('  - data/潮玩/ctoy-douyin-top10/ (23 期榜单正文 + 209 张图片 + 两份读图 JSON)')
+    W('  - data/db/09992.db (income 表 / revenue_structure 表)')
+    W('---')
+    W('')
     W('# 中外玩具网抖音榜单 × 泡泡玛特财报 —— 数据拟合校验报告')
     W('')
     W('> 结论先行：**这批榜单数据「方向可信、量级不可用」**。作为泡泡玛特抖音渠道的**趋势/竞争地位代理指标合格**，'
@@ -363,18 +376,17 @@ def main():
     W('- 外部：光大证券《泡泡玛特2025年业绩点评》(2026-03-26)、富途/新浪财经转载、'
       '中外玩具网《泡泡玛特上半年营收139亿，净赚47亿！》(2025-08-19)、'
       '高盛渠道跟踪(2026-10)、中国经济新闻网/钛媒体/中国企业家/南方+ 2026Q3 报道')
-    W('- 榜单：`raw/research/ctoy-douyin-top10/`（23 期正文 + 209 张图片）、'
+    W('- 榜单：`data/潮玩/ctoy-douyin-top10/`（23 期正文 + 209 张图片）、'
       '`extracted_2024_2025.json`（2024-10~2025-09 共 11 期读图）、'
       '`extracted_2025_2026.json`（2025-11~2026-10 共 12 期读图）')
     W('- **两轮独立读图交叉校验**：主代理与子代理分别读图，席位数与档位逐期比对；'
       '分歧处回原图放大复核（如 2024-12 第2名销售额确认为 **1246.4 万元**，'
       '2024-11 席位确认为 **14**，2025-03 采用当月榜 `03.jpg` 而非一季度累计榜 `09.jpg`）。')
     W('- 计算底稿：`scripts/analyze_ctoy_fit_final.py`、`scripts/build_ctoy_fit_chart.py`；'
-      '可视化 `泡泡玛特抖音榜单拟合.html`（ECharts 已内联，离线可看）')
+      '可视化 `report/泡泡玛特/analysis/泡泡玛特抖音榜单拟合.html`（ECharts 已内联，离线可看）')
     W('')
-    p = os.path.join(ROOT, '拟合校验报告.md')
-    open(p, 'w', encoding='utf-8').write('\n'.join(O) + '\n')
-    print('WROTE', p)
+    open(REPORT, 'w', encoding='utf-8').write('\n'.join(O) + '\n')
+    print('WROTE', REPORT)
     print('期数', len(rows), '可读图', sum(1 for r in rows if r['hi'] is not None))
 
 
