@@ -40,6 +40,10 @@ scripts/out/tmp_*
 # 年报/中报 PDF 全文导出（pdfplumber → txt，可随时由 data/pdfs 重新生成，体积大不入库）
 scripts/out/zpg_*.txt
 
+# 统一临时目录：不需要上传的中间产物（PDF/音频/ASR 稿/下载缓存等）一律扔 data/tmp/，
+# 本地保留、不进版本库。成果应沉淀到 research-wiki/ 或 data/pdfs/ 后再入库。
+data/tmp/
+
 # 调研临时工作台（data/tmp_<code>/）整体不入版本库：临时脚本/图表/中间数据都是过程留痕，
 # 成果应沉淀到 research-wiki/。本地文件保留，仅不跟踪。
 data/tmp_*/

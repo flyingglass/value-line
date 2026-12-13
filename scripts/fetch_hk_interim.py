@@ -2,10 +2,10 @@
 """fetch_hk_interim.py — 批量下载港股「中报」PDF 到独立目录
 
 用途：按给定港股代码清单，从 HKEXnews 抓最新的中期報告（中报）全文 PDF，
-      落到 data/AI软件/<code>/ 下，逐份校验并留 provenance 清单。
+      落到 data/tmp/AI软件/<code>/ 下，逐份校验并留 provenance 清单。
 
 注：不放 data/pdfs/ —— 该目录是 VL 流水线的年报/中报仓库（按 <code>/ 存），
-    本脚本产出属于「投研候选池的原始资料」，与 data/广州/ 同类，单独建目录。
+    本脚本产出属于「投研候选池的原始资料」，与 data/tmp/广州/ 同类（临时数据、不入库）。
 
 数据源：HKEXnews（港交所披露易，与 scripts/pdf_downloader.py 同源）
   · activestock_sehk_c.json / inactivestock_sehk_c.json   代码 → stockId
@@ -16,9 +16,9 @@
   .venv\\Scripts\\python scripts\\fetch_hk_interim.py --all-periods # 抓全部历史中报
   .venv\\Scripts\\python scripts\\fetch_hk_interim.py --dump 03317  # 只看某代码的中报条目标题
 
-输出（与 data/广州/ 同构：平铺 + 单一清单，不建代码子目录）：
-  data/AI软件/<code>_<名称>_<年>中报.pdf
-  data/AI软件/_manifest.json   每份记录 file/year/title/url/date + valid/check
+输出（与 data/tmp/广州/ 同构：平铺 + 单一清单，不建代码子目录）：
+  data/tmp/AI软件/<code>_<名称>_<年>中报.pdf
+  data/tmp/AI软件/_manifest.json   每份记录 file/year/title/url/date + valid/check
                               （沿用 pdf_downloader 校验，校验结果并入清单后删除
                                 .validation.json，保持目录只有 pdf + 清单）
 """
@@ -35,7 +35,7 @@ sys.path.insert(0, _HERE)
 from pdf_downloader import PDFValidator, _download_and_validate  # noqa: E402
 
 ROOT = os.path.dirname(_HERE)
-OUT_ROOT = os.path.join(ROOT, "data", "AI软件")
+OUT_ROOT = os.path.join(ROOT, "data", "tmp", "AI软件")
 
 HKEX_LIST_URLS = [
     "https://www1.hkexnews.hk/ncms/script/eds/activestock_sehk_c.json",

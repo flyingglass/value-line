@@ -329,7 +329,7 @@ updated: 2026-09-28
 
 ### 三·补 原文点名 7 家的中报（2026-09-24 已全部下载）
 
-目录：`data/AI软件/`，清单 `_manifest.json`（逐份记录 HKEXnews 原始 URL，可回溯；下载脚本 `scripts/fetch_hk_interim.py --codes …`）。
+目录：`data/tmp/AI软件/`，清单 `_manifest.json`（逐份记录 HKEXnews 原始 URL，可回溯；下载脚本 `scripts/fetch_hk_interim.py --codes …`）。
 
 | 代码 | 名称 | 文件 | 年报标题 | 披露日 | 页数 | 港股通可买 |
 |---|---|---|---|---|---|---|

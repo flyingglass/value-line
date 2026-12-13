@@ -11,7 +11,7 @@
 import os, re, json, difflib
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                    'data', '潮玩', 'ctoy-douyin-top10')
+                    'data', 'tmp', '潮玩', 'ctoy-douyin-top10')
 
 
 def norm(s):

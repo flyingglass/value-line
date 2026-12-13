@@ -125,7 +125,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC
 </blockquote>
 <h2>一、归类依据（只列库内有出处的事实）</h2>
 <ul>
-<li><strong>同属电商 SaaS</strong>：光云科技 2026 中报原文「公司是服务于电商商家的SaaS企业，核心业务是基于电商业务场景为电商商家提供SaaS服务及增值服务」（来源：<code>data/AI软件/688365_光云科技_2026中报.pdf</code> p11、p12）；聚水潭 2025 年报管理层讨论与分析原文「本集團的收入來自(i)為電商企業提供SaaS服務；(ii)銷售人員為其他公司的產品提供營銷服務所收取的佣金；(iii)銷售產品，包括一系列電商配套設備」（来源：<code>data/db/06687.db</code> meta 表 <code>mda_text</code>，2025 年报 MDA 原文摘录）。</li>
+<li><strong>同属电商 SaaS</strong>：光云科技 2026 中报原文「公司是服务于电商商家的SaaS企业，核心业务是基于电商业务场景为电商商家提供SaaS服务及增值服务」（来源：<code>data/tmp/AI软件/688365_光云科技_2026中报.pdf</code> p11、p12）；聚水潭 2025 年报管理层讨论与分析原文「本集團的收入來自(i)為電商企業提供SaaS服務；(ii)銷售人員為其他公司的產品提供營銷服務所收取的佣金；(iii)銷售產品，包括一系列電商配套設備」（来源：<code>data/db/06687.db</code> meta 表 <code>mda_text</code>，2025 年报 MDA 原文摘录）。</li>
 <li><strong>产品直接重叠</strong>：两者都有电商 ERP——光云「快麦ERP」是「集订单、仓储、财务、采购等核心功能于一体的电商管理系统」（中报 p13）；聚水潭以「聚水潭ERP」为核心，覆盖订单、库存、仓储物流及供应链协同（来源：<code>scripts/06687/business_commentary.py</code> 引 2026 中期业绩公告 p17；<code>data/db/06687.db</code> meta <code>mda_text</code> 原文「專注於為電商企業提供訂單管理、庫存管理、倉儲物流及供應鏈協同等一體化數字化解決方案」）。</li>
 <li><strong>行业分类口径</strong>：申万 2021 版「计算机（801120）→ 软件开发（801104）」；同花顺 F10 把鼎捷数智、畅捷通、明源云、聚水潭、金蝶国际、北森控股列为可比公司（来源：<code>research-wiki/research/log.md</code> 2026-11-16 条 L313–L314）。本分类取其中<strong>电商 SaaS</strong> 子赛道，不覆盖全部软件开发。</li>
 <li><strong>与既有两组资料的关系（避免混淆）</strong>：
@@ -159,7 +159,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC
 <td>光云科技</td>
 <td>上交所科创板（中报 p8）</td>
 <td>超级店长、快递助手、快麦ERP、快麦小智客服机器人、深绘美工机器人、逸淘供应链、有成系列等</td>
-<td><code>data/AI软件/688365_光云科技_2026中报.pdf</code>（194 页完整报告）、<code>data/AI软件/_manifest.json</code>、<code>scripts/out/ai_sw_final41.md</code>、<code>research/AI软件/AI软件名单-*.md</code></td>
+<td><code>data/tmp/AI软件/688365_光云科技_2026中报.pdf</code>（194 页完整报告）、<code>data/tmp/AI软件/_manifest.json</code>、<code>scripts/out/ai_sw_final41.md</code>、<code>research/AI软件/AI软件名单-*.md</code></td>
 </tr>
 </tbody>
 </table>
@@ -180,12 +180,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC
 <h2>四、数据来源与边界（必读）</h2>
 <p><strong>A 类 · 库内原始报告</strong></p>
 <ul>
-<li>光云科技：<code>data/AI软件/688365_光云科技_2026中报.pdf</code>，2026 半年度报告全文 194 页，<strong>未经审计</strong>（中报「重要提示」四）。本分类页所有光云数字均引自该 PDF 并标页码。</li>
+<li>光云科技：<code>data/tmp/AI软件/688365_光云科技_2026中报.pdf</code>，2026 半年度报告全文 194 页，<strong>未经审计</strong>（中报「重要提示」四）。本分类页所有光云数字均引自该 PDF 并标页码。</li>
 <li>通用文章：<code>research-wiki/raw/research/科技/SaaS软件/2026-11-15-庶人哑士-中国企业软件一次非对称的投资机会.md</code>（公众号原文，含 11 张配图）。</li>
 </ul>
 <p><strong>B 类 · 库内既有引用（未见原文）</strong></p>
 <ul>
-<li>⚠️ <strong>聚水潭的 2025 年报、招股章程、2026 中期业绩公告 PDF 均不在库</strong>（<code>data/pdfs/</code> 无 06687 文件；06687 中报 PDF 于 2026-09-24 从 <code>data/AI软件/</code> 清理，见 <code>research/log.md</code> L1318）。本分类页聚水潭数字来自 <code>scripts/06687/business_commentary.py</code> 对年报 / 公告 / 招股章程的<strong>页码级引用</strong>、<code>data/db/06687.db</code>（含 meta <code>mda_text</code> 年报 MDA 原文片段）、<code>scripts/config.py</code> 与 <code>report/聚水潭/VL.html</code>（VL 报告 2026-11-21 生成）。<strong>未获原文逐条复核，引用时保留页码，待回原文核</strong>。</li>
+<li>⚠️ <strong>聚水潭的 2025 年报、招股章程、2026 中期业绩公告 PDF 均不在库</strong>（<code>data/pdfs/</code> 无 06687 文件；06687 中报 PDF 于 2026-09-24 从 <code>data/tmp/AI软件/</code> 清理，见 <code>research/log.md</code> L1318）。本分类页聚水潭数字来自 <code>scripts/06687/business_commentary.py</code> 对年报 / 公告 / 招股章程的<strong>页码级引用</strong>、<code>data/db/06687.db</code>（含 meta <code>mda_text</code> 年报 MDA 原文片段）、<code>scripts/config.py</code> 与 <code>report/聚水潭/VL.html</code>（VL 报告 2026-11-21 生成）。<strong>未获原文逐条复核，引用时保留页码，待回原文核</strong>。</li>
 </ul>
 <p><strong>raw 原文口径</strong>：建类时（2026-11-23 早）无新外部资料入库；同日补入聚水潭招股书 <strong>2 章</strong>——INDUSTRY OVERVIEW 章（灼识咨询，市场规模/渗透率/前五名份额表）与 BUSINESS 章（官方定价/收费结构/前五大客户表/客户规模），各含 PDF 原件 + 逐字摘录 md，来源链接见 raw 文件头部元数据；<code>raw/</code> 只进不改，未改动任何既有原始文件。</p>
 <p><strong>标记约定</strong>：⚠️ = 口径 / 来源限制；〔推算〕= 由两个披露数相除或相减得出，非披露值；〔推断〕= 基于业务性质的判断，非原文。</p>

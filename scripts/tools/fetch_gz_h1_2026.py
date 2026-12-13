@@ -10,9 +10,9 @@
          实为全市场约 6252 条：深市 gssz000429、沪市 gssh0600004。
  港股  → 港交所披露易 titleSearchServlet（t2code=40200 中期报告）
 
-输出：
-  data/广州/<code>_<名称>_2026中报.pdf
-  data/广州/_manifest.json   逐条记录 ok/fail/skip 与来源 URL
+输出（临时数据，不入库）：
+  data/tmp/广州/<code>_<名称>_2026中报.pdf
+  data/tmp/广州/_manifest.json   逐条记录 ok/fail/skip 与来源 URL
 
 用法：
   .venv\\Scripts\\python scripts\\tools\\fetch_gz_h1_2026.py --only 000429
@@ -39,7 +39,7 @@ import requests  # noqa: E402
 BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MD = os.path.join(BASE, "research-wiki", "research", "学股", "广州",
                   "广州上市公司名单-A股与港股.md")
-OUT_DIR = os.path.join(BASE, "data", "广州")
+OUT_DIR = os.path.join(BASE, "data", "tmp", "广州")
 MANIFEST = os.path.join(OUT_DIR, "_manifest.json")
 
 _YEAR = "2026"

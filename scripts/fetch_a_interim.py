@@ -19,8 +19,8 @@
   .venv\\Scripts\\python scripts\\fetch_a_interim.py --dump 688111    # 只看条目不下载
 
 输出：
-  data/AI软件/<code>_<名称>_2026中报.pdf
-  data/AI软件/_manifest.json（增量合并，A 股条目 market="a"）
+  data/tmp/AI软件/<code>_<名称>_2026中报.pdf
+  data/tmp/AI软件/_manifest.json（增量合并，A 股条目 market="a"）
 """
 import argparse
 import csv
@@ -39,7 +39,7 @@ import requests  # noqa: E402
 from pdf_downloader import PDFValidator, _download_and_validate  # noqa: E402
 
 ROOT = os.path.dirname(_HERE)
-OUT_ROOT = os.path.join(ROOT, "data", "AI软件")
+OUT_ROOT = os.path.join(ROOT, "data", "tmp", "AI软件")
 CSV_IN = os.path.join(_HERE, "out", "ai_sw_filter3.csv")
 MANIFEST = os.path.join(OUT_ROOT, "_manifest.json")
 

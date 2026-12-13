@@ -2,7 +2,7 @@
 """下载中外玩具网按月发布的抖音玩具&潮玩榜文章（正文 + 图片）。
 
 用法: .venv/Scripts/python.exe scripts/download_ctoy_rankings.py
-输出到 data/潮玩/ctoy-douyin-top10/<YYYY-MM>/article.md + images/
+输出到 data/tmp/潮玩/ctoy-douyin-top10/<YYYY-MM>/article.md + images/
 """
 import os
 import re
@@ -14,7 +14,7 @@ from bs4 import BeautifulSoup, NavigableString
 
 BASE = 'https://www.ctoy.com.cn'
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                   'data', '潮玩', 'ctoy-douyin-top10')
+                   'data', 'tmp', '潮玩', 'ctoy-douyin-top10')
 
 # (期号, 文章ID, 标题)  —— 只收「按月发布」的抖音玩具/潮玩榜，排除周榜/季榜/618专题/单品报道
 ARTICLES = [

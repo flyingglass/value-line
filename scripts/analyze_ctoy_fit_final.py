@@ -11,7 +11,7 @@
 import os, re, json
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                    'data', '潮玩', 'ctoy-douyin-top10')
+                    'data', 'tmp', '潮玩', 'ctoy-douyin-top10')
 REPORT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                       'research-wiki', 'research', '消费', '泡泡玛特', '业绩', '抖音榜单拟合校验.md')
 
@@ -108,7 +108,7 @@ def main():
     W('updated: 2026-12-13')
     W('sources:')
     W('  - https://www.ctoy.com.cn/n/d47077.html (中外玩具网 2026-10 抖音潮玩热销榜 TOP10)')
-    W('  - data/潮玩/ctoy-douyin-top10/ (23 期榜单正文 + 209 张图片 + 两份读图 JSON)')
+    W('  - data/tmp/潮玩/ctoy-douyin-top10/ (23 期榜单正文 + 209 张图片 + 两份读图 JSON)')
     W('  - data/db/09992.db (income 表 / revenue_structure 表)')
     W('---')
     W('')
@@ -376,7 +376,7 @@ def main():
     W('- 外部：光大证券《泡泡玛特2025年业绩点评》(2026-03-26)、富途/新浪财经转载、'
       '中外玩具网《泡泡玛特上半年营收139亿，净赚47亿！》(2025-08-19)、'
       '高盛渠道跟踪(2026-10)、中国经济新闻网/钛媒体/中国企业家/南方+ 2026Q3 报道')
-    W('- 榜单：`data/潮玩/ctoy-douyin-top10/`（23 期正文 + 209 张图片）、'
+    W('- 榜单：`data/tmp/潮玩/ctoy-douyin-top10/`（23 期正文 + 209 张图片）、'
       '`extracted_2024_2025.json`（2024-10~2025-09 共 11 期读图）、'
       '`extracted_2025_2026.json`（2025-11~2026-10 共 12 期读图）')
     W('- **两轮独立读图交叉校验**：主代理与子代理分别读图，席位数与档位逐期比对；'
