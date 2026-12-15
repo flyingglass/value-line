@@ -1,0 +1,263 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>雪球 EC999185 · 中国海洋石油观点整理</title><style>:root{--bg:#f6f7f9;--text:#1a1a1a;--blue:#2563eb;--border:#e0e0e0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+.topbar{background:#16181d;color:#fff;padding:9px 20px;position:sticky;top:0;z-index:200;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.topbar .logo{color:#fff;text-decoration:none;font-size:16px;font-weight:600;white-space:nowrap}
+.topbar .logo b{color:#3b82f6}
+.topbar .crumb{color:#9aa0a6;font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar .crumb a{color:#c0c4cc;text-decoration:none;margin:0 2px}
+.topbar .crumb a:hover{color:#fff;text-decoration:underline}
+.topbar .topnav a{color:#c0c4cc;text-decoration:none;font-size:12px;padding:5px 12px;border:1px solid #4a4f5a;border-radius:6px;margin-left:8px;white-space:nowrap}
+.topbar .topnav a:hover{color:#fff;border-color:#8a8f9a;background:#262a33}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 20px 70px}
+.filters{display:flex;gap:8px;padding:2px 0 12px;flex-wrap:wrap}
+.filters input{flex:1;min-width:200px;padding:8px 12px;border:1px solid #d6d9e0;border-radius:8px;font-size:14px;outline:none}
+.filters input:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+.section-title{font-size:15px;font-weight:700;color:#333;margin:24px 0 12px;padding-bottom:8px;border-bottom:2px solid #3b82f6;display:flex;align-items:center;gap:8px}
+.section-title .count{font-size:12px;color:#9aa0a6;font-weight:400}
+/* 白马 / 消费（能力圈）：五个具体组名分节，搜索时整块隐藏空组 */
+.circlegroup .section-title{margin:18px 0 10px}
+.circlegroup:first-child .section-title{margin-top:2px}
+.pillrow{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;align-self:center}
+.pill.sw2{background:#eef2f7;color:#475569;font-size:10px}
+.grp{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+/* 首页标的区：网格排布，一行 4-5 个（无文件夹 chip）；案例/多学科整宽条 */
+.secstocks{display:flex;flex-direction:column;gap:18px}
+.secstocks .secgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+.secstocks .grp{margin-bottom:0;min-width:0;background:#f2f7ff;border:1px solid #b7cdea;box-shadow:0 1px 2px rgba(30,60,120,.06)}
+.secstocks .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+.secstocks .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+.secstocks .grp-hd .pill{align-self:center}
+#sec-general{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+#sec-general .grp{margin-bottom:0;min-width:0;background:#f2f7ff;border:1px solid #b7cdea;box-shadow:0 1px 2px rgba(30,60,120,.06)}
+#sec-general .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+#sec-general .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+#sec-general .grp-hd .pill{align-self:center}
+.pill.topic{background:#ede9fe;color:#6d28d9}
+#sec-cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+#sec-cases .grp{margin-bottom:0;min-width:0;background:#fbf6fe;border:1px solid #e2c9f0;box-shadow:0 1px 2px rgba(120,40,160,.06)}
+#sec-cases .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+#sec-cases .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+#sec-cases .grp-hd .pill{align-self:center}
+.grp-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.grp-hd h2{font-size:16px;font-weight:700}
+.grp-hd a.name{font-size:16px;font-weight:700;color:inherit;text-decoration:none}
+.grp-hd a.name:hover{color:var(--blue)}
+.grp-hd .go{margin-left:auto;font-size:12px;color:var(--blue);text-decoration:none;font-weight:500}
+.grp-hd .go:hover{text-decoration:underline}
+.pill{font-size:11px;padding:2px 9px;border-radius:10px;background:#eef2ff;color:#4338ca;font-weight:500;white-space:nowrap}
+.pill.industry{background:#eef0f3;color:#555}
+.pill.case{background:#f6ecf9;color:#8e24aa}
+.dirchips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:1px solid #e0e2e8;background:#fafbfc;border-radius:9px;padding:6px 13px;font-size:13px;color:#333;transition:all .15s}
+.chip:hover{border-color:#3b82f6;color:var(--blue);background:#f3f7ff}
+.chip b{color:var(--blue);font-weight:600;font-size:12px}
+.chip.raw{border-style:dashed}
+.page-hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 4px}
+.page-hd h1{font-size:24px;font-weight:800;letter-spacing:.3px}
+.meta-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 12px;color:#888;font-size:13px;border-bottom:1px solid #eee;padding-bottom:10px}
+.tabbar{display:flex;gap:2px;flex-wrap:wrap;margin:0 0 16px}
+.tabbtn{border:1px solid transparent;background:transparent;padding:8px 16px;font-size:14px;color:#555;cursor:pointer;border-radius:8px 8px 0 0;white-space:nowrap;transition:all .12s;font-weight:500}
+.tabbtn:hover{color:var(--blue);background:#eef4ff}
+.tabbtn.active{color:var(--blue);background:#fff;border-color:#d0d5e0;border-bottom-color:#fff;font-weight:700;box-shadow:0 -1px 4px rgba(0,0,0,.04)}
+.tabbtn .n{opacity:.6;font-size:11px;margin-left:5px;font-weight:600}
+.panel{display:none}
+.panel.active{display:block;background:#fff;border:1px solid #e6e8ee;border-radius:0 12px 12px 12px;padding:16px}
+.panel .subhead{font-size:13px;font-weight:700;color:#555;margin:6px 0 10px;display:flex;align-items:center;gap:8px}
+.panel .subhead:first-child{margin-top:0}
+.panel .subhead .count{font-size:12px;color:#9aa0a6;font-weight:400}
+.subhead{border-bottom:1px dashed #eceff4;padding-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:9px}
+.card{display:block;background:#fbfcfe;border:1px solid #e7eaf0;border-radius:10px;padding:11px 13px;text-decoration:none;color:var(--text);transition:box-shadow .15s,border-color .15s,transform .1s}
+.card:hover{box-shadow:0 3px 12px rgba(30,60,120,.1);border-color:#b9cdf5;transform:translateY(-1px)}
+.card .t{font-size:13.5px;font-weight:600;line-height:1.4;color:#1f2937}
+.card:hover .t{color:var(--blue)}
+.card .meta{display:flex;gap:6px;align-items:center;margin-top:7px;flex-wrap:wrap}
+.card .sum{font-size:12px;color:#8a909a;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{font-size:10px;padding:1px 7px;border-radius:4px;font-weight:600;white-space:nowrap}
+.tag-wiki{background:#e7f6ec;color:#1f8a4c}
+.tag-raw{background:#fdf0e2;color:#d97706}
+.tag-concept{background:#e3f0fd;color:#1d6fd0}
+.tag-entity{background:#fde8ee;color:#d6336c}
+.tag-synthesis{background:#f4e9fb;color:#9333ea}
+.tag-paper{background:#e1f4f3;color:#0f766e}
+.date{font-size:11px;color:#a4a9b1}
+.page-title{font-size:24px;margin:4px 0 8px;font-weight:800;line-height:1.35}
+.md{font-size:15px;color:#20242c}
+.md h1{font-size:21px;margin:24px 0 10px;line-height:1.4}
+.md h2{font-size:17px;margin:22px 0 10px;padding-bottom:4px;border-bottom:1px solid #eef0f4;line-height:1.4}
+.md h3{font-size:15px;margin:18px 0 8px}
+.md h4,.md h5{font-size:14px;margin:14px 0 6px}
+.md p{margin:10px 0}
+.md blockquote{border-left:3px solid #3b82f6;padding:6px 14px;margin:12px 0;background:#f6f8fc;color:#4b5563;border-radius:0 6px 6px 0}
+.md ul,.md ol{padding-left:26px;margin:10px 0}
+.md li{margin:4px 0}
+.md table{border-collapse:collapse;width:100%;margin:14px 0;font-size:13px;display:block;overflow-x:auto}
+.md th,.md td{border:1px solid #dde0e6;padding:6px 10px;text-align:left}
+.md th{background:#f4f5f7;font-weight:600}
+.md code{background:#f0f1f4;padding:1px 5px;border-radius:3px;font-size:13px}
+.md pre{background:#f4f5f8;padding:14px;border-radius:8px;overflow-x:auto;font-size:13px;margin:14px 0}
+.md pre code{background:none;padding:0}
+.md a{color:#1d6fd0}
+.md .wl-miss{color:#9aa0a6;border-bottom:1px dashed #c7ccd4;cursor:help}
+.md img{max-width:100%;border-radius:6px;cursor:zoom-in}
+#lb{position:fixed;inset:0;background:rgba(15,18,24,.93);z-index:9999;display:none;overflow:auto;cursor:zoom-out;text-align:center;padding:26px 18px}
+#lb.on{display:block}
+#lb img{max-width:none;width:auto;height:auto;background:#fff;box-shadow:0 10px 44px rgba(0,0,0,.55)}
+#lb em{position:fixed;top:14px;right:18px;font-style:normal;font-size:12.5px;color:#cbd3e0;background:rgba(0,0,0,.45);padding:4px 11px;border-radius:14px}
+.md hr{border:none;border-top:1px solid #e8eaef;margin:18px 0}
+.backrow{display:flex;gap:16px;flex-wrap:wrap;margin-top:30px;padding-top:14px;border-top:1px solid #e6e8ee}
+.backrow a{color:#555;text-decoration:none;font-size:13px}
+.backrow a:hover{color:var(--blue)}
+.no-results{display:none;text-align:center;padding:50px 20px;color:#9aa0a6}
+.empty{color:#9aa0a6;font-size:13px;padding:24px 8px}
+/* 首页一级分类 tab（白马 / 学股 / 疯狂的里海 / 多学科） */
+.casegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+.casegrid .grp{margin-bottom:0;min-width:0;background:#fbf6fe;border:1px solid #e2c9f0;box-shadow:0 1px 2px rgba(120,40,160,.06)}
+.casegrid .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+.casegrid .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+.casegrid .grp-hd .pill{align-self:center}
+@media (max-width:768px){.wrap{padding:12px}.grid{grid-template-columns:1fr}.secstocks{gap:14px}.secgrid,#sec-general,#sec-cases,.casegrid{grid-template-columns:1fr}.md table{display:block}.topbar .crumb{display:none}.tabbar{overflow-x:auto;flex-wrap:nowrap}.tabbtn{padding:7px 12px;font-size:13px}}
+</style></head><body><div class="topbar"><a class="logo" href="../../../index.html">投研<b>Wiki</b></a><div class="crumb"><a href="../../../index.html">投研 Wiki</a> › <a href="index.html">中海油</a> › <a href="雪球EC999185-观点整理.html">雪球 EC999185 · 中国海洋石油观点整理</a></div><div class="topnav"><a href="../../../../report/index.html">📊 Value Line</a></div></div><div class="wrap"><h1 class="page-title">雪球 EC999185 · 中国海洋石油观点整理</h1><div class="meta-line"><span class="tag tag-wiki">Wiki</span><span class="date">2026-12-15</span><span style="margin-left:auto;color:#b0b5bd">research/中海油</span></div><div class="md" id="md"><h1>雪球 EC999185 · 中国海洋石油观点体系</h1>
+<blockquote>
+<p>来源：雪球「EC999185」（uid 2024794291，https://xueqiu.com/2024794291）<br />
+资料类型：第三方观点整理（非本项目独立论证）<br />
+抓取时间：2026-12-14｜时间跨度：2022-11-16 ~ 2026-12-14<br />
+样本：时间线 489 条 → 命中海油主题 116 条（长文 22 篇含全文），正文约 6.6 万字<br />
+原文全集：<a href="%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/2026-12-14-%E9%9B%AA%E7%90%83EC999185-%E4%B8%AD%E5%9B%BD%E6%B5%B7%E6%B4%8B%E7%9F%B3%E6%B2%B9%E5%B8%96%E5%AD%90%E5%85%A8%E9%9B%86.html">116 条原帖全文</a></p>
+</blockquote>
+<blockquote>
+<p>⚠️ 本页数字与预测均为作者口径的推算（🟡），未经本项目 <code>data/db/00883.db</code> 逐条交叉验证；DB 可直读的披露数据见 <a href="../%E8%85%BE%E8%AE%AF%E6%8E%A7%E8%82%A1/overview.html">overview</a> / <a href="../%E8%85%BE%E8%AE%AF%E6%8E%A7%E8%82%A1/operating-metrics.html">operating-metrics</a>。</p>
+</blockquote>
+<h2>一、一句话画像</h2>
+<p><strong>海油「不吹不黑」流的独立观察者</strong>：自称海油第一仓位持有者，用自建财务模型（量-价-本-税-损-利）做严谨测算，专拆雪球上流传的「吹点」（深海一号 IRR 30%、圭亚那值 2000 亿美元等），核心信条是<strong>底线思维 + 赚分红 + 买便宜</strong>。近半年（2026 Q3 起）观点明显转向谨慎：圭亚那超额利润窗口结束、桶油成本中枢抬升、增长见顶，但认为长期基本面正从「扩张」换挡到「回报股东」。</p>
+<hr />
+<h2>二、观点体系（按主题归纳）</h2>
+<h3>1. 估值框架：多锚交叉，锚定股息</h3>
+<ul>
+<li><strong>估值方法论</strong>：投资境界依次为「叙事 → 净利润 → PE/PB → DCF → DDM」，归根结底是赚分红，亏损根源是买贵了（2026-11-21）。</li>
+<li><strong>四种估值法交叉验证</strong>（代表作《中海油值多少钱？》，2025-04-28，假设布油 65 美元）：
+<ul>
+<li>DCF：内在价值约 <strong>1.4 万亿，每股 30 元+</strong>（折现率 10%，不含永续增长率）；</li>
+<li>自由现金流回本：十年回本 1.26 万亿 / 26.53 元，七年回本 0.72 万亿 / 15.15 元；</li>
+<li>股息回本（分红率 50%）：十四年回本（年化 5%）1.1 万亿 / 23.51 元；</li>
+<li>PB-ROE：ROE 约 15%（FCF 修正后约 11%），ROE/PB 7%~10%，PB 1.1~1.5，对应 17.3~23.6 元。</li>
+<li><strong>综合结论</strong>：内在价值 30 元+；A 股低估上沿 ~24 元、下沿 ~16 元；<strong>港股通用户上沿 ~19 港元、下沿 ~13 港元</strong>。</li>
+</ul>
+</li>
+<li><strong>底线思维</strong>（2026-08-29）：按 90% 分位边际成本 65-70 美元考虑投资价值；70 美元油价下净利 1200 亿、每股分红 1.14 元，5% 股息对应约 23 元 / 港股约 18 元。</li>
+<li><strong>ABB 指标</strong>：PB 里的 B 有噪音，要把「能赚钱的 B」提出来看真实赚钱能力（2026-12-01）；ROLTA（净利润÷平均非流动资产）作重资产估值标尺（2026-12-14）。</li>
+</ul>
+<h3>2. 成本体系：全周期成本视角</h3>
+<ul>
+<li>强调「广义全周期成本 full cycle cost」= 公司披露桶油主要成本 + 未囊括的勘探支出 + 弃置义务（2026-12-02）。</li>
+<li><strong>2026 年桶油完全成本约 34.5 美元，中枢明显抬升</strong>，归因四条：①汇率波动 ②资源税费随油价上行 ③圭亚那政府分成油占比提升（分成油不计入产量，推高权益口径单位成本）④深海一号拖累、天然气产出不及预期使低成本油气占比收缩。①②为主因。</li>
+<li>早年口径：完全成本约 31 美元、油气比 77:23，油价 50 美元时桶油净利约 11.4 美元，BEP 盈亏平衡实现油价 35 美元时 IRR=10%（2025-04）。</li>
+</ul>
+<h3>3. 圭亚那专题：「不吹不黑」系列（最具辨识度）</h3>
+<ul>
+<li><strong>拆穿夸大估值</strong>：针对雪佛龙 530 亿收购赫斯后流传的「圭亚那值 2000/3000/5000 亿美元」，逐条测算反驳——110 亿桶是 discoverable resource 而非 1P 储量，上表不多；雪佛龙收购含 Hess 全部资产而非只买圭亚那（2025-06-29）。</li>
+<li><strong>PSA 机制科普</strong>：政府分成油既不计入产量也不确认收入；2016 版 Stabroek PSA 成本油 75%、利润油对半、权利金 2%、政府代缴所得税；2023 版权利金升至 10%、成本油上限降至 65%、取消代缴（2026-12-08）。</li>
+<li><strong>份额油测算</strong>（2026-12-12）：2026 年份额油约 6245 万桶、2027 年约 6524 万桶，<strong>同比仅 +4.5%</strong>，远低于区块总产量增速；因存量产量合同者份额从成本回收期 87.5% 降至回收后约 60%。份额油桶油成本还有 10%+ 增幅。</li>
+<li><strong>超额利润窗口结束</strong>：圭亚那过去平均桶油净利约 45 美元，后续大概率回落至 20~35 美元、回归公司平均水平（2026-11-10）。7/31 成本回收完成后，政府 NRF 分成大幅抬升，对中海油税后净利影响百亿级（2026-11-02）。</li>
+<li>早期正面结论：Liza 一期二期静态投资已全部回收（2025-05-31）、2027 年 6 艘 FPSO 产量翻倍至 130 万桶/天（2025-05-16）——但后期持续强调「不宜再沿用过往逻辑评估」。</li>
+</ul>
+<h3>4. 资本开支与产量：投资驱动论</h3>
+<ul>
+<li><strong>核心论断</strong>：中海油增长是投资驱动的，「每 100 元资本开支带来一桶产量」，未来增长与历年资本开支紧密相关（2024-11-30）。</li>
+<li>资本开支三部分：勘探 + 开发及生产资本化 + 其他，贯穿油气全生命周期；勘探成功费用资本化（约 200 亿）、失败费用化（约 140 亿）；产量折旧法（2025-04）。</li>
+<li>IRR 曲线：60 美元布油下资本开支 IRR 约 15%，CAPEX 是价值增值（2026-06-30）。</li>
+<li><strong>增长见顶判断</strong>（2026-10-31）：2019 年增储上产形成的产能黄金期已过去或见顶，老旧产能衰减对冲新增有限；未来从「买油气田」转向自主作业的加蓬、特立尼达、哈萨克斯坦、巴西等地区的技术风险勘探。</li>
+</ul>
+<h3>5. 业绩预测与跟踪（可验证的预测记录）</h3>
+<table>
+<thead>
+<tr>
+<th>时点</th>
+<th>预测/观点</th>
+<th>后续验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-10-19</td>
+<td>预测中海油 2025 净利（基于 68 美元油价，比机构均值低约 10%）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2026-05-16</td>
+<td>Q2 净利估算 495 亿</td>
+<td>实际 H1 净利 858 亿（本人预测 886 亿，差 28 亿，因产量 3.987 亿桶 &lt; 4.05 亿）</td>
+</tr>
+<tr>
+<td>2026-12-02</td>
+<td>2026 全年净利 1500~1600 亿，中枢 1550 亿</td>
+<td>待年报验证</td>
+</tr>
+<tr>
+<td>2026-08-29</td>
+<td>底部思维：8 亿桶自产、60-70 美元油价下利润底部 1000~1200 亿</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2026-11-10</td>
+<td>长期桶油净利中枢 150~200 元，1250 亿为业绩底部；20 港元附近对应到手股息率约 5%</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>三季报解读</strong>（2026-10-31）：Q3 归母 330 亿显著低于 400 亿市场预期，但归因于三项一次性扰动——长投减值 72 亿、圭亚那政府分成上行约 20 亿税前、国内气田停产维修约 20 亿；剔除后内生经营利润稳定在 400 亿以上，主张「纠结单季波动意义有限」。</li>
+</ul>
+<h3>6. 股东回报与买卖纪律</h3>
+<ul>
+<li><strong>分红提升预期</strong>：五年后账上现金超 5000 亿，完全有条件加大分红向中石油看齐甚至到 70%（2026-12-14）；风险勘探费用已下降、资本开支维稳，企业可能进入「回报黄金期」，类比中国神华 70% 分红路径（2026-10-31）。</li>
+<li><strong>买入</strong>：希望再跌一些拿更多便宜筹码，股息复投越便宜股数越多；低估值对长期投资者更有利（2024-05-30）。</li>
+<li><strong>卖出三原则</strong>：①严重高估 ②有更好标的 ③基本面坏了（2026-08-29）。</li>
+<li>偏好港股（港股便宜、港股通 21% 股息税折价），反复声明「只谈企业基本面和价值，不谈买卖和交易」。</li>
+</ul>
+<hr />
+<h2>三、观点演进脉络</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>时间</th>
+<th>主题重心</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型构建期</td>
+<td>2024-05 ~ 2025-04</td>
+<td>资本开支纠错、完全成本、综合桶油实现价格、利润与自由现金流模型</td>
+</tr>
+<tr>
+<td>「不吹不黑」密集期</td>
+<td>2025-04 ~ 2025-06</td>
+<td>深海一号、圭亚那系列，系统拆穿市场夸大叙事；建立估值框架</td>
+</tr>
+<tr>
+<td>预测与验证期</td>
+<td>2025-10 ~ 2026-08</td>
+<td>净利润预测、油价中枢判断（68 美元不比去年低）、IRR 曲线、H1 业绩跟踪</td>
+</tr>
+<tr>
+<td>谨慎转向期</td>
+<td>2026-10 ~ 2026-12</td>
+<td>三季报扰动拆解、圭亚那超额利润窗口结束、桶油成本抬升、份额油精算、增长见顶、分红换挡</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<hr />
+<h2>参见</h2>
+<ul>
+<li><a href="../%E8%85%BE%E8%AE%AF%E6%8E%A7%E8%82%A1/overview.html">overview</a> — 中国海洋石油数据目录</li>
+<li><a href="../%E8%85%BE%E8%AE%AF%E6%8E%A7%E8%82%A1/thesis.html">thesis</a> — 投资 Thesis（第三方观点交叉核对）</li>
+<li><a href="../%E8%85%BE%E8%AE%AF%E6%8E%A7%E8%82%A1/operating-metrics.html">operating-metrics</a> — 运营指标</li>
+<li><a href="../%E8%85%BE%E8%AE%AF%E6%8E%A7%E8%82%A1/industry-chain.html">industry-chain</a> — 产业链全景</li>
+<li><a href="%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99/2026-12-14-%E9%9B%AA%E7%90%83EC999185-%E4%B8%AD%E5%9B%BD%E6%B5%B7%E6%B4%8B%E7%9F%B3%E6%B2%B9%E5%B8%96%E5%AD%90%E5%85%A8%E9%9B%86.html">雪球原帖全集</a>
+<a href="../../../research/index.md">research/index.md</a></li>
+</ul>
+</div><div class="backrow"><a href="index.html#dir=%E6%A6%82%E8%A7%88">← 返回 概览</a><a href="index.html">目录</a><a href="../../../index.html">首页</a><a href="../../../research/周期/中海油/雪球EC999185-观点整理.md" style="margin-left:auto">原文文件 ↗</a></div></div></body></html>

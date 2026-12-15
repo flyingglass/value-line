@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>2026-12-14-哎，持有近600天，还亏40%</title><style>:root{--bg:#f6f7f9;--text:#1a1a1a;--blue:#2563eb;--border:#e0e0e0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+.topbar{background:#16181d;color:#fff;padding:9px 20px;position:sticky;top:0;z-index:200;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.topbar .logo{color:#fff;text-decoration:none;font-size:16px;font-weight:600;white-space:nowrap}
+.topbar .logo b{color:#3b82f6}
+.topbar .crumb{color:#9aa0a6;font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar .crumb a{color:#c0c4cc;text-decoration:none;margin:0 2px}
+.topbar .crumb a:hover{color:#fff;text-decoration:underline}
+.topbar .topnav a{color:#c0c4cc;text-decoration:none;font-size:12px;padding:5px 12px;border:1px solid #4a4f5a;border-radius:6px;margin-left:8px;white-space:nowrap}
+.topbar .topnav a:hover{color:#fff;border-color:#8a8f9a;background:#262a33}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 20px 70px}
+.filters{display:flex;gap:8px;padding:2px 0 12px;flex-wrap:wrap}
+.filters input{flex:1;min-width:200px;padding:8px 12px;border:1px solid #d6d9e0;border-radius:8px;font-size:14px;outline:none}
+.filters input:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+.section-title{font-size:15px;font-weight:700;color:#333;margin:24px 0 12px;padding-bottom:8px;border-bottom:2px solid #3b82f6;display:flex;align-items:center;gap:8px}
+.section-title .count{font-size:12px;color:#9aa0a6;font-weight:400}
+/* 白马 / 消费（能力圈）：五个具体组名分节，搜索时整块隐藏空组 */
+.circlegroup .section-title{margin:18px 0 10px}
+.circlegroup:first-child .section-title{margin-top:2px}
+.pillrow{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;align-self:center}
+.pill.sw2{background:#eef2f7;color:#475569;font-size:10px}
+.grp{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+/* 首页标的区：网格排布，一行 4-5 个（无文件夹 chip）；案例/多学科整宽条 */
+.secstocks{display:flex;flex-direction:column;gap:18px}
+.secstocks .secgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+.secstocks .grp{margin-bottom:0;min-width:0;background:#f2f7ff;border:1px solid #b7cdea;box-shadow:0 1px 2px rgba(30,60,120,.06)}
+.secstocks .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+.secstocks .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+.secstocks .grp-hd .pill{align-self:center}
+#sec-general{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+#sec-general .grp{margin-bottom:0;min-width:0;background:#f2f7ff;border:1px solid #b7cdea;box-shadow:0 1px 2px rgba(30,60,120,.06)}
+#sec-general .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+#sec-general .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+#sec-general .grp-hd .pill{align-self:center}
+.pill.topic{background:#ede9fe;color:#6d28d9}
+#sec-cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+#sec-cases .grp{margin-bottom:0;min-width:0;background:#fbf6fe;border:1px solid #e2c9f0;box-shadow:0 1px 2px rgba(120,40,160,.06)}
+#sec-cases .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+#sec-cases .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+#sec-cases .grp-hd .pill{align-self:center}
+.grp-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.grp-hd h2{font-size:16px;font-weight:700}
+.grp-hd a.name{font-size:16px;font-weight:700;color:inherit;text-decoration:none}
+.grp-hd a.name:hover{color:var(--blue)}
+.grp-hd .go{margin-left:auto;font-size:12px;color:var(--blue);text-decoration:none;font-weight:500}
+.grp-hd .go:hover{text-decoration:underline}
+.pill{font-size:11px;padding:2px 9px;border-radius:10px;background:#eef2ff;color:#4338ca;font-weight:500;white-space:nowrap}
+.pill.industry{background:#eef0f3;color:#555}
+.pill.case{background:#f6ecf9;color:#8e24aa}
+.dirchips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:1px solid #e0e2e8;background:#fafbfc;border-radius:9px;padding:6px 13px;font-size:13px;color:#333;transition:all .15s}
+.chip:hover{border-color:#3b82f6;color:var(--blue);background:#f3f7ff}
+.chip b{color:var(--blue);font-weight:600;font-size:12px}
+.chip.raw{border-style:dashed}
+.page-hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 4px}
+.page-hd h1{font-size:24px;font-weight:800;letter-spacing:.3px}
+.meta-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 12px;color:#888;font-size:13px;border-bottom:1px solid #eee;padding-bottom:10px}
+.tabbar{display:flex;gap:2px;flex-wrap:wrap;margin:0 0 16px}
+.tabbtn{border:1px solid transparent;background:transparent;padding:8px 16px;font-size:14px;color:#555;cursor:pointer;border-radius:8px 8px 0 0;white-space:nowrap;transition:all .12s;font-weight:500}
+.tabbtn:hover{color:var(--blue);background:#eef4ff}
+.tabbtn.active{color:var(--blue);background:#fff;border-color:#d0d5e0;border-bottom-color:#fff;font-weight:700;box-shadow:0 -1px 4px rgba(0,0,0,.04)}
+.tabbtn .n{opacity:.6;font-size:11px;margin-left:5px;font-weight:600}
+.panel{display:none}
+.panel.active{display:block;background:#fff;border:1px solid #e6e8ee;border-radius:0 12px 12px 12px;padding:16px}
+.panel .subhead{font-size:13px;font-weight:700;color:#555;margin:6px 0 10px;display:flex;align-items:center;gap:8px}
+.panel .subhead:first-child{margin-top:0}
+.panel .subhead .count{font-size:12px;color:#9aa0a6;font-weight:400}
+.subhead{border-bottom:1px dashed #eceff4;padding-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:9px}
+.card{display:block;background:#fbfcfe;border:1px solid #e7eaf0;border-radius:10px;padding:11px 13px;text-decoration:none;color:var(--text);transition:box-shadow .15s,border-color .15s,transform .1s}
+.card:hover{box-shadow:0 3px 12px rgba(30,60,120,.1);border-color:#b9cdf5;transform:translateY(-1px)}
+.card .t{font-size:13.5px;font-weight:600;line-height:1.4;color:#1f2937}
+.card:hover .t{color:var(--blue)}
+.card .meta{display:flex;gap:6px;align-items:center;margin-top:7px;flex-wrap:wrap}
+.card .sum{font-size:12px;color:#8a909a;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{font-size:10px;padding:1px 7px;border-radius:4px;font-weight:600;white-space:nowrap}
+.tag-wiki{background:#e7f6ec;color:#1f8a4c}
+.tag-raw{background:#fdf0e2;color:#d97706}
+.tag-concept{background:#e3f0fd;color:#1d6fd0}
+.tag-entity{background:#fde8ee;color:#d6336c}
+.tag-synthesis{background:#f4e9fb;color:#9333ea}
+.tag-paper{background:#e1f4f3;color:#0f766e}
+.date{font-size:11px;color:#a4a9b1}
+.page-title{font-size:24px;margin:4px 0 8px;font-weight:800;line-height:1.35}
+.md{font-size:15px;color:#20242c}
+.md h1{font-size:21px;margin:24px 0 10px;line-height:1.4}
+.md h2{font-size:17px;margin:22px 0 10px;padding-bottom:4px;border-bottom:1px solid #eef0f4;line-height:1.4}
+.md h3{font-size:15px;margin:18px 0 8px}
+.md h4,.md h5{font-size:14px;margin:14px 0 6px}
+.md p{margin:10px 0}
+.md blockquote{border-left:3px solid #3b82f6;padding:6px 14px;margin:12px 0;background:#f6f8fc;color:#4b5563;border-radius:0 6px 6px 0}
+.md ul,.md ol{padding-left:26px;margin:10px 0}
+.md li{margin:4px 0}
+.md table{border-collapse:collapse;width:100%;margin:14px 0;font-size:13px;display:block;overflow-x:auto}
+.md th,.md td{border:1px solid #dde0e6;padding:6px 10px;text-align:left}
+.md th{background:#f4f5f7;font-weight:600}
+.md code{background:#f0f1f4;padding:1px 5px;border-radius:3px;font-size:13px}
+.md pre{background:#f4f5f8;padding:14px;border-radius:8px;overflow-x:auto;font-size:13px;margin:14px 0}
+.md pre code{background:none;padding:0}
+.md a{color:#1d6fd0}
+.md .wl-miss{color:#9aa0a6;border-bottom:1px dashed #c7ccd4;cursor:help}
+.md img{max-width:100%;border-radius:6px;cursor:zoom-in}
+#lb{position:fixed;inset:0;background:rgba(15,18,24,.93);z-index:9999;display:none;overflow:auto;cursor:zoom-out;text-align:center;padding:26px 18px}
+#lb.on{display:block}
+#lb img{max-width:none;width:auto;height:auto;background:#fff;box-shadow:0 10px 44px rgba(0,0,0,.55)}
+#lb em{position:fixed;top:14px;right:18px;font-style:normal;font-size:12.5px;color:#cbd3e0;background:rgba(0,0,0,.45);padding:4px 11px;border-radius:14px}
+.md hr{border:none;border-top:1px solid #e8eaef;margin:18px 0}
+.backrow{display:flex;gap:16px;flex-wrap:wrap;margin-top:30px;padding-top:14px;border-top:1px solid #e6e8ee}
+.backrow a{color:#555;text-decoration:none;font-size:13px}
+.backrow a:hover{color:var(--blue)}
+.no-results{display:none;text-align:center;padding:50px 20px;color:#9aa0a6}
+.empty{color:#9aa0a6;font-size:13px;padding:24px 8px}
+/* 首页一级分类 tab（白马 / 学股 / 疯狂的里海 / 多学科） */
+.casegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+.casegrid .grp{margin-bottom:0;min-width:0;background:#fbf6fe;border:1px solid #e2c9f0;box-shadow:0 1px 2px rgba(120,40,160,.06)}
+.casegrid .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+.casegrid .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+.casegrid .grp-hd .pill{align-self:center}
+@media (max-width:768px){.wrap{padding:12px}.grid{grid-template-columns:1fr}.secstocks{gap:14px}.secgrid,#sec-general,#sec-cases,.casegrid{grid-template-columns:1fr}.md table{display:block}.topbar .crumb{display:none}.tabbar{overflow-x:auto;flex-wrap:nowrap}.tabbtn{padding:7px 12px;font-size:13px}}
+</style></head><body><div class="topbar"><a class="logo" href="../../../../index.html">投研<b>Wiki</b></a><div class="crumb"><a href="../../../../index.html">投研 Wiki</a> › <a href="../index.html">里海 · 作者案例专题</a> › <a href="2026-12-14-哎，持有近600天，还亏40%.html">2026-12-14-哎，持有近600天，还亏40%</a></div><div class="topnav"><a href="../../../../../report/index.html">📊 Value Line</a></div></div><div class="wrap"><h1 class="page-title">2026-12-14-哎，持有近600天，还亏40%</h1><div class="meta-line"><span class="tag tag-raw">原始</span><span style="margin-left:auto;color:#b0b5bd">raw/research/疯狂的里海</span></div><div class="md" id="md"><h1>哎，持有近600天，还亏40%（微信公众号文章）</h1>
+<blockquote>
+<p>来源：微信公众号「疯狂的里海」（fengkuanglihai）<br />
+原文链接：https://mp.weixin.qq.com/s/_aH04xU6XTzYqmcQqvrkxA <br />
+作者：里海<br />
+发布时间：2026-12-14 22:00（重庆）<br />
+原始来源：微信公众号原文，经网页抓取逐段转录，未删改正文</p>
+</blockquote>
+<hr />
+<h2>摘要</h2>
+<blockquote>
+<p>核心话题：买入时机 · 下行趋势 · 潜在变化 · 赔率 · 重锤纪律 · 观察仓</p>
+</blockquote>
+<p><strong>一句话核心</strong>：以太极集团 100 股观察仓持有 595 天浮亏 40% 为反面样本，立下两条重锤铁律——<strong>坚决不买下行趋势的标的；坚决不买没有潜在变化、赔率不够高的标的</strong>。</p>
+<p><strong>关键事实</strong>：</p>
+<ul>
+<li>太极集团从 68 元跌至 20 元（约 −70%）后买入，随后再跌至 10 元，<strong>从买入价算起腰斩</strong>；持有 <strong>595 天</strong>浮亏 <strong>40%</strong>。</li>
+<li>持仓为 <strong>100 股观察仓</strong>（用于参加股东会），作者明言亏赚对整体无影响；反思对象是「重锤」纪律，不是该笔仓位本身。</li>
+<li>作者自述重仓标的一般「几个月就会解套进入浮盈状态，最长时间也不会超过一年多」，太极是例外。</li>
+<li>太极过去十五年只有两波可操作行情：2015 年中小盘牛市（与基本面无关）、2019–2023 年基本面变化预期驱动。</li>
+</ul>
+<p><strong>核心矛盾</strong>：</p>
+<ol>
+<li>从高点看跌幅已达 70%「看似便宜」，从买入价看却是腰斩——<strong>跌幅锚点会骗人</strong>。</li>
+<li>跌到「底部」只说明做空筹码减少，不等于有买盘；<strong>上涨需要买盘，买盘来自潜在向上的基本面变化</strong>。</li>
+</ol>
+<p><strong>跟踪要点</strong>：</p>
+<ol>
+<li>图形是否企稳（把时间维度拉长看底部形态，不预测顶底）。</li>
+<li>是否存在潜在向上的基本面变化 / 价值重估预期。</li>
+<li>当前大趋势仍向下、无筑底迹象、看不到向上变化预期 → 只做 100 股低频跟踪。</li>
+</ol>
+<h2>正文</h2>
+<p><strong>里海</strong>：</p>
+<p>这几天个股普涨，今天打开我的零花钱账户看了下钱回来了多少，哎，没想到这位老朋友我持有595天了，还浮亏40%。目前每个人可以开三个账户，我是开满了的，一个示范账户，一个开了融资的账户，这两个账户资金基本是不进不出的，还有个零花钱的账户，每次赚了钱后会取20%的盈利出来作为家庭的生活资金，这账户同时也买了不少100股的观察仓，用于去参加股东会。</p>
+<p>所以，当之前我太极集团全部结算收益，股价又跌了一段时间后，我又买进了100股，我只持有100股，亏赚对我毫无影响，去开了几次股东会拿回来的礼品都把亏损给补起了，哈哈。但是，持有这么久，还亏这么多，而且估计短期内是看不到解套的希望。一般来说，我重仓的标的，也会套，但只要我不犯冒进的错误，不会套这么深，也不会套这么长时间，一般几个月就会解套进入浮盈状态，最长时间也不会超过一年多，<strong>但太极这100股套的幅度之深，时间之长，让我有了一定的反思，从这100股中我发现很多问题，这些问题也是散户普遍犯的错，我告诫我自己，未来一定要控制住自己的手，重锤的标的一定要慎之又慎，坚决不能犯这样的错误。</strong></p>
+<p>说实话，还好是100股，要是重锤搞成这样子，如果还加杠杆搞成这样子，那就真完蛋了。</p>
+<p><strong>反思的结论就是两个“坚决不”：一是坚决不买下行趋势的标的；二是坚决不买没有潜在变化，赔率不够高的标的。希望我的反思对广大散户朋友有用哈。</strong></p>
+<p>**第一点，不买下行趋势的标的。**当时我在均价40多把太极全部卖完之后，结算浮盈，当太极跌到20块的时候，就觉得差不多了，你想一下，从68跌到20，跌了70%左右了，就算是我均价40多卖出的话，也跌了60%了，这个跌幅非常之大。所以很多时候，散户会认为，跌了这么多了，差不多了吧，很便宜了吧，于是重锤进去，然后套牢。太极我买入后，又持续下跌，跌到了10块钱，相当于进去的资金就腰斩了，<strong>虽然说从68算起，只是从70%跌到80%，看起来貌似不大，但是从20算起却是腰斩啊。</strong></p>
+<p>**所以，不要认为从高点下来跌了很多之后比较便宜了就买入，这个便宜和贵，其实只是自己的认知，大部分时间是错的。俗话说，上不言顶下不言底，顶底都不要去预测，等市场走出来了之后再说。因此，对于一眼看过去还在下跌趋势中的标的，就不要重锤去买，等市场底走出来了再说。**可能有朋友问，哪种情况下是底呢？其实，你只要把时间维度拉长，结果自然一目了然。前面写的腾讯的案例，也是这样，很多读者朋友认为从700多跌到300多，已经很便宜了，没想到还要跌到200以下。</p>
+<p>套的幅度大其实只是小菜，更关键的是套的时间长短，如果只是短期被套，即使套很深，只要能弹回来就好，但是，如果套你三五年，那就是麻木了，还有不少标的要套十年，还有最后退市的，那就是财富毁灭了。<strong>因此，如果一家公司长时间下跌后，图形呈现底部形态，如果公司的基本面没有潜在的向上的变化，那也不能买。</strong></p>
+<p>到了一个底部后，只能说做空的筹码少了，但不代表没有做空的力量，只是很多筹码麻木了，如果有利空出现，没有买盘的话，还是会跌，<strong>想一想，而如果要股价涨的话，那一定得有买盘来啊，为啥资金要来买呢？很简单，就是公司有潜在的向上的基本面的变化，公司的价值可能会得到重估，所以，没有潜在的向上的变化的标的，即使跌得再久，跌得再深，都不能重锤买。</strong></p>
+<p>再回到太极集团这个标的上来，过去十五年，其实就只有两波赚钱的行情，一波是2015年，那一波比较特殊，和基本面无关，纯属中小盘股的大牛市顶起来的，而能把握的就是2019-2023年这一波，这是基本面变化的预期顶起来的，很幸运，我抓住了。除了这两波机会，其他时间的股价都是随波逐流，没有可操作的赚钱机会。</p>
+<p>而现在呢，说实话，我估计我这100股要么最后我忍不住割肉走了，要么就是不知道要拿多少年了。从图形来看，大趋势还在往下，还没有筑底的迹象， 更不用说可能的向上的基本面变化的预期，还完全看不到。不过我准备还是一直拿着100股，每次去开股东会拿两三百块钱的礼品回来也不错嘛。<strong>公司我会持续跟踪，低频率地跟踪，看看未来是否还有可操作的投资机会。其实，核心还是在变化，等股价跌透后，就跟踪变化。</strong></p>
+<p><strong>用这100股来告诫自己，重锤的标的一定不能这样干，图形还没企稳就重锤干，没有变化进去也重锤干，这些都是自我毁灭的行为啊。</strong></p>
+</div><div class="backrow"><a href="../index.html#dir=%E5%8E%9F%E5%A7%8B%E8%B5%84%E6%96%99">← 返回 原始资料</a><a href="../index.html">目录</a><a href="../../../../index.html">首页</a><a href="../../../../raw/research/疯狂的里海/2026-12-14-哎，持有近600天，还亏40%.md" style="margin-left:auto">原文文件 ↗</a></div></div></body></html>
