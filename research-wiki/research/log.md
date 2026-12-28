@@ -8338,3 +8338,9 @@ log.md 历史条目不改（只追加规则）；index.md 首行历史叙述为�
 
 触及页面：research-wiki/research/感悟/2026-12-28-投资感悟-泡泡玛特-Needs载体与IP单位经济模型.md（重写）、research-wiki/research/log.md（本条）
 
+## [2026-12-28] 修订 | 泡泡玛特无破圈利润中枢由 70–80 亿收窄为 80 亿
+
+- 用户指定「无破圈中枢 70–80 亿元」统一改为 **80 亿元**；同步更新感悟页、公众号源稿与 `research/index.md` 条目，推算口径同步校正（≈70% 毛利率 × ~300 亿营收 × ~26% 净利率，相当于 2025 峰值 62.6%、2024 的 2.56 倍），重建站点索引。
+
+触及页面：research-wiki/research/感悟/2026-12-28-投资感悟-泡泡玛特-Needs载体与IP单位经济模型.md、publishing/wechat/泡泡玛特-Needs载体与IP生命周期/泡泡玛特-Needs载体与IP生命周期-公众号版.md、research-wiki/research/index.md、research-wiki/research/log.md（本条）
+
