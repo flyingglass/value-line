@@ -8288,3 +8288,23 @@ log.md 历史条目不改（只追加规则）；index.md 首行历史叙述为�
 
 触及页面：research-wiki/research/消费/泡泡玛特/跟踪/06-H1H2营收序列与量价分解（2026-12）.md（事实2扩展+sources）、research-wiki/research/log.md（本条）
 
+## [2026-12-28] ingest | Todd Combs 两篇原始资料入库 + 三条件筛选概念页
+
+### 用户指令
+
+- 用户提供两篇链接要求「这两篇都摄入进来」：微信公众号「我有充足的时间」2026-12-16《Todd Combs 在巴菲特身边十五年学到了什么 | Invest Like the Best》、Whale Analyzer《巴菲特：2022年32届年度格雷厄姆和多德早餐会》。
+
+### 动作
+
+1. 全文抓取并按三段式模板入库 `raw/research/articles/` 两篇：保留完整来源 URL、元数据行尾硬换行、摘要四项骨架，正文发言人加粗 + 导航小标题；Whale Analyzer 页面站内关键词链接还原为纯文字，附录 WSJ 人物特写《Todd Combs: The Billionaire Whisperer》与《Annual Graham & Dodd Breakfast》（Baillie Gifford）一并照录。
+2. 新建概念页 `research/articles/concepts/巴菲特-Combs三条件筛选.md`：原始口径表 + 判据边界（定性压定量、周期股顶部/底部与高赔率快变化两类反例）+ 配套可执行清单；反向补齐 `articles/entities/查理·芒格.md` 参见链接；更新 `research/index.md` 首行与概念区条目；重建站点索引。
+
+### 入库结论与口径变更（页面只留当前有效结论，变更记本条）
+
+- **2022 原始口径（以此为准）**：未来 12 个月约 **15 倍前瞻 PE** + **90%** 置信度五年后利润更高 + **50%** 置信度年化复合 **≥7%**；苹果、General Dynamics、沃尔玛被提及，反复通过者 3–5 家；Combs 称讨论 98% 定性。
+- **2026 播客复述口径**：约 15 倍 PE、**50%** 概率年化 ≥7%、**95%** 概率五年后盈利更高；90%→95% 属两次口述间的数字漂移，非两套独立标准。
+- **传播失真**：中文媒体「复合增长 7 倍」为误译（应为年化 7%，7 倍对应年化约 47%；MarketWatch 英文亦写作 "at least 7 times"，属二手走样）；「巴菲特的大管家」指称错误，说法出自 Todd Combs 而非芒格；15x 在 2022 原版指未来 12 个月前瞻 PE 而非 TTM。
+- **数学换算**：1.07⁵ = **1.4026 倍**（+40.26%）。
+
+触及页面：research-wiki/raw/research/articles/2022-10-28-格雷厄姆多德早餐会-ToddCombs对谈纪要.md（新增）、research-wiki/raw/research/articles/2026-12-16-我有充足的时间-ToddCombs在巴菲特身边十五年学到了什么.md（新增）、research-wiki/research/articles/concepts/巴菲特-Combs三条件筛选.md（新增）、research-wiki/research/articles/entities/查理·芒格.md（参见补链）、research-wiki/research/index.md、research-wiki/research/log.md（本条）
+

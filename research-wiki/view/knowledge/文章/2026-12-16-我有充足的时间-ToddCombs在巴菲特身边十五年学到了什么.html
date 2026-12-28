@@ -1,0 +1,502 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>2026-12-16-我有充足的时间-ToddCombs在巴菲特身边十五年学到了什么</title><style>:root{--bg:#f6f7f9;--text:#1a1a1a;--blue:#2563eb;--border:#e0e0e0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+.topbar{background:#16181d;color:#fff;padding:9px 20px;position:sticky;top:0;z-index:200;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.topbar .logo{color:#fff;text-decoration:none;font-size:16px;font-weight:600;white-space:nowrap}
+.topbar .logo b{color:#3b82f6}
+.topbar .crumb{color:#9aa0a6;font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar .crumb a{color:#c0c4cc;text-decoration:none;margin:0 2px}
+.topbar .crumb a:hover{color:#fff;text-decoration:underline}
+.topbar .topnav a{color:#c0c4cc;text-decoration:none;font-size:12px;padding:5px 12px;border:1px solid #4a4f5a;border-radius:6px;margin-left:8px;white-space:nowrap}
+.topbar .topnav a:hover{color:#fff;border-color:#8a8f9a;background:#262a33}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 20px 70px}
+.filters{display:flex;gap:8px;padding:2px 0 12px;flex-wrap:wrap}
+.filters input{flex:1;min-width:200px;padding:8px 12px;border:1px solid #d6d9e0;border-radius:8px;font-size:14px;outline:none}
+.filters input:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+.section-title{font-size:15px;font-weight:700;color:#333;margin:24px 0 12px;padding-bottom:8px;border-bottom:2px solid #3b82f6;display:flex;align-items:center;gap:8px}
+.section-title .count{font-size:12px;color:#9aa0a6;font-weight:400}
+/* 白马 / 消费（能力圈）：五个具体组名分节，搜索时整块隐藏空组 */
+.circlegroup .section-title{margin:18px 0 10px}
+.circlegroup:first-child .section-title{margin-top:2px}
+.pillrow{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;align-self:center}
+.pill.sw2{background:#eef2f7;color:#475569;font-size:10px}
+.grp{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+/* 首页标的区：网格排布，一行 4-5 个（无文件夹 chip）；案例/多学科整宽条 */
+.secstocks{display:flex;flex-direction:column;gap:18px}
+.secstocks .secgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+.secstocks .grp{margin-bottom:0;min-width:0;background:#f2f7ff;border:1px solid #b7cdea;box-shadow:0 1px 2px rgba(30,60,120,.06)}
+.secstocks .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+.secstocks .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+.secstocks .grp-hd .pill{align-self:center}
+#sec-general{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+#sec-general .grp{margin-bottom:0;min-width:0;background:#f2f7ff;border:1px solid #b7cdea;box-shadow:0 1px 2px rgba(30,60,120,.06)}
+#sec-general .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+#sec-general .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+#sec-general .grp-hd .pill{align-self:center}
+.pill.topic{background:#ede9fe;color:#6d28d9}
+#sec-cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+#sec-cases .grp{margin-bottom:0;min-width:0;background:#fbf6fe;border:1px solid #e2c9f0;box-shadow:0 1px 2px rgba(120,40,160,.06)}
+#sec-cases .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+#sec-cases .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+#sec-cases .grp-hd .pill{align-self:center}
+.grp-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.grp-hd h2{font-size:16px;font-weight:700}
+.grp-hd a.name{font-size:16px;font-weight:700;color:inherit;text-decoration:none}
+.grp-hd a.name:hover{color:var(--blue)}
+.grp-hd .go{margin-left:auto;font-size:12px;color:var(--blue);text-decoration:none;font-weight:500}
+.grp-hd .go:hover{text-decoration:underline}
+.pill{font-size:11px;padding:2px 9px;border-radius:10px;background:#eef2ff;color:#4338ca;font-weight:500;white-space:nowrap}
+.pill.industry{background:#eef0f3;color:#555}
+.pill.case{background:#f6ecf9;color:#8e24aa}
+.dirchips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:1px solid #e0e2e8;background:#fafbfc;border-radius:9px;padding:6px 13px;font-size:13px;color:#333;transition:all .15s}
+.chip:hover{border-color:#3b82f6;color:var(--blue);background:#f3f7ff}
+.chip b{color:var(--blue);font-weight:600;font-size:12px}
+.chip.raw{border-style:dashed}
+.page-hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 4px}
+.page-hd h1{font-size:24px;font-weight:800;letter-spacing:.3px}
+.meta-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 12px;color:#888;font-size:13px;border-bottom:1px solid #eee;padding-bottom:10px}
+.tabbar{display:flex;gap:2px;flex-wrap:wrap;margin:0 0 16px}
+.tabbtn{border:1px solid transparent;background:transparent;padding:8px 16px;font-size:14px;color:#555;cursor:pointer;border-radius:8px 8px 0 0;white-space:nowrap;transition:all .12s;font-weight:500}
+.tabbtn:hover{color:var(--blue);background:#eef4ff}
+.tabbtn.active{color:var(--blue);background:#fff;border-color:#d0d5e0;border-bottom-color:#fff;font-weight:700;box-shadow:0 -1px 4px rgba(0,0,0,.04)}
+.tabbtn .n{opacity:.6;font-size:11px;margin-left:5px;font-weight:600}
+.panel{display:none}
+.panel.active{display:block;background:#fff;border:1px solid #e6e8ee;border-radius:0 12px 12px 12px;padding:16px}
+.panel .subhead{font-size:13px;font-weight:700;color:#555;margin:6px 0 10px;display:flex;align-items:center;gap:8px}
+.panel .subhead:first-child{margin-top:0}
+.panel .subhead .count{font-size:12px;color:#9aa0a6;font-weight:400}
+.subhead{border-bottom:1px dashed #eceff4;padding-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:9px}
+.card{display:block;background:#fbfcfe;border:1px solid #e7eaf0;border-radius:10px;padding:11px 13px;text-decoration:none;color:var(--text);transition:box-shadow .15s,border-color .15s,transform .1s}
+.card:hover{box-shadow:0 3px 12px rgba(30,60,120,.1);border-color:#b9cdf5;transform:translateY(-1px)}
+.card .t{font-size:13.5px;font-weight:600;line-height:1.4;color:#1f2937}
+.card:hover .t{color:var(--blue)}
+.card .meta{display:flex;gap:6px;align-items:center;margin-top:7px;flex-wrap:wrap}
+.card .sum{font-size:12px;color:#8a909a;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{font-size:10px;padding:1px 7px;border-radius:4px;font-weight:600;white-space:nowrap}
+.tag-wiki{background:#e7f6ec;color:#1f8a4c}
+.tag-raw{background:#fdf0e2;color:#d97706}
+.tag-concept{background:#e3f0fd;color:#1d6fd0}
+.tag-entity{background:#fde8ee;color:#d6336c}
+.tag-synthesis{background:#f4e9fb;color:#9333ea}
+.tag-paper{background:#e1f4f3;color:#0f766e}
+.date{font-size:11px;color:#a4a9b1}
+.page-title{font-size:24px;margin:4px 0 8px;font-weight:800;line-height:1.35}
+.md{font-size:15px;color:#20242c}
+.md h1{font-size:21px;margin:24px 0 10px;line-height:1.4}
+.md h2{font-size:17px;margin:22px 0 10px;padding-bottom:4px;border-bottom:1px solid #eef0f4;line-height:1.4}
+.md h3{font-size:15px;margin:18px 0 8px}
+.md h4,.md h5{font-size:14px;margin:14px 0 6px}
+.md p{margin:10px 0}
+.md blockquote{border-left:3px solid #3b82f6;padding:6px 14px;margin:12px 0;background:#f6f8fc;color:#4b5563;border-radius:0 6px 6px 0}
+.md ul,.md ol{padding-left:26px;margin:10px 0}
+.md li{margin:4px 0}
+.md table{border-collapse:collapse;width:100%;margin:14px 0;font-size:13px;display:block;overflow-x:auto}
+.md th,.md td{border:1px solid #dde0e6;padding:6px 10px;text-align:left}
+.md th{background:#f4f5f7;font-weight:600}
+.md code{background:#f0f1f4;padding:1px 5px;border-radius:3px;font-size:13px}
+.md pre{background:#f4f5f8;padding:14px;border-radius:8px;overflow-x:auto;font-size:13px;margin:14px 0}
+.md pre code{background:none;padding:0}
+.md a{color:#1d6fd0}
+.md .wl-miss{color:#9aa0a6;border-bottom:1px dashed #c7ccd4;cursor:help}
+.md img{max-width:100%;border-radius:6px;cursor:zoom-in}
+#lb{position:fixed;inset:0;background:rgba(15,18,24,.93);z-index:9999;display:none;overflow:auto;cursor:zoom-out;text-align:center;padding:26px 18px}
+#lb.on{display:block}
+#lb img{max-width:none;width:auto;height:auto;background:#fff;box-shadow:0 10px 44px rgba(0,0,0,.55)}
+#lb em{position:fixed;top:14px;right:18px;font-style:normal;font-size:12.5px;color:#cbd3e0;background:rgba(0,0,0,.45);padding:4px 11px;border-radius:14px}
+.md hr{border:none;border-top:1px solid #e8eaef;margin:18px 0}
+.backrow{display:flex;gap:16px;flex-wrap:wrap;margin-top:30px;padding-top:14px;border-top:1px solid #e6e8ee}
+.backrow a{color:#555;text-decoration:none;font-size:13px}
+.backrow a:hover{color:var(--blue)}
+.no-results{display:none;text-align:center;padding:50px 20px;color:#9aa0a6}
+.empty{color:#9aa0a6;font-size:13px;padding:24px 8px}
+/* 首页一级分类 tab（白马 / 学股 / 疯狂的里海 / 多学科） */
+.casegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+.casegrid .grp{margin-bottom:0;min-width:0;background:#fbf6fe;border:1px solid #e2c9f0;box-shadow:0 1px 2px rgba(120,40,160,.06)}
+.casegrid .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+.casegrid .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+.casegrid .grp-hd .pill{align-self:center}
+@media (max-width:768px){.wrap{padding:12px}.grid{grid-template-columns:1fr}.secstocks{gap:14px}.secgrid,#sec-general,#sec-cases,.casegrid{grid-template-columns:1fr}.md table{display:block}.topbar .crumb{display:none}.tabbar{overflow-x:auto;flex-wrap:nowrap}.tabbtn{padding:7px 12px;font-size:13px}}
+</style></head><body><div class="topbar"><a class="logo" href="../../../index.html">投研<b>Wiki</b></a><div class="crumb"><a href="../../../index.html">投研 Wiki</a> › <a href="../index.html">知识库</a> › <a href="../index.html#dir=%E6%96%87%E7%AB%A0&amp;g=%E5%8E%9F%E5%A7%8B%E6%96%87%E7%AB%A0">文章</a></div><div class="topnav"><a href="../../../../report/index.html">📊 Value Line</a></div></div><div class="wrap"><h1 class="page-title">2026-12-16-我有充足的时间-ToddCombs在巴菲特身边十五年学到了什么</h1><div class="meta-line"><span class="tag tag-wiki">Wiki</span><span style="margin-left:auto;color:#b0b5bd">raw/research/articles</span></div><div class="md" id="md"><h1>【园丁推荐】Todd Combs 在巴菲特身边十五年学到了什么 | Invest Like the Best（访谈逐字稿）</h1>
+<blockquote>
+<p>来源：微信公众号「我有充足的时间」（园丁推荐）<br />
+原文链接：https://mp.weixin.qq.com/s/su87IOy2H77eqkkXvPQrYg<br />
+作者：Todd Combs（口述）、Patrick O'Shaughnessy（主持）；「我有充足的时间」整理<br />
+发布时间：2026-12-16 06:58<br />
+资料类型：访谈逐字稿（Invest Like the Best 播客中译转载）<br />
+原始来源：Invest Like the Best 播客（https://www.youtube.com/watch?v=YYp8i_GjTSA）<br />
+入库时间：2026-12-28</p>
+</blockquote>
+<hr />
+<h2>摘要</h2>
+<blockquote>
+<p>核心话题：巴菲特评估交易的定性框架 · 标普 500 三条件筛选 · 护城河与变化速度 · 芒格与比亚迪 · 伯克希尔并购 · 美国再工业化 · Anthropic 与创始人投资</p>
+</blockquote>
+<p><strong>一句话核心</strong>：Combs 复盘与巴菲特共事 <strong>15 年</strong>，披露巴菲特评估交易「<strong>95% 以上是定性判断</strong>」、午餐前用「<strong>约 15 倍或更低 PE + 50% 以上把握五年利润年化复合 ≥7% + 约 95% 把握五年后利润更高</strong>」筛标普 500，并坦言这套高确定性门槛让伯克希尔<strong>可能错过英伟达</strong>这类高赔率、快变化的机会。</p>
+<p><strong>关键数据</strong>：</p>
+<ul>
+<li>与巴菲特共事 <strong>15 年</strong>，视日程每天聊 <strong>3–10 次</strong>；每年约 <strong>200–250 笔</strong>交易机会来到伯克希尔面前</li>
+<li>评估框架：<strong>95% 以上</strong>为定性判断；企业质量 / 管理层质量 / 估值各打 <strong>1–10 分</strong></li>
+<li>三条件筛选：<strong>约 15 倍或更低 PE</strong>、<strong>&gt;50%</strong> 概率五年利润年化复合 <strong>≥7%</strong>、<strong>约 95%</strong> 概率五年后利润更高；苹果、General Dynamics、沃尔玛由此进入视野</li>
+<li>可可靠判断五年后样子的公司占比：疫情前十年 <strong>7/10</strong> → 该十年后期 <strong>1/10</strong></li>
+<li>规模与集中度：管理 <strong>250–300 亿美元</strong>，组合仅 <strong>10 只</strong>股票，前六七只占约 <strong>80%</strong></li>
+<li>摩根大通「安全与韧性计划」：<strong>10 年 1.5 万亿美元</strong>，初始 <strong>100 亿美元</strong>自有资本；已投 <strong>50–60 亿美元</strong>于 <strong>10–12 家</strong>非上市公司</li>
+<li>Anthropic：估值 <strong>300/600 亿美元</strong>轮未投，<strong>3500 亿美元</strong>轮投资，判断成功概率 <strong>95% 以上</strong></li>
+</ul>
+<p><strong>核心矛盾</strong>：</p>
+<ol>
+<li>高确定性门槛（<strong>95%</strong>）换来「几乎不踩雷」vs 系统性放弃英伟达式的高赔率、快变化机会</li>
+<li>规模是超额收益的敌人（<strong>250–300 亿美元</strong>）vs 转向非上市市场寻找不对称回报</li>
+<li>芒格对超额收益极度悲观 vs 应对方式是把钱极度集中在「<strong>只需做一次决定的股票</strong>」</li>
+<li>AI 擅长定量与模型 vs 定性判断在超额收益中的分量反而上升</li>
+</ol>
+<p><strong>跟踪要点</strong>：</p>
+<ol>
+<li>三条件筛选的早期原始口径见 2022 年格雷厄姆-多德早餐会纪要（<strong>90%</strong> 置信度、<strong>未来 12 个月 15 倍 PE</strong>、<strong>7%</strong> 复合增长）；本篇为 2026 年复述，数字有漂移，引用以 2022 年口径为准</li>
+<li>可执行判据：<strong>「五年后这家公司会是什么样」</strong>、护城河消退速度、<strong>「出价就是我的尽调」</strong>、<strong>路径依赖（十件事各 95% 乘起来不到一半）</strong>、单店/单次交付的单位经济效益</li>
+<li>关于美国再工业化、国防/能源/生物制药产业链与 Anthropic 的判断均为 Combs 个人观点，无系统数据支撑，不作本库事实</li>
+</ol>
+<h2>正文</h2>
+<p>Todd Combs 回顾在伯克希尔与沃伦·巴菲特共事的十五年。</p>
+<p>核心话题</p>
+<p>企业质量与估值、伯克希尔并购、查理·芒格的投资方法、美国再工业化、Anthropic 与创始人投资</p>
+<p>https://www.youtube.com/watch?v=YYp8i_GjTSA</p>
+<p>小苔花注：Todd Combs 回忆在伯克希尔的十五年，从沃伦·巴菲特如何评估企业、为什么常常只谈几个关键问题，讲到金霸王和 Phillips 66 的收购。查理·芒格在一顿饭后加倍持有比亚迪的故事，呈现了他如何在技术细节之外判断一群工程师的能力。离开伯克希尔后，Combs 在摩根大通用自有资本投资。他以 Anthropic 为例谈锚定效应，也从资本稀释、路径依赖和单位经济效益解释自己怎么看创业公司的成长。</p>
+<p>出价就是我的尽调。</p>
+<h2>开场</h2>
+<p><strong>Todd Combs</strong>：比亚迪是查理投的。Elon 那顿饭的意思就是，他能找出一百万个理由，说明这家公司做不成。我那天问查理，他是不是把比亚迪卖了。他说：「没有，我把仓位翻了一倍。」我问：「刚才谈话里哪一点，让您有信心把仓位加一倍？」在我看来，那是有史以来最精彩的一句话投资逻辑。</p>
+<h2>回忆沃伦</h2>
+<p><strong>Patrick O'Shaughnessy</strong>：Todd，节目开头我想先说明一件事。我们一开场肯定会谈不少沃伦和查理的事，但实际上，这次访谈大约一年前就约好了。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：时间一直很难凑，现在总算坐到了这里。看你怎么想，时机或许非常巧，也或许有点奇怪。我们约这期节目时，并没有打算专门谈他们两位。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：你曾经是有史以来最伟大投资人的得力助手，我肯定要问你从沃伦身上学到了什么，有哪些故事可讲。我还想把话题铺开，聊聊美国、世界和市场现在的处境，聊聊投资，以及你在摩根大通做的事。也可能谈几家我们都很感兴趣、也都投了的公司。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：但我想先问一件事。上周跟你聊天的时候，我特意留到现在才问，想当着大家的面聊。沃伦去世后，你是怎么慢慢接受这件事的？他无疑是有史以来最伟大的投资人。过去 15 年，你几乎每天从早到晚都在和他讲话。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：如果你愿意，能不能让我们听听，你到现在是怎么消化这件事的？</p>
+<p><strong>Todd Combs</strong>：说实话，我大概还没完全消化。一个人是慢慢向你展现自己的，这种事可能也要一点一点消化。今天早上 Jamie 来过，我们聊了聊近况。和一个人相处那么多年，我想谁也没办法一下子完全接受。15 年的往事一下子涌了上来。</p>
+<p><strong>Todd Combs</strong>：就像你说的，视当时有什么事情，我们一天聊三次、五次、六次，有时十来次。我几乎想不出有什么话题是我们从来没谈过的。我们一起吃过无数顿早饭、午饭、晚饭，一起参加过很多会议。我办公室门外有台可口可乐自动售货机，他会慢悠悠地走过来，我一听见机器响，就知道他要来看我了。</p>
+<p><strong>Todd Combs</strong>：回过头看，我对沃伦和查理都很敬重。近距离看到的人，和大家从远处看到的，常常不一样。多数人你越接近，就越难维持原来那么好的印象，因为缺点都会露出来。他们俩却完全相反。我和沃伦还会开玩笑，说千万别去见自己的偶像。不过对他们俩来说，事实恰好相反。</p>
+<p><strong>Todd Combs</strong>：我认识他们的时候 39 岁，自己管基金管了五年，再往前在一家基金干了三年。我和他们见面都不是为了面试，就是见一面。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：你最先见的是查理，对吧？</p>
+<p><strong>Todd Combs</strong>：对，我先见了查理。我知道我不想永远管一只多空基金、每个月都要交成绩单。我懂保险，也知道自己想要的是永久资本和浮存金。查理和我聊了六次还是十来次，才把我介绍给沃伦。</p>
+<p><strong>Todd Combs</strong>：我想说的是，他们俩都看到了我自己完全没有看到的某种东西。具体是什么我也说不上来，但那种感觉你一辈子不会忘。我在奥马哈，就在沃伦身边，和他相处的时间自然更多。他总是在验证和巩固我的直觉。你的直觉对了，他会给你肯定。直觉偏了，还有有史以来最好的投资人在旁边给你把关。我可以就这件事再讲很久，但要慢慢消化，他对我来说有点像父亲。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：15 年里，你身上最大的变化是什么？其中哪些主要是跟他共事带来的？</p>
+<p><strong>Todd Combs</strong>：还得说到他对直觉的强化。我自己管的多空基金成功熬过了全球金融危机。有人也许会觉得我有些过于自信，但我当时确实很相信自己的投资能力。那只基金专做金融服务，工业、医疗、科技这些行业，我的经验都不多。我从来没做过投行，也没做过并购。</p>
+<p><strong>Todd Combs</strong>：我懂企业，尤其知道金融公司的分析很难，得非常严谨。最大的收获大概是一下接触到了那么多事情。大家都知道，总部办公室只有 24 个人左右，首席财务官、司库、财务主管、内部审计，这些大多又是总部职能。</p>
+<p><strong>Todd Combs</strong>：一位非常亲近的朋友给了我很好的建议：「搬过去，坐在他身边，看看每天发生的每件事。」我刚到时，正赶上索科尔那件事。每天都在现场，这一点无法替代。我和妻子在奥马哈把三个孩子带大，奥马哈差不多是他们从小到大认识的整个世界。</p>
+<p><strong>Todd Combs</strong>：在任何机构里，位子越高，你接触到的世界往往自然就越小。沃伦非常善于抵抗这一点，也愿意让新的人走进来。这在人年纪大了以后并不常见。我们也建立了很深的信任。2012 年的某个时候，发生了两笔我们事先毫不知情的大交易。那时我们还没有 3,000 多亿美元的资金，也不是一家市值万亿美元的公司，沃伦却已经很习惯业内的大交易都会来找他。这两笔交易让我措手不及，也让他意外。</p>
+<p><strong>Todd Combs</strong>：有一天早上他一来，就走进我的办公室说：「你联系一下 Jamie、Lloyd、摩根士丹利等等。市场上有任何一笔交易，我们都要看到。」我就照做了。后来，每年大约有 200 到 250 笔交易机会来到我们面前。有不少是规模较小、可以并入现有业务的收购。实际做成的当然极少，交易谈不成有无数种原因。</p>
+<p><strong>Todd Combs</strong>：这件事持续了将近 15 年，那么长时间里接触到的交易量是惊人的。这也给了我和沃伦一起讨论它们的机会。他会过来问：「最近有什么事？」过去 24 小时里可能来了三笔交易，我们就一笔笔聊。哪怕明知不会做，沃伦也很喜欢把它们聊透，我也能听听他怎么想。</p>
+<h2>沃伦如何评估交易</h2>
+<p><strong>Patrick O'Shaughnessy</strong>：他会怎么做？会从哪里下手？</p>
+<p><strong>Todd Combs</strong>：95% 以上是定性判断，谈到数字的时候很少。我们后来形成了一套简明说法，各从 1 分打到 10 分，分别看企业质量、管理层质量和估值。没有哪笔交易三个方面都是 10 分。有时我们会说：「这笔值得聊，因为这项有 8 分，那项有 5 分，另一项有 3 分。」几乎都是定性判断。</p>
+<p><strong>Todd Combs</strong>：如果要概括，就是问：五年后，这家公司会是什么样？几乎所有公司的优势都在消退，随着时间变得更强的很少，成熟公司尤其如此。接下来再看今天的估值是多少。</p>
+<p><strong>Todd Combs</strong>：它值多少钱？一家公司今天看起来很贵，五年后可能很便宜。今天看起来很便宜，五年后也可能很贵。先从几个基本问题出发：它现在值多少？我估计五年后值多少？企业质量如何？护城河消退得有多快？五年后的情况，我们有把握判断吗？</p>
+<p><strong>Todd Combs</strong>：从 2012 年到那十年后期、但还在疫情之前，这大概是变化最大的地方。刚开始，十家公司里也许有七家我们能做出相对可靠的判断。比如一家早餐谷物公司或手表公司，五年后应该是什么样，我们心里还有数。</p>
+<p><strong>Todd Combs</strong>：到那十年后期，十家公司里能有一家就算幸运了。其他公司五年后长什么样，我不知道。整体仍然有 95% 以上是定性判断。数字本身没有多少可聊，我们会看一些简明的指标，比如人均营收、营业利润率与毛利率的关系、人均利润之类。我把这些叫作替代估值指标，数字大致就看这么深。归根结底是护城河和持久性。你愿意付一个倍数去买，到手的其实就是这些。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：回看伯克希尔的历史，沃伦和团队是怎样对待科技公司的，这里面有一条很有意思的线索。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：我很好奇你的看法。你以前和沃伦一起做过这些判断，现在在摩根大通也非常关注，你自己的看法还在不断变化。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：沃伦的看法是怎么变的？显然，买苹果是史上最出色的投资之一。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：我指的是伯克希尔投苹果这笔。请你再谈谈，为什么越来越难判断一家企业五年后会是什么样。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：还有，这样的环境会让他最擅长的方法变得难用吗？</p>
+<p><strong>Todd Combs</strong>：我想确实会，他自己谈这件事也很坦率。问题在于变化的速度。如果你要判断一条护城河能维持多久，在科技行业难度自然很高。还要考虑我们看的是多大规模的公司。谷歌、IBM、微软、苹果这些成熟科技公司，早期增长带来的好处多半已经兑现，之后变化越快，往往越不利。这里也有进出门槛的问题，客户容易进，也容易走。</p>
+<p><strong>Todd Combs</strong>：如果是一家年轻公司，从零走到一，渡过了死亡谷，刚上指数增长曲线，那正是你想投科技公司的时候。公司成熟了，已经走到发展历程的后段，事情就难得多。变化几乎总是在跟行业在位者作对。今天看英特尔就是这样。英特尔曾经天下无敌，几乎每一家科技公司都有过这样的时刻。到了那个阶段，要创新就变得非常难。</p>
+<p><strong>Todd Combs</strong>：我们也会谈比尔·盖茨那份互联网备忘录，90 年代后期他看准了很多事，微软最后从其中不少事情上却几乎没受益。这里面原因很多。显然，谷歌那些登月式项目也做得不容易。大型科技公司在变化这么快的环境中要创新，非常困难。查理会说到伽利略相对性，你自己可能向前跑得很快，但如果别人跑得更快，按红皇后效应，你其实在落后。</p>
+<p><strong>Todd Combs</strong>：我说的有点偏方法论。这也解释了我为什么即使投了 Snowflake，也很难对它五年后的样子有把握。我知道数据会非常重要，也知道 Snowflake 和 Databricks 很可能就是会非常成功的两家，但未知项和不确定性仍然很多。说到苹果，我记得沃伦公开讲过，他并没把它看作科技公司。他对品牌的判断一直非常出色。</p>
+<p><strong>Todd Combs</strong>：我以前提过一件事。午餐前大约一小时，他会下来找我说：「我们看一眼标普 500。把市盈率约 15 倍或更低的公司挑出来。我们要觉得，它们未来五年利润以至少 7% 的年复合速度增长的概率超过 50%，而且五年后利润比现在高的概率大约有 95%。」这种筛选方式很有意思。苹果是通过不止一种方式筛出来的，这是其中之一。当时还有General Dynamics、沃尔玛。回头看那份名单，几乎每一家都表现得非常好。</p>
+<p><strong>Todd Combs</strong>：回到你的科技问题，你可以说英伟达也应该在名单上，或者说，也许我们本该给它的成功概率更高的判断。你也可以说，这种筛法可能错过回报不对称的机会。如果知道英伟达有可能涨 100 倍，哪怕成功的概率更低一点，你也会愿意接受。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：总是要有所取舍。</p>
+<p><strong>Todd Combs</strong>：对，是有取舍。变化的速度有时可能就是我们投科技公司时遇到的难题。再考虑到我们能看的公司还必须达到一定规模，可选范围就更窄了。</p>
+<h2>沃伦的思维方式</h2>
+<p><strong>Patrick O'Shaughnessy</strong>：回想这 15 年，直到最后，沃伦的思维里还有什么是你始终看不透的吗？我相信你学到了很多做事的窍门和方法，</p>
+<p><strong>Patrick O'Shaughnessy</strong>：这些都让你变得更好，不过，有些人身上总有一些难以解释的东西。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：你会怎么形容沃伦身上的这种本领？</p>
+<p><strong>Todd Combs</strong>：关乎要害的事，他肯定能过目不忘。智力有不同层次，聪明、睿智、卓越、天才。比天才还高一层的是什么？化繁为简。很有意思吧？沃伦非常佩服查理化繁为简的能力，查理也这样看沃伦。他们俩在这方面都是世界一流的。</p>
+<p><strong>Todd Combs</strong>：一笔交易，我们可能谈五分钟、十分钟或十五分钟。我会把脑子里冒出来的各种想法都讲一遍。过三年、五年甚至七年，沃伦还会来问我。我有一张表格记录所有交易，但他不用查就能说：「你还记得某某打电话谈的那笔交易吗？那家公司营收 23.79 亿美元，营业利润率 42%，还有……」</p>
+<p><strong>Todd Combs</strong>：我得回头找，才知道是哪笔交易。他还记得那家公司是做什么的，也记得大概三个真正重要的点，仅此而已。其余的在脑子里都筛掉了。这当然还跟他处理信息的能力等因素有关，但他确实对重要的事过目不忘。真正难得的是，他能提炼出什么重要，而非事事都记得。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：他似乎也特别善于应对压力。2008 年，他写过一篇著名的专栏《买入美国股票，我正在买》。我忘了是在《纽约时报》还是《华尔街日报》。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：回看那 15 年，你和他一起经历的压力事件中，哪一次最值得讲？</p>
+<p><strong>Todd Combs</strong>：索科尔事件肯定算。其实和坐在今天的摩根大通没什么不同。不管在哪儿，如果有一位很高级的高管……</p>
+<p><strong>Patrick O'Shaughnessy</strong>：能不能先解释一下这件事，让不了解的人跟得上？</p>
+<p><strong>Todd Combs</strong>：这是围绕收购路博润发生的。我那时刚来，2010 年底加入伯克希尔。沃伦先后做了伯灵顿铁路和路博润的收购。事情在 2011 年夏天前后发酵。是高盛吧，我可能记错了，他们拿来四家化工公司的名字。Dave Sokol 拿给沃伦看，沃伦起先说没兴趣。我得说清楚，我离这件事的核心有点远，这些都是我后来听说的。</p>
+<p><strong>Todd Combs</strong>：后来 Dave 交易了当时还上市的路博润股票。沃伦后来可能是改变了想法，决定推进收购，接着就有了内幕交易指控，Dave 辞职了。这件事让沃伦很受打击。那天早上他进来的时候，我亲眼看到了。</p>
+<p><strong>Todd Combs</strong>：这事情已经说过很多，沃伦也公开谈过，我就不再复述了。全球金融危机时我还没来，这件事是我亲眼看到的，除此之外，还真没有多少类似的压力情形。大家都知道沃伦不插手日常经营，公司管理也高度分权。他真正深入参与的子公司大概只有盖可保险。我们每年会一起去两次，几乎总在 2 月和 8 月。周四晚上吃饭，周五一整天听汇报。这是他格外珍惜的一家公司。从很多方面说，对他来说它就代表着伯克希尔。其他子公司的经营，他很少干预。</p>
+<p><strong>Todd Combs</strong>：市场当时也没有太多巨大的压力。2011 年夏天确实碰上了欧洲银行危机，市场可能跌了 20% 或 25%，我记数字未必准。这对我反倒很好，因为我当时刚开始建自己的投资组合。</p>
+<p><strong>Todd Combs</strong>：沃伦很多事都做得世界一流，远超常人的本领不少。比如，他能把杂音和干扰挡在外面，对真正重要的事始终保持专注。我确实没见过他处在很多高压情形里。他常说自己每天跳着踢踏舞去上班，干得很开心。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：确实是这样。</p>
+<p><strong>Todd Combs</strong>：的确如此。问题总是会有，要处理的事也永远有，但他信得过自己的得力下属和子公司，让他们自行处理。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：2018 年，我有幸参加过你和沃伦的一次晚餐。能不能讲讲他那种出了名的六小时晚餐，为什么这么特别？</p>
+<p><strong>Todd Combs</strong>：有一次在 Happy Hollow，聊得特别好。我记得 Brett 也在，对吧？聊了很多圣母大学，也聊了很多内布拉斯加的橄榄球。</p>
+<p><strong>Todd Combs</strong>：从我的角度，有件事很有意思。比如我们那时投了航空公司，只投了四家最大的。有几家没投，你可以想象，他们打来电话，觉得很受伤。坦白说，沃伦最不喜欢对人说不。非说不可时，他很擅长拒绝别人，但他喜欢见来访的 CEO。每年我会接待 50 到 100 位来奥马哈的 CEO。他会说：「最值得见的告诉我，带他们来。」我通常先陪他们聊一个小时。伯克希尔的办公室就一间会议室，在后面的角落里。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：你们那边的办公室可没有这儿这么漂亮。</p>
+<p><strong>Todd Combs</strong>：各有各的样子。我会挑大约四分之一、或者三分之一的人找沃伦来聊。有时我提前告诉他，他也对那家公司感兴趣。三个人就坐下来谈，CEO 有时也会带上财务总监。不论是六小时的晚餐还是两小时的面谈，每个人离开时都带着一种非常好的感觉，也往往抱着很高的期待，以为我们会投资，甚至买下他们的公司。</p>
+<p><strong>Todd Combs</strong>：我没有想夸大自己的作用，但最后常常是我去跟他们说：「可以，不过也许得等以后有机会再说。」这说明了沃伦待人的方式。就说那一次六小时的航空公司晚餐，他们出门时感觉伯克希尔要么会收购他们，要么会买到 9.9% 的股份。</p>
+<p><strong>Todd Combs</strong>：不过，每一顿饭你都能学到很多。身处最高位的人往往很孤独。许多 CEO 来见我们、跟我们吃饭，其实只是需要听听建议。由于种种原因，他们觉得有些事不能去找董事会，或者公司内部没有能谈的人，有时只是想听听我们会怎么判断。我的收获之一，就是能成为很多 CEO 信任、愿意交心的人。</p>
+<p><strong>Todd Combs</strong>：然后沃伦一进来，照他那一套跟他们谈完，他们又觉得交易已经谈成了。</p>
+<h2>从查理·芒格身上学到的事</h2>
+<p><strong>Patrick O'Shaughnessy</strong>：也说说你和查理的经历吧。最初是他带你进入了伯克希尔的，他本人当然也极为出色。回顾你和查理相处的整个过程，</p>
+<p><strong>Patrick O'Shaughnessy</strong>：你最记得哪些故事或简单的道理？</p>
+<p><strong>Todd Combs</strong>：从哪儿说起呢？我在 2010 年夏天见的查理，也不知为什么，我们从一开始就很投缘。第一次在 California Club 吃早饭，一吃就是六七个小时，一直聊到午饭。服务员收过桌，又摆上午饭的餐具，后来又收了一次。那次我们其实几乎没聊投资。我只说过，我想买一家小保险公司，靠经营它获得浮存金。我懂保险，带自己的公司挺过了信贷危机，也相信自己懂投资。查理觉得这是个绝妙的主意，不用多想。</p>
+<p><strong>Todd Combs</strong>：我们谈了家庭、生活、科学和宇宙。我给他带了两本书，《Just Six Numbers》和《Ubiquity》。当然，他两本都读过了，我记得《Just Six Numbers》才在上周出版，那还是一本很冷门的书。此后我每个季度都会去看他。临终前他已经 99 岁多了，离 100 岁差一点。去世前一个月我还见过他。我这人很无趣，通常美国中部时间晚上九点就上床看书了。我们在洛杉矶他家客厅坐着，太平洋时间晚上十点，他反而越聊越精神。我说：「查理，我就不打扰你了，我去睡吧。」他会说：「别、别、别。」于是我们再坐着聊好几个小时。疫情来了以后，有一阵就没法每个季度都去。但正如外界谈过很多次的，早在我去伯克希尔之前很久，沃伦就一直拿想法跟查理商量。</p>
+<p><strong>Todd Combs</strong>：不管多复杂的问题交给查理，他都能一下抓到要害。沃伦思考得很深，是世界上最好的资本配置者。查理的知识面非常广。他对建筑很感兴趣。到了晚年，去他家，你还会看到他在为加州大学圣巴巴拉分校研究建筑图纸。他也为密歇根大学、加州理工学院等做过类似的事。除了体育，查理什么都愿意讨论，尤其是科学。多年来从他身上学到的东西太多了。我第一次见他时印象深的一件事，是「深水地平线」事故刚发生。</p>
+<p><strong>Todd Combs</strong>：不知怎么谈到了这件事。我记得他问我看过 BP 没有，作为一只股票怎么看。那次我们很少谈股票，我提到可以考虑卖一份便宜的价外看跌期权，还把它跟 70 年代末福特 Pinto 的事情作了比较。当年涉及的零件可能只值两美分、或者两美元，大致就是那样。这既是保险问题，也是市场问题。</p>
+<p><strong>Todd Combs</strong>：他还喜欢用这类小事考察人，给对方充分的空间，看看对方会怎么想。他俩都是这样。这跟分权管理是一回事，既不事事插手，也不会拿一长串运营细节去管人，尽管他们知道这些事。查理有过一种说法，叫自主经营，或者「分权到几乎等于弃权」。这样一来，你反倒能专注于真正重要的三到五件事，思路也更清晰。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：能不能详细说说，他们俩给了你很大的空间是什么意思？是不会先暗示你他们想听什么吗？</p>
+<p><strong>Todd Combs</strong>：没错。他们想亲眼看看对方会怎么做。给足空间，再问：「那这件事呢？」首先，这样能看到对方真实的思路。很多人很擅长揣摩上司，知道老板想听什么。给足空间，这就成了一张白纸，从头开始。他们不光对我这样，对所有人都这样。对方怎么想、有什么意图，他们因此看得更清楚。</p>
+<p><strong>Todd Combs</strong>：给人空间还会看到另一件事。俗话说给一寸就要一尺，有人会利用这份空间，你也就看清了他的用意。他们俩已经做了太多年，都是凭直觉。有一次我跟他们分别聊，说这其实是很高明的办法。他们甚至没意识到自己一直都这么做，这就是他们为人的方式，完全是自然流露。</p>
+<h2>伯克希尔怎样做交易</h2>
+<p><strong>Patrick O'Shaughnessy</strong>：那么大规模地做交易，你学到了什么？全世界几乎没有别人有这么多钱，而且是公司的钱，自己直接出资，不是在代别人管基金。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：再加上他们那么长的历史和那么好的声誉，这种环境非常独特。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：在那样的环境里谈交易，哪一点最有意思？</p>
+<p><strong>Todd Combs</strong>：首先，是机会实在太多了，就像我说过的。其中 99.9% 多半都不值得做，本来也不该做。但一个人能看到一千笔交易，就应该至少能挑出三笔有意思的。可以筛出比平均水平更好的机会。第二，任何做过并购的人都知道，小交易花的时间跟大交易一样多，很多时候还更长。</p>
+<p><strong>Todd Combs</strong>：伯克希尔讲分权，必须有一套合适的管理班子。小交易未必有那样的管理人员，成熟的大公司更容易有。从可信度区间来说，规模越大的收购，有很多方面反而更容易判断，比如管理层、护城河和企业质量。理论上，一家《财富》美国 500 强公司能给你的数据点，自然比一家准备并入现有业务的小公司多。</p>
+<p><strong>Todd Combs</strong>：我们也做过一些小交易。有些投资做得极为成功，比如收购 Charter Brokerage，或以富含现金的股权互换拿下 Phillips 66 的流动改进剂业务。关键在于值不值得花时间和精力。要么有机会做到五倍或十倍，才能对伯克希尔产生实质影响；要么并入某家子公司，对那家子公司来说是能做到五倍或十倍、有分量的交易。但它们都得花时间。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：五到十倍是你们判断投资的具体门槛吗？还是一个概念上的说法？</p>
+<p><strong>Todd Combs</strong>：倒不一定。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：那你怎么把握门槛？</p>
+<p><strong>Todd Combs</strong>：交易越小，回报越需要有不对称性。其中一笔我记得是 3,500 万美元，另一笔或许不到 10 亿美元。说错了，是 3.5 亿美元，10 倍估值，他们赚的是 3,500 万美元。但你想想，就算是一笔十亿美元的收购……</p>
+<p><strong>Patrick O'Shaughnessy</strong>：要对伯克希尔的整体业绩有影响，规模得大到难以想象。</p>
+<p><strong>Todd Combs</strong>：就是这样。规模越小，你还要对自己的判断有更高的把握，因为当然不希望在小交易上犯错。跟规模大得多的交易相比，尤其是一笔股票投资，那是一扇双向门，错了还能卖掉。大型上市公司能变成五倍股或十倍股的情况并不多。如果遇上了，也可能是运气好，一开始并没有按那个潜力来估算。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：你们做一件重大交易，从拆解交易到谈判，通常是怎么走完的？要多久，有哪些步骤？你、沃伦和卖家之间怎么交流？能不能带我们看一看整个过程？</p>
+<p><strong>Todd Combs</strong>：我有个挺好笑的故事。我们做金霸王的交易时，我和沃伦为另一件什么事飞到纽约，具体是去干什么我忘了。金霸王在康涅狄格州，我就过去和他们见了面，当时它属于宝洁。</p>
+<p><strong>Todd Combs</strong>：我走进一间会议室，我记得大概有四五十人，而我们这边只有我一个。桌子另一边给我们预留了四五十把椅子。我们聊了五到十分钟闲天，他们问：「要不要等等其他人？」我说：「抱歉，只有我一个。」这差不多就是我们在伯克希尔做事的方式。我们请芒格托尔斯律师事务所，交易推进时会让外部律师进来。通常是我、长期担任首席财务官的 Mark Hamburg 和沃伦三个人协作。大家都知道，沃伦不想要资料室之类的东西。金霸王这笔我确实进了资料室，查了石棉、铅、环保责任之类的问题。</p>
+<p><strong>Todd Combs</strong>：不过那笔交易非常直接。再举一个例子，沃伦原来持有康菲石油，它后来分拆出代码 PSX 的 Phillips 66。分拆公告出来时，沃伦下来跟我说：「我想干脆全卖掉。」表面看就是一家炼油公司，他没兴趣，炼油在历史上是门糟糕的生意。我看过以后，发现里面还有雪佛龙菲利普斯化工和几项相当好的资产。我们因此建了一个很大的仓位。</p>
+<p><strong>Todd Combs</strong>：几年后，我记得当时的 CEO 姓 Garland。我在得克萨斯州见他，他提到准备分拆流动改进剂业务。我说：「我们可能真有兴趣。」富现金换股交易很少有人做，因为涉及不少生僻的税务规定。</p>
+<p><strong>Todd Combs</strong>：沃伦持有康菲石油已经够久，我们可以利用富现金换股免税完成交易。长话短说，我问格雷格想卖多少钱，业务赚多少，看了一眼资产负债表、回报率和它具体做什么。差不多五分钟，我们就握手把交易定了。我说，当然还要给沃伦过目。可我很熟悉他的想法，知道他会非常支持、会很喜欢。果然如此。他打给格雷格，两人聊过，整个交易差不多一个周末就谈完了。</p>
+<p><strong>Todd Combs</strong>：非常干净，也很直接。实话说，我们做的多数交易几乎不怎么谈判。这门生意，懂了就是懂，没懂就是没懂。我们不想淹没在资料室的细节里，纠缠调整后 EBITDA 里那点微妙差别。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：有句流行的话，资料室是交易的坟场。</p>
+<p><strong>Todd Combs</strong>：对。我自己管基金时做空过 MBIA，现在这都是公开的了。它对外筹资，开了资料室，有几十家私募股权机构进去看。最后确实有几家做了那笔投资，结果也并不好。我的意思是，资料室没有回答任何一个真正需要回答的问题。我无意说谁对谁错，但资料室不光可能让交易谈不成，还会产生一堆噪音，让你全然看不到大局。</p>
+<p><strong>Todd Combs</strong>：Charter Brokerage、Phillips 66 的流动改进剂业务，那些交易根本没有资料室。流动改进剂是一门绝佳的生意。你要搞清手里有什么筹码，最后还是回到定价权。对任何管道公司而言，它几乎是唯一的供货商。那它已经用了多少定价权？</p>
+<p><strong>Todd Combs</strong>：它原来归在大机构里，有没有冗余开支能削减？管理团队合不合适？这些才是核心问题。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：还记得那次晚餐上沃伦讲的故事吗？你们买了一家公司，资产负债表上有一堆车贷还是什么。他在讲那件事，你也说过那笔交易做得很快。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：同桌的 Brent 就问：「等等……」</p>
+<p><strong>Todd Combs</strong>：对，我记得。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：「你们怎么做尽调的？做了多久？」沃伦问他：「你什么意思？」Brent 说：「你们花了多久才把资料看完？」</p>
+<p><strong>Patrick O'Shaughnessy</strong>：沃伦说了一句我永远忘不了的话：「不，你理解错了。出价就是我的尽调。我知道那堆贷款里有一大堆烂账。」</p>
+<p><strong>Patrick O'Shaughnessy</strong>：「我就按最坏的情况出价。就算里面全是烂账，我也不会吃亏。」</p>
+<p><strong>Patrick O'Shaughnessy</strong>：这种想法很有意思。</p>
+<p><strong>Todd Combs</strong>：你得先假定对方在蒙你。大家都知道，我们不想看预测，因为预测总会出错。你得假设，对方拿给你看的是最好听的故事、最好看的版本，第一印象也就是最好的一面。再往后翻，会发现到处都有雷。用保险的说法，问题是发生频率和损失严重程度，有多少雷、会炸多大。你要据此调整，先假定问题存在。</p>
+<p><strong>Todd Combs</strong>：重要的是，得结合企业质量来看。如果企业非常出色，企业本身、护城河、持久性、回报率、杠杆水平或没有杠杆，都是安全边际。这样你可能承受较多、较大的问题。如果企业本身不行，其他东西几乎都补不上。可以用估值弥补风险，也可以靠企业整体的质量弥补，差不多就是这样。</p>
+<p><strong>Todd Combs</strong>：要预设有很多问题。那些交易里每一笔都有些问题，我们只在整体层面考虑过，没有逐个细查。你可以说，没有细到量子层面。</p>
+<h2>定价权</h2>
+<p><strong>Patrick O'Shaughnessy</strong>：太有意思了。你说到定价权，伯克希尔的历史里经常把它当作好生意的一个重要指标。问题也许太简单，但今天对你来说，什么算是一门好生意？</p>
+<p><strong>Patrick O'Shaughnessy</strong>：你是怎么理解的？</p>
+<p><strong>Todd Combs</strong>：说到定价权，我以前在前进保险做的是定价分析，后来才做投资。数据和定价都是我格外关心的东西。不能说这就是全部，毕竟也可以说管理层最重要，或者别的什么最重要。但真正有定价权的公司非常少。大家挂在嘴上，就像总说护城河一样，很多公司压根没有护城河，或者没有自己想的那么深。</p>
+<p><strong>Todd Combs</strong>：比如我还在投资上市证券的时候，从 Mastercard、Visa 上市就持有，大概有十五到二十年。它们有定价权，今天可能比五年、十年或十五年前少一点。当年它们有很多尚未使用的定价权，为什么上市，现在大家也都知道。沃伦用过一个比喻：你每天不是在给农场的边界多添几英亩，就是在把地卖掉。</p>
+<p><strong>Todd Combs</strong>：在我看来，这也可以用来讲定价权。公司有很多按钮可以按，尤其是上市公司，为了让股价涨、为了把利润做到目标，就会去按按钮。你可能一直觉得自己有定价权，用过头了才会发现，定价权是会被毁掉的。多数公司没有定价权，但大多数 CEO 都觉得自己多少有一点，结果可能就是用得太多、太频繁。</p>
+<h2>为什么离开伯克希尔</h2>
+<p><strong>Patrick O'Shaughnessy</strong>：你为什么决定离开伯克希尔？</p>
+<p><strong>Todd Combs</strong>：第一，我刚去的时候就和沃伦说，只要他在，我就会全心投入。我也对查理说过同样的话。他们是我的偶像，也是我的导师。第二，规模是超额收益的敌人，毫无疑问。我管的是 250 亿至 300 亿美元。美国公开市场的竞争不输世界上任何市场，稳定获得超额收益几乎不可能，随便看什么数据都是如此。</p>
+<p><strong>Todd Combs</strong>：事情变得越来越难。规模越大，可看的标的越少。刚去的时候，轻轻松松能找到五百到一千家公司。我接了 Lou Simpson 在盖可保险管的投资组合，25 亿美元。六个月之内，沃伦把额度翻了一倍。再过六到九个月，又翻了一倍。后来也接管了一些养老金资产之类的，剩下的增长来自投资业绩。</p>
+<p><strong>Todd Combs</strong>：到最后，那五百到一千家公司变成了五十家左右，也只是勉强能让伯克希尔的业绩有所变化。我记得大概 2018 年，沃伦有天来找我。公司名就不点了，免得得罪人，都是家喻户晓的大公司。你能对它们有什么别人没有的优势？基本已经摆在那里了，得等市场出现极端错位。</p>
+<p><strong>Todd Combs</strong>：而我喜欢钻研细节。加入伯克希尔之前，我在前进保险工作。我把它看成一家创业公司，它确实是按创业公司的方式运作的。早期有几笔很成功的投资，也是在创始人带队的企业上做成的。后来我负责盖可保险，所幸有很大的自主权。我们在公司里办了四五个创业项目，组建非常小的突击队，六人、八人、十二人，最多不超过十九人。我们把这些业务从零做到营收超过十亿美元，用了六个月、九个月、十二个月。</p>
+<p><strong>Todd Combs</strong>：我在盖可保险做的事里，这大概是最有成就感的，也让我突然意识到自己真正想做什么。我有幸在摩根大通董事会待了十年，也开始了解 Palantir。Stripe 的 John 和 Patrick 我也认识，大概都是十年前的事。我还接触到了 SpaceX。这些基本都不是我们在伯克希尔做的。整个意思是，几年前，十亿美元的非上市股权投资都很罕见。即便伯克希尔能投进去，我们当然也有可能做到，对整体业绩依然没多大影响。</p>
+<p><strong>Todd Combs</strong>：这是我热衷的事，加上 Jamie 一年多以前宣布了安全与韧性计划，事关美国的未来。某种程度上，我们为了财务效率，把最难做的事情都外包掉、放弃掉了。</p>
+<p><strong>Todd Combs</strong>：波音之类的公司当年把一切外包出去，结果我们都看到了。他们现在竭尽全力扭转，但这要很久。它没有一夜之间发生，也不会一夜之间解决。对于那些不是大宗商品的关键能力，我们能不能掌握自己的命运，关系极大。比如电池技术、芯片，我们关注五个主要领域，还可以再列很多。</p>
+<p><strong>Todd Combs</strong>：这是很长一串理由。这些问题攸关国家的未来，我也可以更投入地去做自己喜欢的事，和创始人合作，并且能跟 Jamie 共事。他不光是这一代的杰出 CEO，放到几代人里也很难得。这里的管理团队非常出色，我们掌握的资源也几乎是别处没有的。</p>
+<p><strong>Todd Combs</strong>：我也不知道刚才讲了多少条理由，但这样选很合理。沃伦也告诉我他要退休，所以时机到了。</p>
+<h2>美国如何把最难做的事外包</h2>
+<p><strong>Patrick O'Shaughnessy</strong>：如果请你给今天的美国商业界做一次「国情咨文」，你会怎么说？</p>
+<p><strong>Todd Combs</strong>：两年前，情况极其严峻，因为我们连自己有问题都不知道。资本市场里的人当然知道药明、宁德时代、小米、比亚迪这些公司。除此之外，多数美国人对自己做过什么、又是怎样明明暗暗作出决定把许多工作外包掉的，基本没意识到。现在政界已经有了不少共识，事情是我们自己造成的。</p>
+<p><strong>Todd Combs</strong>：因为这些业务不像软件，可以上杠杆、追求很高的回报，我们才做了那些决定。轻松的钱赚得太多，我们有点陶醉，以为自己只出点子就够了。我们够聪明，创新会自己来。但这漏掉了一点：要想创新，你得亲身扎进细节，把事情从头做到尾，掌控链条上的每一环。举五个领域，不分先后，前沿科技、国防或国防科技、再工业化、能源，还有生物制药产业链。</p>
+<p><strong>Todd Combs</strong>：我们在前沿科技上领先很多，这不会让人意外。满分十分，我们做得非常好。不过，很多基础组件和上游支撑环节还需要下功夫，因为当中有不少我们没有掌控。这些领域又是相连的，比如需要稀土，就到了另一段产业链。国防科技大概是其次做得比较领先的一项。多数领域总体在往正确方向走，因为大家已知道有问题。一个好处是，美国是一个开放式的体系，而有些别的体系是封闭式的。开放体系通常胜过封闭体系，因为更善于应对变化，行动也更快。封闭体系需要自上而下地推进，等形势变了，又会遇到变化和在位者作对的问题。</p>
+<p><strong>Todd Combs</strong>：在这些领域，我们对问题的认识程度各有不同。生物制药产业链上，说我们毫无进展可能过于极端，毕竟已经筹了许多钱，也有了一些进展。不过，相对于该做的事情，我们还在棒球赛第一局的上半场。</p>
+<p><strong>Todd Combs</strong>：美国要再工业化，就得有机器人。做机器人需要磁铁、执行器，这意味着需要稀土。这是一条环环相扣、非常复杂的产业链。当前方向是对的。我希望，政治意愿能足够强，别在政治风向难免改变时也跟着变。我希望公众能多一点有见地的讨论。比如我过节回家跟家人聊天时，他们也知道这些事，那才是力量和势头真正能起来的地方。资本主义极善于发出信号，我们却发了 25 年错误的信号。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：能不能再往深一点谈？你说的是把难做的活外包给美国以外的制造商和其他企业，很多人可能会把它叫作全球化。这背后是什么样的激励，有怎样的来龙去脉？</p>
+<p><strong>Patrick O'Shaughnessy</strong>：哪些地方真正走错了，有什么办法修正？</p>
+<p><strong>Todd Combs</strong>：资本主义很善于找到价格最低的来源。就像在人行道上倒水，水总会找到裂缝。坦白说，我不是这方面的专家，但几乎所有向海外转移的东西，最初都是从廉价劳动力开始的。我认为电池是个很好的例子。补贴当然可以谈很久，但当时把电池技术放在那边开发，成本更低。我说的开发表现在当时之后发生了什么创新。</p>
+<p><strong>Todd Combs</strong>：很多因素共同起作用，包括政治、监管、政治意愿、公众有没有意识到问题，还有政府政策。稀土首先并没有那么稀有。</p>
+<p><strong>Todd Combs</strong>：其次，难题并非找到稀土，而是加工稀土。那里有堆积如山的法规。以前在伯克希尔，伯灵顿铁路想修一条到洛杉矶港的支线，因为那边所有东西都得靠卡车运。我记不清是两英里还是十英里。审批拖了大约二十年，许可证还是没批。大家都知道有这些问题。</p>
+<p><strong>Todd Combs</strong>：再加上你只看表格，只看投入资本回报率，就有点像公地悲剧。你当然会说：「我做软件回报要高得多，何必做像当年 Molycorp 那种高度资本密集、最后倒闭的生意？让中国做就行了。」只要有难度，或者要大量资本、劳动力，或两样都要，当时看最容易的就是让别人做。每一个这样的单项决定都算得上正确。</p>
+<p><strong>Todd Combs</strong>：可合起来，就是我理解的公地悲剧。整体结果恰好是错的。是不是资本主义的错，可以讨论，但最后要回到政策本身。很多事情原本不该发生。纺织品、家具和同质化商品外包可以接受，我们无需控制它们也能掌握自己的命运。企业也可能走进同样的陷阱。外包看起来更便宜，直到某天发现没那么便宜了。到那时，专业能力已经流失，想转向也转不动。算表格是一回事，质的判断是另一回事，长期真正让你吃大亏的往往在后者。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：《Apple in China》是我今年最喜欢的几本书之一，讲得很透，苹果和富士康，还有在中国的其他合作方，相互依存到了什么程度。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：你刚才提到比亚迪、宁德时代等公司，有些听众一定知道。药明是你非常感兴趣的一家，我敢说绝大多数听众没听过它，或者不知道它怎么做生意。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：与西方的同类公司相比，它有些事情做得让你很佩服。你能讲讲去考察是什么体验、它在做什么、哪一点让你感兴趣吗？</p>
+<p><strong>Todd Combs</strong>：我是这样理解和解释的。我喜欢把行业看成一条产业链。看航空航天，就得从锻造一路看到最终环节。医疗行业假设分为十二个子行业，哪怕制药里面也有合同研究组织等不同环节。每一个环节单独就是一个行业，有不同的卖方和买方分析师研究。环节之间需要交接，每一次交接都多了一层路径依赖。药明几乎实现了全链条的纵向整合。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：让大家能跟得上，能说说他们具体是做什么的吗？</p>
+<p><strong>Todd Combs</strong>：大致上是从开始到结束都做，他们得掌握整条产业链。开发一种蛋白质、一个分子、一种药物，他们把过程掌握在自己手里，不靠外包。这里当然还有监管方面的因素。按我了解的情况，在美国可能要十年、十二年甚至十五年，在他们那里可能只要九个月到三年。这是许多事情共同作用的结果。在做的过程中，专业能力也积累起来，还能推动创新。道理总是一样，你得实际去干，而且得反复干。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：在做事的过程中学会它。</p>
+<p><strong>Todd Combs</strong>：那种攸关存续的风险，就是差距最后拉得太大。当然，每个行业不同，技术的好处是让你有机会跨越式赶上。有时看上去还没开始就已经输了，差得太远，永远赶不上，后来也可能跳过一些阶段。</p>
+<p><strong>Todd Combs</strong>：美国的医疗行业难得惊人，这又得回到我们这里的支付方制度。一家药企要开发某种东西，如果在美国做花钱更多，时间长得多，外包给中国或者药明更省，每一家公司当然都会选对自己最有利的办法。这跟当初让我们陷入眼下局面的原因一样。要扭转，就要让经济激励发挥作用，必要时配合政策，因为大家得看到经济回报，不会只凭一片好心去做。</p>
+<h2>他在摩根大通的职责</h2>
+<p><strong>Patrick O'Shaughnessy</strong>：你怎么看自己现在负责的工作？能不能先大致说说你到底在做什么，迄今做了什么，为什么要做？</p>
+<p><strong>Todd Combs</strong>：公布的「安全与韧性计划」覆盖这些行业，期限十年，规模是 1.5 万亿美元。作为计划的一部分，我们最初有 100 亿美元可投，全部是摩根大通资产负债表上的自有资本。结构和伯克希尔有很多相似之处。我们没有冗长复杂的投委会流程。Jamie 作为 CEO 可以否决我的决定，但这是我们自己的钱，没有基金架构，也没有有限合伙人。想持有一项投资，基本可以永远持有。</p>
+<p><strong>Todd Combs</strong>：我负责战略投资组，很多投资会落在刚才说的五类里，如果有格外有意思的机会，也可以投到这些领域以外。「安全与韧性计划」的不同之处，是我们希望产生实际影响，但经济账也得算得过来。没有理由投资只求影响、经济上站不住脚的事，重蹈过去最后破产的覆辙。两边要平衡，既符合经济规律，又能产生实际影响。如果回报因此稍低一点，从全局看可以接受。实际上，投资的领域和方式都很灵活。</p>
+<p><strong>Todd Combs</strong>：可以投上市公司，也可以投非上市公司。我迄今投的都是非上市公司。我们大概投了 50 亿到 60 亿美元，分在十到十二笔投资里，覆盖了大部分领域，都是非上市公司，阶段也都比较靠后。至少从我的角度，我不想投三百五十家只到种子轮或 A 轮的公司。广撒网不适合我。有的人确实擅长在那么早的阶段把企业挑出来，我没有他们的本领。这些公司得经历常说的从零到一，再跨过「死亡谷」。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：你说过几次「死亡谷」了。你怎么定义它？</p>
+<p><strong>Todd Combs</strong>：从零做到一之后，最终还要真正扩大生产。规模生产和验证概念能否成立，完全是两码事。这是一个门槛。</p>
+<p><strong>Todd Combs</strong>：我想，只有一份 PPT 的时候就算零吧。得把产量扩大到有意义的规模。你也知道，资本还是一项约束。在美国，只要经济上讲得通，资本几乎就不应该成为约束。</p>
+<p><strong>Todd Combs</strong>：我们的做法更接近成长股权投资，往往等到发展后期再进，那时反倒可能是整段周期里最有吸引力的时候。一家公司即便比两年前贵了十倍，把成功概率和未来的结果算进去，仍可能是好得多的投资。我们在伯克希尔经常看到这种情形，尽管回报的不对称程度可能小一点。我的精力主要放在这里。现在的非上市市场也比以往任何时候都深得多。</p>
+<p><strong>Todd Combs</strong>：放到两三年、五年前，这里好些公司早就上市了。所以在不在公开市场交易，更多只是称呼上的差别。你要找的是非常出色的创始人。他们吃饭睡觉都惦记公司的事，半夜两点醒来也在想。沃伦总说：「晚上上床时想的是它，半夜醒来时想的是它，早上起来想的还是它。」这是创始人的心态，责任感强到近乎着迷，吃饭、呼吸、睡觉都离不开这件事。</p>
+<p><strong>Todd Combs</strong>：然后你要找能够用资本给这把火再添柴的公司。如果你一出资，它成功的机会就有 99% 或接近这个概率，能参与这样的事很美好。这些公司里有不少将来可能取代现在的《财富》美国 500 强企业，你要找的就是下一批这样的公司。要是能那么早投进亚马逊、沃尔玛和那些好企业，这件事根本不用多想。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：开聊前你说过，如果沃尔玛当年经营得无可挑剔，亚马逊可能连诞生的机会都没有。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：能不能多谈一点这类现象？你现在到了非上市市场，坐在这些向在位者发起挑战的创业公司这一边，</p>
+<p><strong>Patrick O'Shaughnessy</strong>：从桌子的另一边看过去，你对这件事的认识是什么？</p>
+<p><strong>Todd Combs</strong>：我经营过一家非常大的公司。惯性是一股极强的力量。我想其中很多都跟人性有关。你去经营一家大企业，或者负责大企业里某个相对独立的部门，又会碰上伽利略相对性的问题。多数人聪明、努力，每天都在四处救火，还得应付积年累月的技术债。大公司可能过于奖励一点一点的改善。</p>
+<p><strong>Todd Combs</strong>：沃伦常说，CEO 应该是首席风险官，也应该是首席声誉官。我到盖可保险后自然也反复说过这句话。大约一个月后，我开始把自己也叫作「首席新陈代谢官」。公司越大、越成功，人就越容易过得舒服。这只是人性。</p>
+<p><strong>Todd Combs</strong>：这未必是在批评谁。只是舒服其实是很糟糕的一种感觉。感到舒服的时候，你实际上在落后。事情就是这样。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：吃得太饱的人，想不出创新。</p>
+<p><strong>Todd Combs</strong>：完全正确。人一舒服，小步改良就会让人觉得自己已经进步了很多，边角上的成绩也容易受到过度奖励。这样下去，公司会慢慢失去生机和相关性。可以想想亚马逊说的「第零天」之类的观念。CEO 每天都得用创始人的心态与这种惯性对抗，非常难。创始人要颠覆的，恰恰就是大公司没有做到的那部分。要是大公司每天都把工作做到位，创业公司根本没机会生存。出租车行业如果自己做好了，就不会有优步、Lyft。John Malone 也说得很好，如果有线电视行业自己理清了，奈飞就不会出现。</p>
+<p><strong>Todd Combs</strong>：这有点像辩证唯物主义，你的优势最终也会让你陷入困境。比的是创业公司能不能先获得大公司的规模、分销、品牌和组织经验，还是大公司先学会创业公司的灵活和速度。回到我们在盖可保险做成、营收超过十亿美元的那四五个创业项目。一开始，有个团队是 2,500 人，另一个也许有 1,000 人，还有一个有 500 人。</p>
+<p><strong>Todd Combs</strong>：我没有责怪他们，但这些项目都做不动。原因在于遗留系统、技术债和数据、基础设施、治理、编目等方面的欠缺。之前没人这么试过，当然也就没有为此准备过。你得在另一个地点找六个人，从零按真正的创业公司来做。看到这边五个里五个都做成了，而原来的架构一个都做不成，这让我更相信这种做法的力量。</p>
+<p><strong>Todd Combs</strong>：现在的世界有一个特点，变化总比人们想的来得慢，直到它突然一下子快起来，进入拐点。当你总也追不上变化，就知道已经到了那个拐点。这也许还是红皇后效应。今天很多事都到了这一步。加上非上市市场更深，现在比以往任何时候都容易创办一家公司。</p>
+<p><strong>Todd Combs</strong>：取代老牌公司的位置也更容易。这对它们提出了更高要求。威胁比过去大得多，谁都躲不过。</p>
+<h2>Anthropic 与新一代巨头</h2>
+<p><strong>Patrick O'Shaughnessy</strong>：你在伯克希尔时，给 Jamie 等所有人打电话请他们把交易发来，几乎什么机会都看到了。你看过很多美国大型企业怎样经营，这构成了很丰富的参照。现在你又投了十二家新公司，很多行动快得惊人。你来这里的第一笔投资是 Anthropic。我很喜欢你跟我说过的「价格更高，不一定更贵」，也许可以拿 Anthropic 举个例子。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：如果把你以前仔细研究过的典型美国大公司，跟这批新公司放在一起比较，谁来经营、怎么经营、目标是什么，这些方面最有意思的区别有哪些？你现在已经看到了什么？</p>
+<p><strong>Todd Combs</strong>：说到 CEO 的职责，应该对战略负责。运营的细节也得管，基础工作要做好，把事情往前推进，要善于用人、招聘，把合适的人安排在合适的位置。还有资本配置。在很多《财富》美国 500 强公司里，创新并不在这份日常职责清单上。在一家大公司里孵化创业团队、反复试错是很难的。白纸起步就容易很多，愿景也能说得更清楚。你不用擦昨天的屁股，没有技术债，也没有几百套遗留系统。你可以从第一天就按 AI 原生的方式做事。</p>
+<p><strong>Todd Combs</strong>：我猜很多传统公司如果能亲眼看到一家 AI 原生公司从零怎么做，再让它们选一次，都会选后者。这样就不用拿 99% 的时间处理过去留下的问题。如果再有一个极度投入、有勇气、有纪律、目标明确的创始人，最后也找到了产品与市场的契合点，当然，这很难做到，那这些公司就几乎没有什么东西拦得住了。</p>
+<p><strong>Todd Combs</strong>：你提到 Anthropic，这类投资我们在伯克希尔基本没做过。我看过估值 600 亿美元那一轮，我可能把数字记得差一点，你也许比我记得更清楚。大约是 300 亿和 600 亿美元那两轮，当时还非常不确定。</p>
+<p><strong>Todd Combs</strong>：那时候是 OpenAI 占主导，最终谁会脱颖而出还不清楚。我来摩根大通后的第一笔投资，做在估值 3,500 亿美元那一轮。我们这些年都会犯很多错，也都从中学过东西。Daniel Kahneman谈过的锚定效应就是一个大问题，这已经被反复证实了。</p>
+<p><strong>Todd Combs</strong>：各种方式都可能让你高估或低估概率。但在 3,500 亿美元那轮，我看这件事的方式，和苹果、亚马逊市值在 2,000 亿到 2,500 亿美元时没有多大区别。你可以推演它值一万亿美元，列出要到那里必须发生的三件事。当然，谷歌等其他公司也有过这样的情形。你可以说，我有 99% 的把握那三件事会发生。也许要三年、五年、七年，时间不知道，但会发生。AWS 会领先，利润会以某个速率复利增长，回报会到某个水平。苹果则会有很高的客户留存率，诸如此类。</p>
+<p><strong>Todd Combs</strong>：估值 3,500 亿美元时的 Anthropic 并没有多不一样。按它在对数增长曲线上所处的位置，确定性可能赶不上那两家。但至少在我看来，当时有 95% 以上的把握。相比之下，估值 300 亿或 600 亿美元的时候，可能连一半的概率都没有。把成功概率算进去，这笔就很容易做决定。再考虑上行空间的不对称性，一家有护城河、优势持久的好公司，市值完全可能超过一万亿美元。英伟达等公司已经给过例子。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：谈到你的投资组合，我总对那些刚刚落选的公司很感兴趣。假设有上百家公司在规模、业务进展等方面都达到你的最低要求。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：你最后投了十家或十二家。那我特别想知道，排在第十二到第二十四位的那些，有哪些问题让它们没能入选？有没有共同点？</p>
+<p><strong>Todd Combs</strong>：一些共同点是，遇到出色的创始人，有时一眼就知道你找对了人。当然也会看错，我就肯定看错过。有时候只是彼此不太合拍，我没把握。有时候我可能对相关行业不够了解，或者才刚开始研究它，没有哪一条一定排在前面。</p>
+<p><strong>Todd Combs</strong>：投资有一个诀窍，也是我一直感兴趣的地方：市场不在乎你的置信区间有多大。就像沃伦说的，股票不在乎你有没有持有它。你不如别人了解一个行业，别人就比你更容易确定一个可靠的区间，于是你会遇到优选以及逆向选择的问题。</p>
+<p><strong>Todd Combs</strong>：我能用第一性原理从别的行业推过来。比如 Anthropic，我离 AI 专家可太远了，但我知道的一部分原理跟它重合，可能占到 80%。Databricks 之类也是如此。换个行业，重叠程度可能只有 20%，我的把握就撑不起那个估值。也许我不懂行业，也许跟创始人合不来，也许只是没有找到完全符合条件的机会。也有可能接触得太晚，更常见的是太早。它还处于一个很早的位置，到下一轮才可能走到我希望的地方。有几家我第一轮没投，下一轮他们回来说：「好，现在我们做到了。」</p>
+<p><strong>Todd Combs</strong>：很多这样的事情要赌非常长的时间，这就是风险投资的常态。今年我大概看过五六十份太空公司的融资材料，也许会成一两家。但太空行业到底会怎样，谁知道呢？难度极高，又非常吃资本。用一个我可能说得太多的词，它有极强的路径依赖。核聚变也一样。量子计算领域我认识的人，三年前都说现在就能实现，聚变也是一样。今天估值五十亿、一百亿、一百五十亿、二百亿美元的时候错过，我完全可以接受。真等其中一家跑通，假设它那时已经值一千亿美元，多数人会说一路上错过了。按刚才 Anthropic 的例子，如果它最终能占住一个数万亿美元的市场，那个时候反而可能是远好得多的投资，完全没问题。</p>
+<p><strong>Todd Combs</strong>：事情难不会另外给你加分。最后一点跟资本有关，是稀释。这些行业都极其资本密集，肯定远超过软件，也超过过去很多行业。已经有很多报道谈 AI 和数据中心，但其实我说的这些都是资本密集行业。</p>
+<p><strong>Todd Combs</strong>：我在全球最大的银行工作，位置很有利，能看到很多机会。还有生态伙伴、朋友给我介绍项目，团队也做了很多工作。资本密集意味着什么？周末有位创始人打给我。他们到了增长拐点，通常会考虑股权融资，大部分创投机构会举双手赞成。我说，你们也许可以考虑用一部分资产担保融资替代股权融资，少被稀释一点。</p>
+<p><strong>Todd Combs</strong>：稀释非常切实，本身就是一种路径依赖。你在 A 轮左右投进去，盼着回报能到一百倍。按定义，概率本来就很低。可即便真的成功，也不意味着你能拿到那一百倍。等它最终走到终点，你的持股比例可能已经被稀释了 80% 或 90%。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：你多次用了「路径依赖」一词。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：我想听你解释一下，它具体能帮投资人找什么，或者避开什么。比如你说过，每家公司都是某条产业链的一部分。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：你说的路径依赖到底是什么意思？它怎么帮助你做更好的投资决定，或者避免误判？</p>
+<p><strong>Todd Combs</strong>：我原来做保险、后来做投资，大概早就有这方面的认识。在沃伦身边，坐下来跟他一笔笔谈交易、谈股票，也进一步强化了这种直觉。尤其是并购，多数我们后来没做，也确实不该做。我们会不断问：「那这件事呢？这件事呢？还有这件事呢？」假设有十到十二件都要发生，每件事的概率是 95%，把它们乘起来，</p>
+<p><strong>Todd Combs</strong>：概率就不到一半。我觉得这一点被大大低估了。人们容易高估自己判断的把握。多数人会说，80%、90%、95%，那肯定稳了。要把事情拆开看，并不需要弄得过分刻板或数学化。企业每天都可能有一百万件事出错，事实上确实每天都在出错。尤其是创业公司，某种程度上就是有组织的混乱。</p>
+<p><strong>Todd Combs</strong>：你要想清楚会发生什么，又回到沃伦那句话，我们会把可能出问题的事算进估值里。问题肯定存在，区别在于怎么把它算进去。为把事情尽量查清，我们会做大量渠道调研，以前在公开市场投资时我也这么做。</p>
+<p><strong>Todd Combs</strong>：我们几乎像做调查报道的记者一样出去找客户、供应商等各方谈。一份资料可能至少有五十页。有些公司和行业，我手头有几千页这样的资料。你要熟悉到好像合手的手套一样。哪怕突然让你进入这家企业，遇到的意外也应该越少越好。你想搞懂优势、劣势、盲点，以及这家企业每天靠什么运转。人们谈文化时习惯笼统地讲，但每家公司的文化和运转方式都很不一样。</p>
+<p><strong>Todd Combs</strong>：我想说的是，企业有很多脆弱之处。对这些微妙差别有更深的认识，你才能抓住细节，再用这些细节交叉验证基本判断，搞清你到底在投什么。</p>
+<h2>国防、能源与生物制药</h2>
+<p><strong>Patrick O'Shaughnessy</strong>：我想逐个深入谈谈几个主要领域。前面你提到过从一到十给它们打分。如今你看过几百家公司，已经知道哪些东西有人在做，哪些还没人做，也能和老牌企业对比。我想逐项听听你现在学到了什么。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：从国防说起吧。我从来没有投过国防企业，虽然看过数不清的公司。跟太空行业一样，我们看过一百家太空企业，一家也没投。可我一直对这两行很好奇。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：国防创业公司的格局现在怎么样？为什么你觉得它们有意思，也很重要？迄今你学到了什么？</p>
+<p><strong>Todd Combs</strong>：很容易去批评那些主承包商。查理常说：「告诉我激励是什么，我就能告诉你结果是什么。」我们给国防行业设置的激励，就是成本、成本、成本。想想如果让沃尔玛或亚马逊按成本加成给大家报价，东西可能会比现在贵五倍或十倍。大家都看到了，这会掏空供应链。说到变化是在位者的敌人，问题是它们能不能改变自己、扩大供给？现在供应链已经完全僵化，美国正在设法扭转。</p>
+<p><strong>Todd Combs</strong>：很多人大概熟悉 Anduril，后面还有半打不错的国防科技公司。它们的优势在于，未来的世界会很不一样。今天就已经不同，比如无人机相对于坦克的地位。任何在位公司都很难转型，你还得连供应链一起改。借句行话，老牌企业在多条战线上同时作战。很多人都知道，这方面的开支一直在降。我想两党至少能在一点上达成共识，供应链太僵，得让它更有韧性。</p>
+<p><strong>Todd Combs</strong>：我的判断是，不少创业公司能从瞄准的一个细分切口进入，再慢慢扩张。估值合适时，我宁可多次押注于此，也不会总去赌在位企业能顺利变革。也不用把它看成只能二选一。洛克希德这类在位企业仍然会存在，像General Dynamics就是很好的公司。</p>
+<p><strong>Todd Combs</strong>：它们会继续做各自的事。Hadrian 也可以进来和好几家合作，帮它们做得更好。这可以对双方都有利。很多原理就是我前面说过的，只是因为战争本身的性质，以及过去几年我们看到的变化，在国防领域呈现得格外明显。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：你觉得我们需要什么？报道说弹药不够用了，部分问题可能就是产量和制造，另一部分可能要靠创新，比如新的武器。乌克兰战场显然让人看到战争形态正在变化。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：在你看来，美国国防产业最迫切的需求是什么？</p>
+<p><strong>Todd Combs</strong>：就是数量，还要更便宜。我无意点名批评哪一家。我们过去采购若干架 F-35、若干艘核潜艇、若干艘战列舰或航母，以及坦克等等，也采购极昂贵的导弹。装备性能追求尽善尽美，恨不得每次都百分之百准确，但做出来非常慢，又非常贵。这些情况已有不少报道。我们的实际需求比原来的五件、十件、一百件大得多，那些数字后面还要多加好几个零。要提供这样的数量，就需要规模和速度。好处是，也就没必要每件都追求百分之百。</p>
+<p><strong>Todd Combs</strong>：达到 80%、90% 或 95% 也可以。难题往往堆在最后那一点。不管在盖可保险、在这里，还是别处，我们做项目时，问题总出在最后的 0.1% 或 0.2%。生产线也是一样。如果能拉高产量、规模化生产，就不必处处追求极致，成本因此降低，供应链也会因为有量而更加稳健。这是产量增加后能形成的良性循环。</p>
+<p><strong>Todd Combs</strong>：无人机确实需要数百万架。整个领域都在向自主化发展，从非常缓慢的节奏转到追求速度和规模。眼下还处在很早期，我想这就是这些国防科技创业公司关注的机会。譬如导弹，《华尔街日报》写过 Castelion 的导弹和老牌企业产品在成本、精度上的对比，差异极大。</p>
+<p><strong>Todd Combs</strong>：作为一个国家，作为纳税人，这都是我们应该希望看到的进展。Shield AI 在做自主飞行的战机之类的产品。当然，它们的能力离 F-35 还远，F-35 是了不起的装备。这两类装备都需要。我是这样看的。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：如果产量是答案的一部分，这里面既有数量，也有被规模化生产的产品本身的创新。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：那么放到前沿科技呢？你已经在前沿科技上花了很多时间，</p>
+<p><strong>Patrick O'Shaughnessy</strong>：眼下最需要的是什么？</p>
+<p><strong>Todd Combs</strong>：现在显然需要能源、算力和电力。把过程拆开看，你是在把沙子变成智能。从石英砂到智能，需要算力和电力，这就是制约因素。</p>
+<p><strong>Todd Combs</strong>：还有件事我们没谈。很多领域的格局越来越接近赢家通吃。回看十年、十五年、二十年前的标普指数，看看市值如何集中在头部。从 FANG 到美股七巨头，大家都知道市值在向头部集中。现在有 AI、英伟达等，集中程度进一步提高。我认为集中度还会提高，分布两端的极端结果会越来越多。</p>
+<p><strong>Todd Combs</strong>：拿互联网来说，它产生了很多好处。好事往往发生得更频繁，坏事也有，不幸的是，坏事一旦发生往往很严重。我想前沿科技会让这两种趋势都加速，但眼前的约束仍是能源。数据中心还要看中期选举后的情况。以后会不会设到太空或加拿大，得再看，但能源确实不足。</p>
+<p><strong>Todd Combs</strong>：有个有趣的数字，一天中的峰值负荷是 1 太瓦，平均值或中位数约为 300GW，当然随季节变化。这中间有 700GW 的调节空间，理论上可以用电池储存。水电、鸭子曲线等等，解决方式很多。如果着眼于生产率和效率，能找到办法缩小这段差距，能用的量就差不多能达到三倍。这也是一方面。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：听起来像是在替我们在 Base Power 的好朋友 Zack 打广告。</p>
+<p><strong>Todd Combs</strong>：对，顺便插一句嘛。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：生物产业这边，前面已经聊过药明。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：它正好可以当作切入点。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：你说这一块走得还比较靠后，可能需要更多关注、资本、创新和创业者。现在到了什么位置？全行业最需要什么？</p>
+<p><strong>Todd Combs</strong>：最需要的是把环节之间的交接理顺。即便 Isomorphic 等做的那些前端工作全都无可挑剔，只要整个链条上的交接加起来还要十年、十二年、十五年，问题就没解决。动物试验需要它应有的时间，最终还得做人体试验，这些都要时间。AI 会改善吗？毫无疑问。能缩短时间、让你多试几次吗？绝对可以。可最后如果还是十年、十二年、十五年，就没有竞争力。必须想办法疏通交接、监管等环节。</p>
+<p><strong>Todd Combs</strong>：在我看来，五个领域里，这一个进展最少。主要是美国的医疗体系非常陈旧，又跟世界其他国家很不一样。我们不是单一支付方体系，掌握的数据甚至比不上英国这样的单一支付方国家。很多研发从蛋白质层面起步，我们连这些数据可能都没有，或者数据不够好用。要做的事还很多。好消息是，我好像看到过一组数字，仅这十年就有大约 300 亿美元投进生物技术公司。还没有药出来，但最终会有的。</p>
+<p><strong>Todd Combs</strong>：这要花时间。不过，一旦有了好想法，你总会想办法放大它，早点动手。以前经营公司的时候我常说，先尽量往前提。有 60% 的概率做对，结果显然就会更好。</p>
+<p><strong>Todd Combs</strong>：人容易误以为这些事都是单向门。商业里几乎没有什么是不可逆的，用人决定算一个。如果能早点做，另外 40% 的情况即便做错了，你也处在更好的位置。因为已经知道哪里错了，可以转向、可以改。设法缩短整个过程，减少路径依赖、交接和摩擦，非常关键。任何一个环节关起门来都做不到。</p>
+<h2>投资创始人</h2>
+<p><strong>Patrick O'Shaughnessy</strong>：稍微插问一句，最后两个领域待会儿再谈。你现在见很多创始人，跟见一家成熟公司的人很不一样。成熟公司掌握大量数据，</p>
+<p><strong>Todd Combs</strong>：对，以前聊的是他们总部有多少人之类的问题。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：而且见的是管理者，并非创始人。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：有没有什么问题是你特别爱问创始人的，几乎每次碰面都要问？</p>
+<p><strong>Todd Combs</strong>：当然。以前见大公司，我会问些问题，把对方从准备好的讲稿里拉出来。每个人都备了一套说辞。我会问：「你们总部有多少人？」没人会这么问。「你们做并购的有多少人？通常怎么做？内部怎么评估？每笔都要到你这一级吗？」还有个沃伦很喜欢的问题：「如果你没办法把全部身家都放在自己公司的股票上，必须选一个竞争对手，你选谁？要是做空一个竞争对手，你会选谁？你敬佩谁？」这是为了走进对方的思路，看看他重视什么、怎么想。</p>
+<p><strong>Todd Combs</strong>：见创始人和见高管没有那么不一样，只是可以少一点按部就班。所有创始人每天都在跟约束打交道。我最喜欢的问题很简单：「今天挡住你的是什么？」</p>
+<p><strong>Todd Combs</strong>：「你觉得眼下的约束是什么？解决以后，下一个会是什么？如果有一根魔杖，你最想消除哪个长期约束？」这样会让对方谈得更细，比问他什么让他睡不着更具体。</p>
+<p><strong>Todd Combs</strong>：然后还要问人。想法没错，业务也开始有势头了，你有没有合适的人？没人事事都行，谁都有盲点。世界一流的 AI 工程师也许不知道好的财务总监是什么样，也不一定懂什么是优秀的公司职能。这些事在你那里运作得如何？每天忙着扑火、解决当前约束时，你怎么腾出手去扩大规模？</p>
+<p><strong>Todd Combs</strong>：我也会问客户结构。很多公司从小客户起步，签约和流失都容易。那之后怎么扩大到中大型企业？和摩根大通或沃尔玛这类客户打交道，完全是另一回事。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：你跟这类创始人相处的时间，边际收益是怎么递减的？你做了十二笔投资，假如要估一下，首次下单之前你平均跟每位创始人花多少个小时？</p>
+<p><strong>Patrick O'Shaughnessy</strong>：也谈谈这条曲线大致是什么形状。</p>
+<p><strong>Todd Combs</strong>：我不喜欢太折腾对方。我们听到过一种评价，既有我们投的那十二家说，另外大约二十几家深入研究过的公司也说过。也许人家本来没打算夸我们。说我们问得特别细，在他们的资料室里找到了其他人没指出的错误。</p>
+<p><strong>Todd Combs</strong>：我很重视单位经济效益。可以是一家沃尔玛门店，也可以细到 Zack 做一次上门交付，我们会算它单次的投资回报。单个单位弄懂了，理解整家公司就容易得多，因为接下来只是乘上数量、往外推算。和这些创业公司的创始人，包括最后没投的，我花的时间当然要比通常同《财富》美国 500 强的 CEO 见面多很多。</p>
+<p><strong>Todd Combs</strong>：Visa、Mastercard 换过多少任 CEO 我记不清了。我和以前在摩根大通工作过、后来去 Visa 的 Ryan 聊过。很多别的 CEO 我甚至没说过话，因为我了解那门生意。Ryan 听了可能会有意见。</p>
+<p><strong>Todd Combs</strong>：创业公司发生的变化也多得多。他们在处理各种约束和问题，我既做过经营、又做过投资，可能有不一样的角度，可以在两种身份之间切换。力所能及时我也喜欢帮忙。你应该也一样，周末可能收到短信问：「这事你怎么看？」有时谈战略，有时是个很具体的问题。但时间是单向门。</p>
+<p><strong>Todd Combs</strong>：所以到一定时候就得做决定，谁也没有无限的时间。我不喜欢花几十个小时跟创始人坐在一起，最终又一分钱不投，给对方制造错误的预期。彼此都有时间成本。有的创始人想让我们来一整天，我会尽量直说：「我估计 90% 的可能不会投，我不想占用你整个管理团队一天的时间。」我的办法有点像搭格架，一步步去验证，让判断的把握提高到某个水平。每家公司都不同，但到了某个点，我就可以说：「现在适合再花些时间谈了。」这样双方才都值得投入。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：那把同一个问题问你自己，要取得成功，今天的约束、下一个约束和长期的约束分别是什么？</p>
+<p><strong>Todd Combs</strong>：做企业时反而容易回答。我在盖可保险最初有一张待办单，好像有 286 项，到离开时缩成了一页。就是把基础工作做扎实，一件接一件解决。对我来说，把投资中这三个问题都拆到底，其实很简单：找到下一批一个时代才出几家的公司。它们本来就没有多少。今天可以举 Stripe、SpaceX、Palantir 等例子。回到十年前，当然也还有别家。它们都是一代才出几家的公司。</p>
+<p><strong>Todd Combs</strong>：你要确保在为时已晚之前能看到它们。也许看得太早，但我反而喜欢早一点看，因为我可以跟着成长。我最成功的股票投资，都是在真正买入以前就已经跟踪了很久。</p>
+<p><strong>Todd Combs</strong>：后来遇到什么事，公司暂时陷入低谷。你对它已经很了解，一路都在追踪关键节点。私募市场同理。这样的公司有成千上万，能看的范围几乎没有尽头。你得想办法尽快用筛子把那些可能成为时代代表的公司挑出来，尽管很多次会看错。然后要有流程接着跟踪，看自己的把握是 20%、50% 还是 70%，根据后续信息更新判断。到最后，最大的约束说到底就是时间。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：有个办法是招五十个人，不过这不是你的风格。那怎么办？总有取舍。你只有一个人，我知道你老在美国各地飞，和这些人见面，也投入了很多精力。但你不可能见到每个人，又把每笔研究做到自己想要的深度。你是怎么做的？靠嗅觉吗？</p>
+<p><strong>Todd Combs</strong>：一定程度上靠直觉，也靠单位经济效益。最近我们看了一家公司，讲出具体名字就好说多了，不过这里还是只谈逻辑。接下来一段时间，它的成本得降 30% 才能打平，离目标就更远了。我们花了很多时间一项项看物料清单，弄清能把成本降到那个水平的把握究竟有多大。希望他们最终做到，但我们达不到自己要的置信度。</p>
+<p><strong>Todd Combs</strong>：我说花很多时间，主要是指在细节上花功夫。这些工作我们能做，也可以由分析师做。在伯克希尔，我任何时候实际上只有一个分析师，因为本来就只看大约五十家公司。</p>
+<p><strong>Todd Combs</strong>：看沃尔玛、耐克、星巴克，我真需要再找一个分析师吗？我现在做的这类投资，要深入一线得多，接触到的行业变化大，很多又不熟悉，也会有很多不同的问题要问。说到底，你得知道什么时候收手。不能看一千个项目，就对每一个做尽调、进入每一个资料室。要承认自己的限度。我今天没聪明到能看懂核聚变，也没聪明到能看懂很多别的事。不过我确实有足够的好奇心去花时间学，因为这也是我自己的乐趣。</p>
+<p><strong>Todd Combs</strong>：我每天可以比前一天多懂一点。这里面有些领域我的起点非常低。希望有一天，两条线会相交，可能五年、十年，也可能永远不会。到那时，我懂得足够多，对该行业有把握，行业里也许会有三家成功的公司。我就可能找到一家类似亚马逊的企业，有据可依地判断它会成为下一家万亿美元公司。</p>
+<p><strong>Todd Combs</strong>：你要尽快知道什么时候该放手，这需要直觉，也要接受自己会犯错。同时要能认出，当一个恰当的创始人带着公司到了那条增长曲线的起点，什么时候你可以知道这事能成。接下来主要是资本和规模的问题。路上会颠簸，但这事会成。如果它是一家成熟的上市公司，你也会愿意投它。即便现在还没有盈利，还在消耗现金。亚马逊和沃尔玛烧了几十年现金，但早就能看出它们会成功。你希望看到的是用于推动增长的资本开支。</p>
+<h2>查理、超额收益与人生目标</h2>
+<p><strong>Patrick O'Shaughnessy</strong>：你能说说「逼自己变得卓越」的想法吗？我记得是查理说的。</p>
+<p><strong>Todd Combs</strong>：不久前的那个夏天，我在读 Ralph Waldo Emerson 的东西。他写自立、清教徒的伦理、每天都多懂一点，也写谦逊地承认自己错了。多数人很难承认自己错了。查理倒很喜欢承认自己错了，沃伦也是。</p>
+<p><strong>Todd Combs</strong>：查理说「折磨」，用词确实重。他有时会有意夸张一下，只有他能那样把意思说透。本质上，就是一点一点踏实用功。他有句话说得好：「这本来就不容易。要是你觉得容易，那你就是个傻瓜。」大意如此。难才正常。应该一点点啃进去，一点点做得更好。每次进步一点，并不意味着好结果马上就会掉到你怀里。它可能需要非常久，本来也就应该这样。</p>
+<p><strong>Todd Combs</strong>：查理乐在其中。他喜欢拿起一本书，学自己全然不懂的事。别人送他一本他已经懂了的书，比如投资书，他根本不会读：「真的？我能从里面学到什么？」所以才会有刚才的《Just Six Numbers》，就算刚出一周，他也已经读完了。有个小故事我可能讲过，跟引力有关。这也几乎是我唯一能记住的部分。</p>
+<p><strong>Todd Combs</strong>：查理能把整本书记住。把引力常数写到大约第 60 位，最后一位是 6。这就是我对那本书记得的全部，我可能还记错了。如果换成 7，宇宙就会散开。要换成 5，大爆炸可能都不会发生。大概十六年前，2010 年夏天，我跟查理聊这件事，还想显得自己懂一点。查理说：「对，可他们漏了第七个变量。」现在我已经想不起那是什么变量了。</p>
+<p><strong>Todd Combs</strong>：他给作者写电子邮件，说他漏掉了第七个。他很认真地解释为什么，那位作者省略了一个变量，简直让他在智识上难以接受。作者回信说：「天哪，你说得太对了。我以为多数人理解不了，原来打算留给下一本书。」查理回复：「不，第一本书就该全部写进去。」这就是查理。去过他家的人都知道，他身边会摆着一百本书，每一本的内容他都能记得。</p>
+<p><strong>Todd Combs</strong>：他就是不断让自己更聪明，这也是他知识面广的原因。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：他怎么看人生的目标？我也很好奇沃伦怎么想。</p>
+<p><strong>Todd Combs</strong>：他们俩都把回馈社会当成人生目标的一部分。他们自己公开谈过，我想我并没有在替他们表态。技能和运气是两回事，你得有能力把运气变成自己的机会。但我想，他们俩都会把自己成功的很大一部分归于运气。比如在合适的年代出生在美国，有机会到市场里做资本配置，所在行业一旦做成功，回报会非常丰厚。</p>
+<p><strong>Todd Combs</strong>：查理一直在亲自回馈社会，支持密歇根大学、加州理工，也深度参与了洛杉矶市区儿童医院的工作。</p>
+<p><strong>Todd Combs</strong>：查理对每个这样的项目都很热心。沃伦最初、也是始终最爱的是伯克希尔、奥马哈、盖可保险之类，他把慈善交给别人办，办得很有效。回馈社会对他们两人都重要。</p>
+<p><strong>Todd Combs</strong>：他们到九十多岁仍然保有的求知欲，实在令人惊叹。取得那么大的成就，也没有躺在过去的成绩上。多数人到了足以自满的位置，就不再往前了。</p>
+<p><strong>Todd Combs</strong>：只要还保有这种求知欲，就不容易自满。沃伦和查理都觉得，现实世界是最精彩的一部电影，因为它一直在变，而且一天比一天变得快。什么造就一位出色投资人，可以列一张很长的表。但不论投资人、CEO 还是海豹突击队员，真正成功的人有些共性，因为大家都是人，归结起来要有谦逊、求知欲，还要有行动力。无尽的求知欲能让你不断进步，但最终必须自己去做，有其中两样而缺另一样，结果都不行。</p>
+<p><strong>Todd Combs</strong>：他们俩大概都会非常看重这三样东西。沃伦的好奇心极强，强得可以说超出十六个标准差，他也很谦虚。不过，他如果看到一件事我们根本无能为力，就会说：「那我们为什么还要聊？」这些东西得同时具备。在这一点上，他们两人非常相像。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：两人都活得很长，几代人以前就开始投资了。他们差不多是能在市场上取得超额收益的最好例子。伯克希尔纵观整个历史，大幅跑赢了标普 500 这样的指数。单看数字，这种成绩就极为罕见。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：如果把超额收益放到未来去看，</p>
+<p><strong>Patrick O'Shaughnessy</strong>：你觉得它会从哪里来？你一直都在追求它。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：未来在哪里还能找到超额收益？比如说，只要把合适的数据给 Claude，它的分析已经能超过最出色的分析师。这样的趋势在继续，</p>
+<p><strong>Patrick O'Shaughnessy</strong>：最后什么能留下来？超额收益从哪里来？这不好答。</p>
+<p><strong>Todd Combs</strong>：沃伦和我其实经常聊超额收益。查理比沃伦更早变得悲观，我刚……</p>
+<p><strong>Patrick O'Shaughnessy</strong>：是对超额收益整体悲观，对吧？</p>
+<p><strong>Todd Combs</strong>：对。我第一次见查理时，还没见过沃伦，查理和我聊过要不要一起做点什么。查理说：「要取得超额收益，基本不可能。但要真有人能做成，我认为你的性情应该合适。」他夸了我很多，有点夸过头了。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：那可是 2010 年。他 2010 年就觉得超额收益已经没了。</p>
+<p><strong>Todd Combs</strong>：一点没错。当然，总会有反例。我在伯克希尔拿着很大的资金规模，不少年份还是跑赢了市场，沃伦也是。区别是什么？我想最好的办法是从自己的经历谈。过去那 15 年，先说我去盖可保险以前的前十年。更早自己管基金时，我给一年的表现打分，十分满分，打六分或七分，照样能跑赢市场，有时能领先两位数的百分点。到后来，即便我觉得已经打出了自己能力范围内接近完美的一年，比如八分或九分，也只能勉强跑赢两三百个基点左右。市场总有自己的行情。你也可以说，全球金融危机以后市场一直涨得很好。</p>
+<p><strong>Todd Combs</strong>：甚至都没经历过一次真正意义上的衰退。这类说法一直有效，直到哪天失效。但我想实证数据毫无疑问会告诉你，美国资本市场是全球深度最大、竞争最激烈的地方。正因为如此，照理就不该有超额收益。</p>
+<p><strong>Todd Combs</strong>：非上市市场完全不同。你得先受邀才能参与交易。大约十年前，Stripe、Palantir 和 SpaceX 大概分别值 20 亿、50 亿和 100 亿美元。我记得和查理说过，Palantir 的估值可能是 200 亿美元，也可能是 2,000 亿美元，Stripe 会是家千亿美元以上的公司。当时那种不对称性和今天肯定不一样了，但在非上市市场里，只要肯找得够多，我相信仍然可以找到。</p>
+<p><strong>Todd Combs</strong>：比一年前、两年前、三年前、五年前难吗？当然，理应如此。有钱可赚的地方，竞争就应该越来越激烈。AI 会改变很多，让它变得更难吗？会，而且这大概就是它应有的运作方式。有些人觉得以后再无超额收益，就像有些人会对未来十八个月或三十六个月的美元走势提出极端看法一样。很难说。能知道的只有它会越来越难。这本来就该发生，也没什么不好。</p>
+<p><strong>Todd Combs</strong>：某种程度上，你可以说更需要回到第一性原理。查理说过一句话，我说不出他那种效果。他觉得，就认识到最优秀的 1% 管理者有多重要这一点而言，他排在所有人的前 1%。他不是说自己能把这些人找出来，他说的是，他知道有多重要。然后才是这句话的落点：他一辈子都还在低估这种重要性。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：他已经知道这件事有多重要了。</p>
+<p><strong>Todd Combs</strong>：投资里有定量和定性两个方面。既然 AI 特别善于处理定量信息、做模型、执行硬规则和处理非此即彼的代码，从定义上讲，这可能会让定性判断变得更有分量。这大概是我最有把握的推测。</p>
+<h2>查理、Elon 和比亚迪</h2>
+<p><strong>Patrick O'Shaughnessy</strong>：已经聊了差不多两个小时，最后我想请你讲几个故事。你跟有史以来最有意思的投资人一起共事过。姑且说有史以来吧，至少有资格上投资界的拉什莫尔山。你身后就有一座拉什莫尔山。你想不想随意说几个我们还没讲到的故事？哪几件事最能说明他们是什么样的人，每次想起来你都觉得很开心？讲什么都可以，我想用这种有意思的方式结束。</p>
+<p><strong>Todd Combs</strong>：之前已经提到过一段。我每季度都会去看查理，慢慢我们就非常熟了。我在他家客厅一坐就是六七个小时，其实极少谈投资。公平地说，他总会谈开市客，我们当然也会谈伯克希尔，除此之外更多是在聊科学。记得哈勃望远镜有新发现的时候吗？他很着迷。我们坐在那里，他还想知道，自己有生之年能不能弄明白什么是暗物质。话题非常随意，但又很有意义，也会聊到他在世纪城做的地产交易之类的事。</p>
+<p><strong>Todd Combs</strong>：就像我说的，跟沃伦和查理，除了体育，几乎什么都聊过。查理常在人的行为里看到荒诞的一面，尤其是有人犯了特别蠢的错。他会说，伯克希尔能做起来，靠的是避开人生里的大错和大蠢事。他相信一串数相乘，别让其中一个是零。从第一性原理想问题，他大多都以此为出发点。沃伦想到投资，思路几乎毫无阻滞。查理则什么难题都能迅速想通，你说一件完全不相干的事，他马上就能接着往下想。</p>
+<p><strong>Todd Combs</strong>：我刚进摩根大通董事会时，进入了风险委员会。当时请了 Palantir 处理「伦敦鲸」事件的后续问题，用了大概四名前置部署工程师。我想看完整报告，看过才知道他们做得多快、多有效、多准确。我向 Jamie 和当时的首席独立董事 Lee Raymond 要了整份报告，又请人介绍我认识 Alex Karp。原定见十五到二十分钟，我们聊了两个半小时，也许有两个小时四十五分钟。那时我已经认识 Stripe 的 John 和 Patrick。原来 Jamie 要在这里每年的 CEO 活动上采访我和沃伦。</p>
+<p><strong>Todd Combs</strong>：Jamie 被困在华盛顿，我记得当时他在负责美国商业圆桌会议，所以 Liz Myers 临时来采访我们。Jamie 说：「我可以把你安排在任何两个人中间，随你挑。」我记得可能是 2016 年，前后也许差一两年。我说：「让我坐在 Patrick 和 John Collison 中间。」那次我到那边也去拜访了兄弟俩。我有金融背景，支付我当然懂。</p>
+<p><strong>Todd Combs</strong>：我把行程都排好了，接下来要去看查理。查理说：「能不能早点来？我跟Elon吃午饭，他想和我谈比亚迪、电池之类的。」Elon当然聪明得惊人。我听他讲阳极和阴极，不到三十秒就跟不上了，我对电池确实了解不多。比亚迪是查理投的，他懂得够多，能跟Elon聊得下去。但大部分时间，Elon的意思是，他能讲出一百万个理由说明比亚迪做不成，劝你们再想想。说「你们」，其实说的是查理。他们聊得很好，我基本就坐在那里旁听。Elon还说：「我有一家做太空的小创业公司。」我记得他是这么叫的。</p>
+<p><strong>Todd Combs</strong>：「你可以联系一下，过来看看。」我正好有空，就去了。差不多四个小时在参观 SpaceX 的工厂。长话短说，晚上我回来跟查理吃饭，我们接着聊和Elon吃午饭的事，也谈 Stripe、Palantir 和 SpaceX。我问查理：「你今天把比亚迪卖了吗？」他看着我。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：等等，你说Elon把投资比亚迪的逻辑里有哪些漏洞，全都给查理指出来了？</p>
+<p><strong>Todd Combs</strong>：对。公平地说，当时比亚迪确实还没有跑通。要说从零到一，在我印象里也就到 0.5。当时没有规模，跟今天的比亚迪完全不像。它后来做成了，跟我当然一点关系都没有，全是查理的判断。他对它是打心底里相信。</p>
+<p><strong>Todd Combs</strong>：他说：「没有，我把仓位翻了一倍。」我问：「刚才谈话里哪一点，让您有信心把仓位加一倍？」在我看来，这是有史以来最精彩的一句话投资逻辑。他说：「Todd，他们有 12 万名从最好的大学出来、全世界最出色的工程师，他们会把问题解决的。」太漂亮了。他是真的从心底相信这句话。最终的结果也显然证明，他非常、非常对。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：真是传奇。本来持有，Elon告诉他为什么错了，他反倒把仓位加了一倍。</p>
+<p><strong>Todd Combs</strong>：是，很传奇。你如果坐在那儿把两个半小时听完，根本找不到一条支持买入的理由。换了你我可能都卖了，反正我肯定会卖。我可能会想：「我是全世界最蠢的人。这些家伙肯定搞不定。」这里面能学到很多。一个人是慢慢显露自己的，但查理知道自己什么时候是对的。</p>
+<p><strong>Todd Combs</strong>：大家也知道，他主要持有比亚迪、开市客和伯克希尔。要说组合集中，这可是够集中的。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：还是个挺奇妙的组合。</p>
+<p><strong>Todd Combs</strong>：很不寻常。三家公司之一居然会是比亚迪，你绝对猜不到。但这和查理对超额收益如此悲观是一致的。他就是把鸡蛋放到一个篮子里。我们还会拿这件事打趣，他对我很客气。我会公开自嘲，自己在 Mastercard 首次公开募股时买入，一股都没卖，之后做的所有事情都摊薄了这笔投资的收益。要是按查理的办法，把钱百分之百放在 Mastercard 或 Visa 上，很多事压根不用做。Mastercard 上市早，整体回报更大，后来那些投资即便是成功的，其实还是拉低了回报。</p>
+<p><strong>Todd Combs</strong>：这也就是两人说过的「一生二十个打孔位」。不需要懂那么多投资知识。任何人如果一辈子只能打二十个孔，做出来的投资都会比现在好。我们总倾向于认为自己知道的比实际多。还是卡尼曼《思考，快与慢》里说的那些事，我们会用各自的方式骗自己，还会产生认知失调。要用纪律约束自己。我的组合在 250 亿到 300 亿美元时，只有十只股票。如果找到第十一只，我就逼自己卖掉第十只。</p>
+<p><strong>Todd Combs</strong>：我也许没达到他们的标准，不过这也已经相当集中。前七八只，或者说前六七只，大致占了整个组合的 80%。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：有意思的是，一位史上最伟大的投资人，最后对超额收益那么悲观，而他的应对方式是把钱极度集中在自己最有把握的三件事上。</p>
+<p><strong>Todd Combs</strong>：是，而且三件事他都看对了。这三只股票里，随便哪一只，要站在他的对面下注都很难。</p>
+<p><strong>Todd Combs</strong>：还有，他们把这种股票叫作「只需做一次决定的股票」。这是个很好的概念，查理反复强调它。沃伦称他是伯克希尔的建筑师，他确实当得起。公平地说，查理认为没有他，沃伦照样会把伯克希尔做成伯克希尔。查理去世后，沃伦写了一篇非常动人的文章，说查理是建筑师，自己是总承包商。那很谦逊，我也觉得大体属实。沃伦显然觉得，是查理把它讲透了。我们今天也许会说成长股权、合理价格买成长股之类，他们就说「只需做一次决定」。</p>
+<p><strong>Todd Combs</strong>：一件事要做对一次，已经很不容易。命中率哪怕只有 60%，你都能上拉什莫尔山。如果你没有以合适的估值买到一家能长期复利、代表一代的公司，你就得做三个决定。什么时候买，什么时候卖，卖了再买什么。</p>
+<p><strong>Todd Combs</strong>：就算每次有 60% 的概率做对，三个都做对的概率，光算算就知道很低。查理对这件事非常理性。沃伦当然也经历过一次很大的转变，从本·格雷厄姆的方法走向了买入能长期复利的公司。要知道，到头来，本·格雷厄姆的投资成绩几乎都是盖可保险带来的，而它就是一家能长期复利的企业。那些烟蒂到最后并没有跑输，可真正贡献回报的还是盖可保险。</p>
+<p><strong>Todd Combs</strong>：沃伦很早就有机会看到这件事，知道盖可保险有多好。再加上查理的见解，以及这种复利机制，三者结合在一起。其间也有些后来被叫作「错误」的投资。比如伯克希尔本身，出了名的是笔错误。Diversified Retailing 和蓝筹印花都是逐渐融化的冰块，或者叫价值陷阱。</p>
+<p><strong>Todd Combs</strong>：接着买到了喜诗糖果，你开始看明白，再后来还有可口可乐。这样从一件事里学到一点，从下一件事里再学一点，知道哪些有效，哪些没有效，以后怎样多做有效的少做无效的。它其实很简单，简单得很美。</p>
+<h2>被高估与被低估的事</h2>
+<p><strong>Patrick O'Shaughnessy</strong>：回到今天的世界，也回到你的投资使命。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：今天有哪些事情被高估，哪些被低估？你想到的是什么？</p>
+<p><strong>Todd Combs</strong>：听起来也许有点奇怪，我想在某些方面，美国有些被低估了。先说，美国问题确实很多。但我们有点像鱼缸里的鱼，很难跳出来看。出于很多原因，还产生了某种自我中心，我也找不到更合适的说法，我们习惯看消极的一面。你当然可以说，这会让我们更警觉，更能发现问题。可从很多方面说，我们仍然让人向往，当然远非完美。几乎所有国家都想拥有美国的教育体系，特别是中小学之后的教育体系。</p>
+<p><strong>Todd Combs</strong>：美国医疗体系毛病很多、相当碎片化，价格也高，却还是能研发治疗方法。世界各地的有钱人还会到克利夫兰诊所、梅奥诊所，到美国来治那些最严重的病。还有军队、教育、创新和获得机会的可能性，这些也都是美国拥有的。我真希望每个人都能有机会到国外看看别处是什么样，再回来，也许有时大家的心态都会好一些。我的思路就转到那里去了。</p>
+<p><strong>Todd Combs</strong>：我大概是最不适合谈政治的人。沃伦和我也谈政治，有时候谈得还很多。政治本来也是件好事，总有人把它说成坏事，不论是中期选举，还是哪个总统在任。从长时间看，民主制度确实发挥了作用。</p>
+<p><strong>Todd Combs</strong>：过程很曲折，结果也不是每个人总喜欢，但长期看它是有效的。资本主义总体上长期也能起作用。它会导致很多极端的结果，需要纠正和约束。可是，美国人也非常慷慨地做慈善。沃伦深度参与了「捐赠誓言」。美国人的捐赠方式在世界上很少有别的国家能比，媒体却很少说这一面。这也是只讲负面的一种形式。</p>
+<p><strong>Todd Combs</strong>：我想资本主义和开放体系的好处，是只要认识到问题，基本没有什么问题是绝对解决不了的。你得先承认是自己的问题，再动手解决。改变不会一夜发生，也许需要长期一点点积累，但它确实会发生。</p>
+<p><strong>Todd Combs</strong>：这一点被低估了。有时候我们都被宠坏了，尤其是今天，看到问题就希望它立刻消失。我想，刚才那些都被低估了。至于被高估的，可能不是 AI 本身。我一直非常看好 AI。我在盖可保险做的最早几件事之一，就是提前为 AI 招人，我们有不少这样的做法在业内走得很早。尽管我仍非常看好它，这些预期也都有可能跑得太快。AI 不会包办一切，普及的速度可能比人们想的慢。</p>
+<p><strong>Todd Combs</strong>：一些很早就作出的、关于治愈疾病的激进估计，已经能让人看到这一点。那些事风险很大，不少可能被高估了。变化还会继续加速，但不能就此把中间过程跳过去，直接推到终点。在大企业里，有很多外人不太了解的摩擦和阻碍。我首先想到的就是这些。</p>
+<h2>别人做过的最善良的事</h2>
+<p><strong>Patrick O'Shaughnessy</strong>：我太喜欢跟你聊市场和企业了。沃伦刚去世，现在聊这些确实有些不寻常，很感谢你愿意分享和他一起经历的事。最后一个问题是我每期都会问的。别人为你做过的最善良的一件事是什么？</p>
+<p><strong>Todd Combs</strong>：这是一个非常好的问题。我一直很喜欢听这档节目，但最期待听的总是这一问。对我而言，在职业上有个很容易的答案。我们刚才谈了那么多沃伦、查理，还有他们给我的机会。此前我已经做得不错，他们还是给我打开了一扇门。职业上，这最容易回答。</p>
+<p><strong>Todd Combs</strong>：但我想选一个没办法量化的答案，是我的妻子。家人对我而言就是一切，我非常幸运。我们本科时相识，1992 年在大学谈恋爱。顺境逆境，她都坚韧地陪在我身边。我们一起养育了三个很好的孩子。有这样一个人在身边，我从她身上学到了太多。要是没有她，我远远不可能走到今天。她什么都了解，甚至比我更懂我自己。我们觉得，无论遇到什么，都是两个人在一起面对。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：你最喜欢的例子是什么？从她身上学到了什么？</p>
+<p><strong>Todd Combs</strong>：太多了。她没有我的商业背景，可这反而是优势。我带着一个很复杂的经营问题回家，她会靠直觉从全局看懂。她知道我的盲点、长处和弱点，会对我说：「你可能给这一点的分量太重了，那一面大概还没想到。」我说得有点干巴巴，但她也可能直接告诉我：「这方案不行，有这三个原因。」她往往比我早得多看到事情的真相。一方面她了解我，另一方面她能从外面看进来，知道我以前是怎么想的、有哪些盲区。她心地特别好，没有她，我的一生会很不一样。</p>
+<p><strong>Todd Combs</strong>：人们说，做父母最好的结果、最让人满足的事，是孩子长大后还愿意和你待在一起。感恩节我们大概十六个人聚在一起，过节还会是这批人。说句吉利话，孩子们还愿意和我们共度时光。我所求的也就这些了。</p>
+<p><strong>Patrick O'Shaughnessy</strong>：Todd，我们都很幸运能做自己在做的事。你在一些最有意思的地方，把这件事做到了最高水平。非常感谢你抽出时间来。</p>
+<p><strong>Todd Combs</strong>：非常感谢你邀请我，Patrick。这真是我的荣幸。</p>
+<p><strong>Todd Combs</strong>：●●●● 苔藓花园 · MossGarden</p>
+</div><div class="backrow"><a href="../index.html#dir=%E6%96%87%E7%AB%A0&amp;g=%E5%8E%9F%E5%A7%8B%E6%96%87%E7%AB%A0">← 返回 文章</a><a href="../index.html">目录</a><a href="../../../index.html">首页</a><a href="../../../raw/research/articles/2026-12-16-我有充足的时间-ToddCombs在巴菲特身边十五年学到了什么.md" style="margin-left:auto">原文文件 ↗</a></div></div></body></html>

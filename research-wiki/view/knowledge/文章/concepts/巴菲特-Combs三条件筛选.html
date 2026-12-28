@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>巴菲特—Combs 三条件筛选（标普 500）</title><style>:root{--bg:#f6f7f9;--text:#1a1a1a;--blue:#2563eb;--border:#e0e0e0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+.topbar{background:#16181d;color:#fff;padding:9px 20px;position:sticky;top:0;z-index:200;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.topbar .logo{color:#fff;text-decoration:none;font-size:16px;font-weight:600;white-space:nowrap}
+.topbar .logo b{color:#3b82f6}
+.topbar .crumb{color:#9aa0a6;font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar .crumb a{color:#c0c4cc;text-decoration:none;margin:0 2px}
+.topbar .crumb a:hover{color:#fff;text-decoration:underline}
+.topbar .topnav a{color:#c0c4cc;text-decoration:none;font-size:12px;padding:5px 12px;border:1px solid #4a4f5a;border-radius:6px;margin-left:8px;white-space:nowrap}
+.topbar .topnav a:hover{color:#fff;border-color:#8a8f9a;background:#262a33}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 20px 70px}
+.filters{display:flex;gap:8px;padding:2px 0 12px;flex-wrap:wrap}
+.filters input{flex:1;min-width:200px;padding:8px 12px;border:1px solid #d6d9e0;border-radius:8px;font-size:14px;outline:none}
+.filters input:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+.section-title{font-size:15px;font-weight:700;color:#333;margin:24px 0 12px;padding-bottom:8px;border-bottom:2px solid #3b82f6;display:flex;align-items:center;gap:8px}
+.section-title .count{font-size:12px;color:#9aa0a6;font-weight:400}
+/* 白马 / 消费（能力圈）：五个具体组名分节，搜索时整块隐藏空组 */
+.circlegroup .section-title{margin:18px 0 10px}
+.circlegroup:first-child .section-title{margin-top:2px}
+.pillrow{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;align-self:center}
+.pill.sw2{background:#eef2f7;color:#475569;font-size:10px}
+.grp{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+/* 首页标的区：网格排布，一行 4-5 个（无文件夹 chip）；案例/多学科整宽条 */
+.secstocks{display:flex;flex-direction:column;gap:18px}
+.secstocks .secgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+.secstocks .grp{margin-bottom:0;min-width:0;background:#f2f7ff;border:1px solid #b7cdea;box-shadow:0 1px 2px rgba(30,60,120,.06)}
+.secstocks .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+.secstocks .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+.secstocks .grp-hd .pill{align-self:center}
+#sec-general{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+#sec-general .grp{margin-bottom:0;min-width:0;background:#f2f7ff;border:1px solid #b7cdea;box-shadow:0 1px 2px rgba(30,60,120,.06)}
+#sec-general .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+#sec-general .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+#sec-general .grp-hd .pill{align-self:center}
+.pill.topic{background:#ede9fe;color:#6d28d9}
+#sec-cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+#sec-cases .grp{margin-bottom:0;min-width:0;background:#fbf6fe;border:1px solid #e2c9f0;box-shadow:0 1px 2px rgba(120,40,160,.06)}
+#sec-cases .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+#sec-cases .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+#sec-cases .grp-hd .pill{align-self:center}
+.grp-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.grp-hd h2{font-size:16px;font-weight:700}
+.grp-hd a.name{font-size:16px;font-weight:700;color:inherit;text-decoration:none}
+.grp-hd a.name:hover{color:var(--blue)}
+.grp-hd .go{margin-left:auto;font-size:12px;color:var(--blue);text-decoration:none;font-weight:500}
+.grp-hd .go:hover{text-decoration:underline}
+.pill{font-size:11px;padding:2px 9px;border-radius:10px;background:#eef2ff;color:#4338ca;font-weight:500;white-space:nowrap}
+.pill.industry{background:#eef0f3;color:#555}
+.pill.case{background:#f6ecf9;color:#8e24aa}
+.dirchips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:1px solid #e0e2e8;background:#fafbfc;border-radius:9px;padding:6px 13px;font-size:13px;color:#333;transition:all .15s}
+.chip:hover{border-color:#3b82f6;color:var(--blue);background:#f3f7ff}
+.chip b{color:var(--blue);font-weight:600;font-size:12px}
+.chip.raw{border-style:dashed}
+.page-hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 4px}
+.page-hd h1{font-size:24px;font-weight:800;letter-spacing:.3px}
+.meta-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 12px;color:#888;font-size:13px;border-bottom:1px solid #eee;padding-bottom:10px}
+.tabbar{display:flex;gap:2px;flex-wrap:wrap;margin:0 0 16px}
+.tabbtn{border:1px solid transparent;background:transparent;padding:8px 16px;font-size:14px;color:#555;cursor:pointer;border-radius:8px 8px 0 0;white-space:nowrap;transition:all .12s;font-weight:500}
+.tabbtn:hover{color:var(--blue);background:#eef4ff}
+.tabbtn.active{color:var(--blue);background:#fff;border-color:#d0d5e0;border-bottom-color:#fff;font-weight:700;box-shadow:0 -1px 4px rgba(0,0,0,.04)}
+.tabbtn .n{opacity:.6;font-size:11px;margin-left:5px;font-weight:600}
+.panel{display:none}
+.panel.active{display:block;background:#fff;border:1px solid #e6e8ee;border-radius:0 12px 12px 12px;padding:16px}
+.panel .subhead{font-size:13px;font-weight:700;color:#555;margin:6px 0 10px;display:flex;align-items:center;gap:8px}
+.panel .subhead:first-child{margin-top:0}
+.panel .subhead .count{font-size:12px;color:#9aa0a6;font-weight:400}
+.subhead{border-bottom:1px dashed #eceff4;padding-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:9px}
+.card{display:block;background:#fbfcfe;border:1px solid #e7eaf0;border-radius:10px;padding:11px 13px;text-decoration:none;color:var(--text);transition:box-shadow .15s,border-color .15s,transform .1s}
+.card:hover{box-shadow:0 3px 12px rgba(30,60,120,.1);border-color:#b9cdf5;transform:translateY(-1px)}
+.card .t{font-size:13.5px;font-weight:600;line-height:1.4;color:#1f2937}
+.card:hover .t{color:var(--blue)}
+.card .meta{display:flex;gap:6px;align-items:center;margin-top:7px;flex-wrap:wrap}
+.card .sum{font-size:12px;color:#8a909a;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{font-size:10px;padding:1px 7px;border-radius:4px;font-weight:600;white-space:nowrap}
+.tag-wiki{background:#e7f6ec;color:#1f8a4c}
+.tag-raw{background:#fdf0e2;color:#d97706}
+.tag-concept{background:#e3f0fd;color:#1d6fd0}
+.tag-entity{background:#fde8ee;color:#d6336c}
+.tag-synthesis{background:#f4e9fb;color:#9333ea}
+.tag-paper{background:#e1f4f3;color:#0f766e}
+.date{font-size:11px;color:#a4a9b1}
+.page-title{font-size:24px;margin:4px 0 8px;font-weight:800;line-height:1.35}
+.md{font-size:15px;color:#20242c}
+.md h1{font-size:21px;margin:24px 0 10px;line-height:1.4}
+.md h2{font-size:17px;margin:22px 0 10px;padding-bottom:4px;border-bottom:1px solid #eef0f4;line-height:1.4}
+.md h3{font-size:15px;margin:18px 0 8px}
+.md h4,.md h5{font-size:14px;margin:14px 0 6px}
+.md p{margin:10px 0}
+.md blockquote{border-left:3px solid #3b82f6;padding:6px 14px;margin:12px 0;background:#f6f8fc;color:#4b5563;border-radius:0 6px 6px 0}
+.md ul,.md ol{padding-left:26px;margin:10px 0}
+.md li{margin:4px 0}
+.md table{border-collapse:collapse;width:100%;margin:14px 0;font-size:13px;display:block;overflow-x:auto}
+.md th,.md td{border:1px solid #dde0e6;padding:6px 10px;text-align:left}
+.md th{background:#f4f5f7;font-weight:600}
+.md code{background:#f0f1f4;padding:1px 5px;border-radius:3px;font-size:13px}
+.md pre{background:#f4f5f8;padding:14px;border-radius:8px;overflow-x:auto;font-size:13px;margin:14px 0}
+.md pre code{background:none;padding:0}
+.md a{color:#1d6fd0}
+.md .wl-miss{color:#9aa0a6;border-bottom:1px dashed #c7ccd4;cursor:help}
+.md img{max-width:100%;border-radius:6px;cursor:zoom-in}
+#lb{position:fixed;inset:0;background:rgba(15,18,24,.93);z-index:9999;display:none;overflow:auto;cursor:zoom-out;text-align:center;padding:26px 18px}
+#lb.on{display:block}
+#lb img{max-width:none;width:auto;height:auto;background:#fff;box-shadow:0 10px 44px rgba(0,0,0,.55)}
+#lb em{position:fixed;top:14px;right:18px;font-style:normal;font-size:12.5px;color:#cbd3e0;background:rgba(0,0,0,.45);padding:4px 11px;border-radius:14px}
+.md hr{border:none;border-top:1px solid #e8eaef;margin:18px 0}
+.backrow{display:flex;gap:16px;flex-wrap:wrap;margin-top:30px;padding-top:14px;border-top:1px solid #e6e8ee}
+.backrow a{color:#555;text-decoration:none;font-size:13px}
+.backrow a:hover{color:var(--blue)}
+.no-results{display:none;text-align:center;padding:50px 20px;color:#9aa0a6}
+.empty{color:#9aa0a6;font-size:13px;padding:24px 8px}
+/* 首页一级分类 tab（白马 / 学股 / 疯狂的里海 / 多学科） */
+.casegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;align-items:stretch}
+.casegrid .grp{margin-bottom:0;min-width:0;background:#fbf6fe;border:1px solid #e2c9f0;box-shadow:0 1px 2px rgba(120,40,160,.06)}
+.casegrid .grp-hd{margin-bottom:0;flex-direction:column;align-items:stretch;gap:6px}
+.casegrid .grp-hd a.name{display:block;text-align:center;white-space:normal;overflow:visible}
+.casegrid .grp-hd .pill{align-self:center}
+@media (max-width:768px){.wrap{padding:12px}.grid{grid-template-columns:1fr}.secstocks{gap:14px}.secgrid,#sec-general,#sec-cases,.casegrid{grid-template-columns:1fr}.md table{display:block}.topbar .crumb{display:none}.tabbar{overflow-x:auto;flex-wrap:nowrap}.tabbtn{padding:7px 12px;font-size:13px}}
+</style></head><body><div class="topbar"><a class="logo" href="../../../../index.html">投研<b>Wiki</b></a><div class="crumb"><a href="../../../../index.html">投研 Wiki</a> › <a href="../../index.html">知识库</a> › <a href="../../index.html#dir=%E6%96%87%E7%AB%A0&amp;g=%E6%A6%82%E5%BF%B5">文章</a></div><div class="topnav"><a href="../../../../../report/index.html">📊 Value Line</a></div></div><div class="wrap"><h1 class="page-title">巴菲特—Combs 三条件筛选（标普 500）</h1><div class="meta-line"><span class="tag tag-wiki">Wiki</span><span class="date">2026-12-28</span><span style="margin-left:auto;color:#b0b5bd">research/articles/concepts</span></div><div class="md" id="md"><h1>巴菲特—Combs 三条件筛选（标普 500）</h1>
+<blockquote>
+<p>收录日期：2026-12-28 · 原始口径：2022-10-28 第 32 届格雷厄姆-多德早餐会（Todd Combs 主讲、Michael Mauboussin 主持）</p>
+</blockquote>
+<h2>结论</h2>
+<p>巴菲特与 Todd Combs 周六客厅的估值练习，用<strong>三个条件同时约束</strong>标普 500 标的，是「<strong>以合理价格买高确定性复利</strong>」的可执行判据，不是量化选股公式：</p>
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th>阈值</th>
+<th>赋值方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初始价格</td>
+<td>未来 <strong>12 个月内约 15 倍 PE</strong>（前瞻口径，非 TTM）</td>
+<td>可观测</td>
+</tr>
+<tr>
+<td>盈利确定性</td>
+<td><strong>90%</strong> 置信度：五年后利润高于现在</td>
+<td>主观判断</td>
+</tr>
+<tr>
+<td>复利速度</td>
+<td><strong>50%</strong> 置信度：五年利润年化复合 <strong>≥7%</strong></td>
+<td>主观判断</td>
+</tr>
+</tbody>
+</table>
+<p><strong>数学含义</strong>：按 7% 年化复合，五年利润为现在的 <strong>1.07⁵ = 1.4026 倍</strong>（累计 +40.26%）；若估值倍数不变，股价同样约 1.40 倍、年化 7%（不含股息）。15 倍 PE 是「别买贵」的边界，90% 是「五年后还在且更赚」的确定性门槛，7% 是「顺带跑赢国债」的增长底线。</p>
+<p><strong>出处归属</strong>：Combs 回忆的巴菲特周六练习，不是芒格提出的，也不是巴菲特书面写下的铁律。Combs 称当年反复通过筛选的是 <strong>3–5 家</strong>（苹果是其中之一），芒格另问「标普 500 五年后有多少家会是更好的公司」——Combs 答不到 5%，芒格答<strong>不到 2%</strong>。</p>
+<h2>判据边界</h2>
+<ol>
+<li><strong>定性压定量</strong>：Combs 明确说与巴菲特讨论 <strong>98% 是定性问题</strong>，数字只作边界；三条是思维检验，不可把 15x / 90% / 7% 写死成机械筛选阈值。</li>
+<li><strong>概率不可从财报算出</strong>：90% 与 50% 需逐家主观赋值，不同人给的概率差别极大；置信度随认知边界收缩——Combs 自述入行时预测五年景的信心 <strong>70%</strong>，后来「或许只有 <strong>10%</strong>」正确。</li>
+<li><strong>反例一：周期股底部</strong>。周期股在盈利谷底 PE 高甚至为负、在盈利峰值 PE 最低，按当期 PE≤15 会在顶部而非底部选中它们；「周期性行业总是在底部看起来昂贵，在顶部看起来便宜」（见原始纪要第 18 节）。周期股底部须改用正常化盈利 PE、PB/重置成本与供给端判据。</li>
+<li><strong>反例二：高赔率快变化</strong>。95% 级别的高确定性天然排斥技术拐点与非对称机会；Combs 承认这套框架可能让伯克希尔错过英伟达，并反思「若知道有百倍潜力，或应接受更低的成功概率」。</li>
+</ol>
+<h2>配套可执行清单</h2>
+<p>与三条件筛选同源、可直接用于个股核查：</p>
+<ul>
+<li><strong>护城河变宽还是变窄</strong>：每天问的问题；「几乎所有护城河都在消退，随时间变强的极少」</li>
+<li><strong>所有者收益</strong>：报告收益 + 折旧摊销及其他非现金费用 − 维持长期竞争地位与单位产能的年均资本支出（必要时含额外营运资本）；接近报告收益为好信号</li>
+<li><strong>维护性资本支出</strong>：管理层常将其误认为增长性支出；SaaS 的员工与销售队伍即维护性资本支出</li>
+<li><strong>单位经济模型</strong>：CAC / LTV、单店、单次交付回报；「扔掉会计」不是不看账，而是先看清业务运转的最小单元</li>
+<li><strong>出价就是我的尽调</strong>：先假定对方展示的是最好看的版本，按最坏情况出价；用估值或企业质量吸收风险</li>
+<li><strong>路径依赖</strong>：十件事各 95% 概率相乘不到一半；把可能出错的事算进估值，而不是逐项假装能查清</li>
+<li><strong>事实与叙事隔离</strong>：先从 Delta 报告等一手资料独立成见，再对照市场叙事，避免被市值与故事带偏</li>
+</ul>
+<h2>原始资料</h2>
+<ul>
+<li><a href="../2022-10-28-%E6%A0%BC%E9%9B%B7%E5%8E%84%E5%A7%86%E5%A4%9A%E5%BE%B7%E6%97%A9%E9%A4%90%E4%BC%9A-ToddCombs%E5%AF%B9%E8%B0%88%E7%BA%AA%E8%A6%81.html">2022 年格雷厄姆-多德早餐会现场纪要（原始口径）</a></li>
+<li><a href="../2026-12-16-%E6%88%91%E6%9C%89%E5%85%85%E8%B6%B3%E7%9A%84%E6%97%B6%E9%97%B4-ToddCombs%E5%9C%A8%E5%B7%B4%E8%8F%B2%E7%89%B9%E8%BA%AB%E8%BE%B9%E5%8D%81%E4%BA%94%E5%B9%B4%E5%AD%A6%E5%88%B0%E4%BA%86%E4%BB%80%E4%B9%88.html">2026 年 Invest Like the Best 访谈逐字稿</a></li>
+</ul>
+<h2>参见</h2>
+<ul>
+<li><a href="../entities/%E6%9F%A5%E7%90%86%C2%B7%E8%8A%92%E6%A0%BC.html">articles/entities/查理·芒格</a></li>
+</ul>
+</div><div class="backrow"><a href="../../index.html#dir=%E6%96%87%E7%AB%A0&amp;g=%E6%A6%82%E5%BF%B5">← 返回 文章</a><a href="../../index.html">目录</a><a href="../../../../index.html">首页</a><a href="../../../../research/articles/concepts/巴菲特-Combs三条件筛选.md" style="margin-left:auto">原文文件 ↗</a></div></div></body></html>
