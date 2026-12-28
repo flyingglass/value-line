@@ -1,5 +1,6 @@
 ---
 title: 泡泡玛特：Needs、载体与 IP 生命周期
+cover: ./cover-needs-ip.png
 ---
 
 # 泡泡玛特：Needs、载体与 IP 生命周期
